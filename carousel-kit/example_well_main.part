@@ -1,0 +1,50 @@
+/* ===== Carousel: Why did so many couples meet at a well? (4:5 region y 190-1090) ===== */
+const T={};
+const B=[0,4,8,12,16,20,24,28];
+const GROUND=(y,col)=>`<path d="M0 ${y} Q360 ${y-24} 720 ${y} V1280 H0Z" fill="${col||C.sand2}" ${K}/>`;
+const WELL=`<g><ellipse cx="0" cy="-60" rx="70" ry="16" fill="#5A4A3A" ${K}/><path d="M-70 -60 V0 H70 V-60" fill="#A89478" ${K}/>${[0,1].map(r=>[0,1,2,3].map(c=>`<rect x="${-70+c*35+(r?17:0)}" y="${-44+r*22}" width="35" height="22" fill="none" stroke="${INK}" stroke-width="1.5" opacity=".4"/>`).join('')).join('')}<ellipse cx="0" cy="-60" rx="70" ry="16" fill="none" ${K}/></g>`;
+const CAMEL=`<g><path d="M-58 -70 Q-60 -110 -20 -112 Q0 -140 20 -112 Q40 -100 46 -84 L60 -120 Q64 -150 84 -146 Q96 -142 92 -132 L80 -130 L66 -84 Q60 -64 40 -62 H-40 Q-58 -60 -58 -70Z" fill="#C8A06A" ${K}/>${[-44,-26,26,42].map(x=>`<path d="M${x} -64 V0" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M${x} -64 V-2" stroke="#C8A06A" stroke-width="4"/>`).join('')}<circle cx="84" cy="-138" r="2.5" fill="${INK}"/></g>`;
+const WOMAN=(o)=>FIG(Object.assign({robe:'#B0473A',hood:'#E8D8B8',band:'#E8D8B8'},o||{}));
+const JAR=`<path d="M-10 0 Q-16 -14 -8 -24 L-6 -30 H6 L8 -24 Q16 -14 10 0Z" fill="#B07A4A" ${K} stroke-width="2"/>`;
+const PDOTS=(i)=>`<g transform="translate(360 1062)">${[0,1,2,3,4,5,6].map(k=>`<circle cx="${(k-3)*18}" r="${k==i?6:4}" fill="${k==i?C.or:'#B8AE9E'}"/>`).join('')}</g>`;
+const BR=()=>el('div',`left:0;width:720px;text-align:center;top:1028px;font-family:Inter;font-weight:700;font-size:12px;letter-spacing:3px;color:#8A7E6E`,0,'');
+const slide=(bg,body,txt)=>({build(){clear(bg);const s=full();s.innerHTML=`<rect width="720" height="1280" fill="${bg}"/>`+body;txt();return t=>{}}});
+
+/* 1 hook */
+SC.push(slide('#F4E2BE',GROUND(1010,'#D8B47A')+`<g transform="translate(360 1010) scale(1.28) translate(-360 -1010)"><g transform="translate(360 1000) scale(1.7)">${WELL}</g><g transform="translate(160 1006) scale(1.15)">${FIG({robe:'#5A6A8A',hood:'#D8CDB8',band:'#7A5A3A',fb:'#3A2A1E',look:2})}</g><g transform="translate(560 1006) scale(1.1)">${WOMAN({look:-2})}<g transform="translate(24 -96)">${JAR}</g></g><path d="M300 820 Q360 780 420 820" stroke="${C.or}" stroke-width="5" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/></g>`+PDOTS(0),()=>{
+ LAB('A PATTERN HIDING IN GENESIS','left:80px;top:236px');
+ HEAD('Why did so many couples in the Bible meet at a <span style="color:'+C.or+'">well?</span>','left:80px;top:268px;width:570px;font-size:66px;line-height:1.05');
+ BODY('It\'s not a coincidence. →','left:80px;top:560px;font-size:32px;color:'+C.teal);}));
+/* 2 Isaac & Rebekah */
+SC.push(slide(C.paper,GROUND(1010)+`<g transform="translate(360 1010) scale(1.28) translate(-360 -1010)"><g transform="translate(250 1000) scale(1.2)">${WELL}</g><g transform="translate(560 1006) scale(.9)">${CAMEL}</g><g transform="translate(410 1006) scale(1.05)">${WOMAN({look:-2})}<g transform="translate(-24 -96)">${JAR}</g></g><g transform="translate(110 1006) scale(1.05)">${FIG({robe:'#6A5A4A',hood:'#E8E0D0',band:C.gold,fb:'#E8E4DA',look:2})}</g></g>`+PDOTS(1),()=>{
+ LAB('1 · GENESIS 24','left:80px;top:236px');
+ HEAD('Isaac & Rebekah','left:80px;top:266px;font-size:60px');
+ BODY('Abraham\'s servant travels to a far country and stops at a well at evening. Rebekah draws water for him, then for <span style="color:'+C.or+'">all ten of his camels.</span>','left:80px;top:350px;width:560px;font-size:32px');}));
+/* 3 Jacob & Rachel */
+SC.push(slide(C.paper,GROUND(1010)+`<g transform="translate(360 1010) scale(1.28) translate(-360 -1010)"><g transform="translate(360 1000) scale(1.2)">${WELL}</g><ellipse cx="250" cy="920" rx="44" ry="16" fill="#9A9488" ${K}/><g transform="translate(180 1006) scale(1.1)">${FIG({robe:'#7A6A4A',hood:'#C8BCA4',band:C.gold,fb:'#3A2A1E',look:2})}</g><g transform="translate(520 1006) scale(1.05)">${WOMAN({robe:'#8A5A7A',look:-2})}</g><g transform="translate(620 1000) scale(.9)">${SHEEP}</g><g transform="translate(600 1030) scale(.8)">${SHEEP}</g></g>`+PDOTS(2),()=>{
+ LAB('2 · GENESIS 29','left:80px;top:236px');
+ HEAD('Jacob & Rachel','left:80px;top:266px;font-size:60px');
+ BODY('Jacob arrives at a well in a far country, rolls the stone off its mouth, and waters Rachel\'s flock. Then he kisses her and <span style="color:'+C.or+'">weeps aloud.</span>','left:80px;top:350px;width:560px;font-size:32px');}));
+/* 4 Moses & Zipporah */
+SC.push(slide(C.paper,GROUND(1010)+`<g transform="translate(360 1010) scale(1.28) translate(-360 -1010)"><g transform="translate(380 1000) scale(1.1)">${WELL}</g><g transform="translate(140 1006) scale(1.15)">${FIG({robe:'#5A6A7A',hood:'#C8BCA4',band:'#7A5A3A',fb:'#3A2A1E',look:2})}</g>${[0,1,2].map(i=>`<g transform="translate(${520+i*58} 1006) scale(.95)">${WOMAN({robe:['#B0473A','#8A6A3A','#6A7A5A'][i],look:-2})}</g>`).join('')}<g transform="translate(260 1030) scale(.8)">${SHEEP}</g></g>`+PDOTS(3),()=>{
+ LAB('3 · EXODUS 2','left:80px;top:236px');
+ HEAD('Moses & Zipporah','left:80px;top:266px;font-size:60px');
+ BODY('Moses flees to Midian and <span style="color:'+C.or+'">sits down by a well.</span> He defends seven sisters from shepherds and waters their flock. One of them becomes his wife.','left:80px;top:350px;width:560px;font-size:32px');}));
+/* 5 the pattern */
+SC.push(slide('#F4E2BE',DOTS(4),()=>{
+ LAB('THE PATTERN','left:80px;top:236px');
+ HEAD('Scholars call it a <span style="color:'+C.or+'">betrothal type-scene.</span>','left:80px;top:266px;width:560px;font-size:48px');
+ ['A man travels to a foreign land','He meets a young woman at a well','Water is drawn','She runs home with the news','A marriage follows'].forEach((x,i)=>{
+  el('div',`left:80px;top:${430+i*104}px;width:64px;height:64px;border-radius:50%;background:${C.teal};border:3px solid ${INK};color:#FFF;font-family:Fraunces;font-weight:800;font-size:34px;text-align:center;line-height:62px`,0,String(i+1));
+  BODY(x,`left:168px;top:${442+i*104}px;width:480px;font-size:32px`);});}));
+/* 6 Jesus */
+SC.push(slide(C.paper,GROUND(1010)+`<g transform="translate(360 1010) scale(1.28) translate(-360 -1010)"><circle cx="300" cy="860" r="120" fill="#F6C860" opacity=".16"/><g transform="translate(360 1000) scale(1.2)">${WELL}</g><g transform="translate(200 1006) scale(1.2)">${JESUS('jz')}</g><g transform="translate(540 1006) scale(1.1)">${WOMAN({robe:'#6A5A8A',look:-2})}<g transform="translate(-24 -96)">${JAR}</g></g></g>`+PDOTS(5),()=>{
+ LAB('JOHN 3:29 · JOHN 4','left:80px;top:236px');
+ HEAD('Then Jesus sits down <span style="color:'+C.or+'">at a well.</span>','left:80px;top:266px;width:560px;font-size:52px');
+ BODY('One chapter after He\'s called <b>the bridegroom</b>, Jesus sits by Jacob\'s well and meets a Samaritan woman at noon. He offers her living water, and she runs to tell her whole town.','left:80px;top:400px;width:560px;font-size:30px');}));
+/* 7 close */
+SC.push(slide(C.navy,`<circle cx="360" cy="1180" r="260" fill="${C.gold}" ${K}/>`+PDOTS(6),()=>{
+ HEAD('The Bridegroom came for the one <span style="color:'+C.gold+'">no one chose.</span>','left:80px;top:250px;width:560px;font-size:56px;color:'+C.cream);
+ BODY('Save this for later.','left:80px;top:530px;font-size:32px;color:'+C.cream);
+ BODY('Send it to someone who feels <span style="color:'+C.gold+'">unchosen.</span>','left:80px;top:580px;width:560px;font-size:32px;color:'+C.cream);
+ LAB('SABBATH MEDITATION','left:80px;top:700px;color:'+C.gold+';letter-spacing:4px');}));
