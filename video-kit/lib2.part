@@ -1,0 +1,35 @@
+Object.assign(C,{ink:'#2A211B',cream:'#F6EFE2',paper:'#F1E8D8',or:'#C8633A',teal:'#2E6A78',sky:'#BFDDD8',sand:'#E8D2A0',sand2:'#D8B878',gold:'#D9A23A',green:'#6A8A4A',navy:'#22343A'});
+const INK=C.ink,K=`stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+const SKIN='#C98E68',SKIN2='#A9744E';
+const LAB=(txt,css)=>el('div',`font-family:Inter;font-weight:700;font-size:17px;letter-spacing:3px;color:${C.or};${css}`,0,txt);
+const HEAD=(txt,css)=>el('div',`font-family:Fraunces;font-weight:800;color:${INK};line-height:1.08;${css}`,0,txt);
+const BODY=(txt,css)=>el('div',`font-family:Fraunces;font-weight:600;color:${INK};line-height:1.25;${css}`,0,txt);
+function full(){const s=svgBox('left:0;top:0;width:720px;height:1280px','0 0 720 1280');return s}
+/* standing figure, feet at origin, ~170 tall at s=1. o.arm=id makes an animatable right arm */
+function FIG(o){const robe=o.robe||'#F4F0E6',hood=o.hood||robe,skin=o.skin||SKIN,id=o.id||'';
+ return `<g ${id?`id="${id}"`:''}><g class="bd"><path d="M-24 0 L-19 -112 Q0 -122 19 -112 L24 0Z" fill="${robe}" ${K}/>
+ ${o.sash?(o.hair?`<path d="M-16 -112 L20 -44" stroke="${o.sash}" stroke-width="8"/>`:`<path d="M-20 -66 L20 -66" stroke="${o.sash}" stroke-width="6"/>`):''}
+ ${o.arm?`<path id="${o.arm}o" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path id="${o.arm}i" fill="none" stroke="${robe}" stroke-width="7" stroke-linecap="round"/><circle id="${o.arm}h" r="6" fill="${skin}" ${K}/>`:''}
+ ${o.hair?`<path d="M-16 -150 Q-22 -125 -19 -108 Q-12 -104 -9 -114 L9 -114 Q12 -104 19 -108 Q22 -125 16 -150 Q0 -162 -16 -150Z" fill="${o.hair}" ${K}/>`:`<path d="M-21 -116 Q-25 -160 0 -162 Q25 -160 21 -116 Q11 -120 0 -120 Q-11 -120 -21 -116Z" fill="${hood}" ${K}/>`}
+ <circle cy="-139" r="14" fill="${skin}" ${K}/>${o.fb?`<path d="M-13 -140 Q-16 -118 0 -108 Q16 -118 13 -140 Q9 -130 0 -131 Q-9 -130 -13 -140Z" fill="${o.fb}" ${K} stroke-width="2"/><path d="M-4 -129 Q0 -127 4 -129" stroke="#E8C8A8" stroke-width="1.5" fill="none"/>`:''}${o.hair?`<path d="M-14 -141 Q-15 -155 0 -156 Q15 -155 14 -141 Q10 -150 2 -149 Q-8 -150 -14 -141Z" fill="${o.hair}" ${K} stroke-width="2"/>`:''}
+ ${o.hair?'':`<path d="M-16 -150 Q0 -156 16 -150" stroke="${o.band||C.or}" stroke-width="4" fill="none"/>`}
+ <circle cx="${o.face||0}" cy="-141" r="0" /><circle cx="${-5+(o.look||0)}" cy="-141" r="2" fill="${INK}"/><circle cx="${5+(o.look||0)}" cy="-141" r="2" fill="${INK}"/>
+ ${o.sad?`<path d="M-5 -133 Q0 -136 5 -133" stroke="${INK}" stroke-width="2" fill="none"/>`:''}</g>
+ <path class="fl" d="M-11 0 V6" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path class="fr" d="M11 0 V6" stroke="${INK}" stroke-width="5" stroke-linecap="round"/></g>`}
+const JESUS=(id,arm)=>FIG({id,robe:'#F6F2E8',hair:'#5A3A24',sash:'#B0473A',fb:'#5A3A24',arm});
+function setA(svg,id,sx,sy,hx,hy,bend){const d=`M${sx} ${sy} Q${(sx+hx)/2+(bend||0)} ${(sy+hy)/2-10} ${hx} ${hy}`;q(svg,id+'o').setAttribute('d',d);q(svg,id+'i').setAttribute('d',d);q(svg,id+'h').setAttribute('transform',`translate(${hx} ${hy})`)}
+function walk(g,t,on){const x=Math.sin(t*10)*5*on;g.querySelector('.fl').setAttribute('transform',`translate(${x} 0)`);g.querySelector('.fr').setAttribute('transform',`translate(${-x} 0)`);g.querySelector('.bd').setAttribute('transform',`translate(0 ${-Math.abs(Math.sin(t*10))*3*on})`)}
+const KNEEL=`<g><path d="M-38 0 Q-42 -38 -18 -66 L14 -62 Q10 -28 30 -16 L32 0Z" fill="#9A8A74" ${K}/>
+ <path d="M8 -58 Q28 -54 38 -40" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M8 -58 Q28 -54 38 -40" fill="none" stroke="#9A8A74" stroke-width="7" stroke-linecap="round"/><circle cx="38" cy="-40" r="6" fill="${SKIN2}" ${K}/>
+ <path d="M-20 -66 Q-22 -104 2 -106 Q22 -102 15 -66 Q2 -70 -20 -66Z" fill="#B8AA92" ${K}/><circle cy="-85" r="13" fill="${SKIN2}" ${K}/><circle cx="4" cy="-87" r="2" fill="${INK}"/><circle cx="10" cy="-87" r="2" fill="${INK}"/>
+ ${[[-20,-36],[-4,-18],[10,-46],[-26,-12]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#E2D6B8"/>`).join('')}</g>`;
+const SHEEP=`<g><ellipse rx="30" ry="18" fill="#F6F2E8" ${K}/><path d="M-22 -14 q6 -8 12 0 q6 -8 12 0 q6 -8 12 0" fill="none" stroke="${INK}" stroke-width="2"/><ellipse cx="30" cy="-8" rx="10" ry="8" fill="#4A3A30" ${K}/><path d="M-16 16 V28 M14 16 V28" ${K}/></g>`;
+const GLOW=(id)=>`<g id="${id}" opacity="0">${[60,42,26].map((r,i)=>`<circle r="${r}" fill="#F6C860" opacity="${[.18,.28,.5][i]}"/>`).join('')}</g>`;
+function DESERT(svg,o={}){return `<rect width="720" height="1280" fill="${C.sky}"/>${o.sun!==false?`<circle cx="${o.sx||590}" cy="${o.sy||560}" r="46" fill="${C.gold}" ${K}/>`:''}
+ <path d="M0 ${o.h||780} Q160 ${(o.h||780)-60} 340 ${(o.h||780)-20} Q540 ${(o.h||780)+30} 720 ${(o.h||780)-40} V1280 H0Z" fill="${C.sand2}" ${K}/><path d="M0 ${(o.h||780)+60} Q300 ${(o.h||780)+20} 520 ${(o.h||780)+70} Q640 ${(o.h||780)+90} 720 ${(o.h||780)+50} V1280 H0Z" fill="${C.sand}"/>
+ ${o.palm?`<path d="M${o.palm} ${(o.h||780)+20} Q${o.palm+8} ${(o.h||780)-90} ${o.palm-10} ${(o.h||780)-170}" stroke="${INK}" stroke-width="5" fill="none"/><path d="M${o.palm-10} ${(o.h||780)-170} q-40 -26 -74 0 M${o.palm-10} ${(o.h||780)-170} q30 -36 70 -18 M${o.palm-10} ${(o.h||780)-170} q-14 30 -26 50 M${o.palm-10} ${(o.h||780)-170} q34 0 54 30" stroke="${C.green}" stroke-width="11" fill="none" stroke-linecap="round"/>`:''}`}
+function ICON(cx,cy,r,inner){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#FBF8F0" ${K}/><g transform="translate(${cx} ${cy})">${inner}</g>`}
+const DOTS=(x1,x2,y)=>`<path d="M${x1} ${y} H${x2}" stroke="${INK}" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/>`;
+const HEART=`<path d="M0 22 Q-30 2 -30 -12 Q-30 -28 -15 -28 Q-4 -28 0 -18 Q4 -28 15 -28 Q30 -28 30 -12 Q30 2 0 22Z" fill="${C.or}" ${K}/>`;
+
+const SC=[];

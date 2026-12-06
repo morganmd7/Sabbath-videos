@@ -1,0 +1,105 @@
+/* ===== Her Chance Chanced (felt-textured flat) ===== */
+const T={ordid:3.52,
+ widow:7.6,fol:9.68,beth:11.52,wasnt:13.36,food:15.52,glean:16.56,left:18.32,
+ she:22.24,heb:25.6,lit:28.48,wink:31.2,means:32.8,behold:36.48,
+ afull:40.8,later:46.64,spread:49.76,same:53.48,kanaf:55.12,wings:56.12,prayed:58.72,answer:61.28,
+ goel:64.4,buys:66.92,obed:69.36,david:71.52,jesus:73.68,
+ faith:77.36,what:79.84,may:82.44,
+ d:[87.04,87.92,89.12,89.76],dref:90.6};
+const B=[0,4.9,6.9,20.5,39.1,63.5,75.7,85.8,92.8];
+const GEN=(txt,css)=>el('div',`font-family:Heb;font-weight:700;color:${C.teal};direction:rtl;${css}`,0,txt);
+const GROUND=(y,col)=>`<path d="M0 ${y} Q360 ${y-24} 720 ${y} V1280 H0Z" fill="${col||C.sand2}" ${K}/>`;
+const GLW=(id,o)=>`<g id="${id}" opacity="${o==null?0:o}">${[64,44,28].map((r,i)=>`<circle r="${r}" fill="#F6C860" opacity="${[.22,.32,.6][i]}"/>`).join('')}</g>`;
+const WOMAN=(o)=>FIG(Object.assign({robe:'#B0473A',hood:'#E8D8B8',band:'#E8D8B8'},o||{}));
+const RUTH=(o)=>WOMAN(Object.assign({robe:'#7A8A4A',hood:'#E8D8B8',band:'#E8D8B8'},o||{}));
+const BOAZ=(o)=>FIG(Object.assign({robe:'#7A4A3A',hood:'#E8E0D0',band:C.gold,fb:'#5A4030'},o||{}));
+const SKY=`<rect width="720" height="1280" fill="#CFE6EA"/><circle cx="600" cy="720" r="46" fill="#F6D860" opacity=".9"/>`;
+const WHEAT=(n,y,x0,dx,cls)=>Array.from({length:n},(_,i)=>{const x=x0+i*dx+((i*37)%11);return `<g class="${cls||'wh'}" transform="translate(${x} ${y})"><path d="M0 0 V-70" stroke="#B08A3A" stroke-width="3"/>${[0,1,2,3].map(j=>`<ellipse cx="${j%2?4:-4}" cy="${-72-j*8}" rx="4" ry="7" fill="#E0B050" stroke="#8A6A2A" stroke-width="1.5" transform="rotate(${j%2?25:-25} ${j%2?4:-4} ${-72-j*8})"/>`).join('')}</g>`}).join('');
+const SHEAF=`<g><path d="M-8 0 L0 -40 L8 0" stroke="#B08A3A" stroke-width="3" fill="none"/>${[-6,0,6].map(x=>`<ellipse cx="${x}" cy="-44" rx="4" ry="8" fill="#E0B050" stroke="#8A6A2A" stroke-width="1.5"/>`).join('')}</g>`;
+function sway(s,t){s.querySelectorAll('.wh').forEach((w,i)=>{const tr=w.getAttribute('transform').split(' rotate')[0];w.setAttribute('transform',`${tr} rotate(${Math.sin(t*1.6+i*.5)*4})`)})}
+
+/* 0 hook */
+SC.push({build(){clear('#CFE6EA');const s=full();
+ s.innerHTML=SKY+GROUND(1050,'#D8B868')+WHEAT(14,1110,20,52)+`<g id="rt" transform="translate(330 1066) scale(1.6)">${RUTH({look:2,arm:'ra'})}</g>`+WHEAT(12,1180,0,62);
+ const h=HEAD('The Bible\'s greatest love story started <span style="color:'+C.or+'">by accident.</span>','left:80px;top:220px;width:560px;font-size:50px');
+ const o=HEAD('Or did it?','left:80px;top:400px;font-size:56px;color:'+C.teal);
+ return t=>{rise(h,t,0,.25);pop(o,t,T.ordid-.1);sway(s,t);const k=(Math.sin(t*2)+1)/2;setA(s,'ra',14,-106,lerp(20,28,k),lerp(-30,-50,k),4)}}});
+/* 1 title */
+SC.push({build(){clear('#CFE6EA');const s=full();
+ s.innerHTML=SKY+GROUND(1050,'#D8B868')+WHEAT(14,1110,20,52)+`<g transform="translate(360 1066) scale(1.7)">${RUTH({look:1})}<g transform="translate(26 -40)">${SHEAF}</g></g>`+WHEAT(12,1180,0,62);
+ LAB('THE BOOK OF RUTH','left:0;width:720px;text-align:center;top:236px');
+ const h=HEAD('Her Chance Chanced','left:0;width:720px;text-align:center;top:272px;font-size:62px;white-space:nowrap');
+ const sub=BODY('The love story that started "by accident"','left:0;width:720px;text-align:center;top:366px;font-size:30px');
+ return t=>{pop(h,t,0,0,.35);pop(sub,t,.3,0,.35);sway(s,t)}}});
+/* 2 Ruth & Naomi */
+SC.push({build(){const z=this.start;clear('#CFE6EA');const s=full();
+ s.innerHTML=SKY+`<g transform="translate(560 1000)">${[[-60,0,70,50],[0,-20,60,70],[50,4,60,46],[-20,-50,40,40]].map(b=>`<rect x="${b[0]}" y="${b[1]-b[3]}" width="${b[2]}" height="${b[3]}" fill="#E8D8B8" ${K}/>`).join('')}</g><text x="560" y="1040" text-anchor="middle" font-family="Inter" font-weight="700" font-size="16" letter-spacing="3" fill="${INK}">BETHLEHEM</text>`+GROUND(1060,'#D8B868')+
+  `<g id="pair"><g id="nm" transform="translate(-60 0) scale(1.35)">${WOMAN({robe:'#5A5A6A',hood:'#C8C0B4',band:'#C8C0B4',sad:1,look:2})}</g><g id="ru" transform="translate(0 0) scale(1.35)">${RUTH({look:2,arm:'ra'})}</g></g>`+WHEAT(9,1130,10,80);
+ const a=BODY('Ruth was a <span style="color:'+C.or+'">widow</span> and a foreigner from Moab.','left:80px;top:210px;width:560px;font-size:34px');
+ const b=BODY('She followed Naomi back to Bethlehem with <span style="color:'+C.or+'">nothing.</span>','left:80px;top:304px;width:560px;font-size:34px');
+ const c=HEAD('She wasn\'t looking for a husband. She was looking for <span style="color:'+C.teal+'">food.</span>','left:80px;top:410px;width:560px;font-size:40px');
+ const d=BODY('So she went out to glean, picking up leftover grain behind the harvesters.','left:80px;top:566px;width:560px;font-size:30px');
+ const pair=q(s,'pair'),nm=q(s,'nm'),ru=q(s,'ru');
+ return t=>{rise(a,t,0,.4);rise(b,t,T.fol-z);rise(c,t,T.wasnt-z);rise(d,t,T.glean-z);sway(s,t);
+  const w=pr(t,T.fol-z,4.5),x=lerp(100,330,eio(w));pair.setAttribute('transform',`translate(${x} 1066)`);walk(nm,t,w>0&&w<1?1:0);walk(ru,t,w>0&&w<1?1:0);
+  nm.setAttribute('opacity',(1-eo(pr(t,T.glean-z-.5,.8))).toFixed(2));const g=(Math.sin(t*2)+1)/2*eo(pr(t,T.glean-z,.6));setA(s,'ra',14,-106,lerp(20,28,g),lerp(-60,-34,g),4)}}});
+/* 3 the word */
+SC.push({build(){const z=this.start;clear('#CFE6EA');const s=full();
+ s.innerHTML=SKY+GROUND(1050,'#D8B868')+WHEAT(14,1110,20,52)+`<g transform="translate(230 1066) scale(1.5)">${RUTH({look:2,arm:'ra'})}</g><g id="bz" transform="translate(820 1066) scale(1.55)">${BOAZ({look:-2})}</g>`+WHEAT(12,1180,0,62)+
+  `<g id="hnd" opacity="0" transform="translate(240 860)">${GLW('gh',1)}</g>`;
+ LAB('RUTH 2:3 · ESV','left:80px;top:196px');
+ const qq=BODY('"She <span style="color:'+C.or+'">happened</span> to come to the part of the field belonging to Boaz."','left:80px;top:224px;width:560px;font-size:32px');
+ const hw=GEN('וַיִּקֶר מִקְרֶהָ','left:0;width:720px;text-align:center;top:320px;font-size:60px');
+ const tr=LAB('VAYIQER MIQREHA','left:0;width:720px;text-align:center;top:404px;color:'+INK+';letter-spacing:4px');
+ const lt=HEAD('Literally: "her chance <span style="color:'+C.or+'">chanced</span>"','left:0;width:720px;text-align:center;top:432px;font-size:42px');
+ const wk=BODY('A wink from the narrator. 😉','left:0;width:720px;text-align:center;top:500px;font-size:30px');
+ const bh=HEAD('"And behold, <span style="color:'+C.teal+'">Boaz</span> came from Bethlehem."','left:80px;top:570px;width:560px;font-size:36px');
+ const bz=q(s,'bz'),hnd=q(s,'hnd');
+ return t=>{rise(qq,t,0,.4);rise(hw,t,T.heb-z-.3);rise(tr,t,T.heb-z);pop(lt,t,T.lit-z);rise(wk,t,T.wink-z);rise(bh,t,T.behold-z);sway(s,t);
+  const g=(Math.sin(t*2)+1)/2;setA(s,'ra',14,-106,lerp(20,28,g),lerp(-60,-34,g),4);hnd.setAttribute('opacity',(eo(pr(t,T.means-z,.8))*(1-eo(pr(t,T.behold-z,.6)))).toFixed(2));
+  const w=pr(t,T.behold-z-.2,2.2),x=lerp(820,470,eio(w));bz.setAttribute('transform',`translate(${x} 1066) scale(1.55)`);walk(bz,t,w>0&&w<1?1:0)}}});
+/* 4 wings */
+SC.push({build(){const z=this.start;clear('#F2E4C8');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F2E4C8"/>`+GROUND(1060,'#D8B868')+`<g id="wg" opacity="0" transform="translate(360 820)">${[-1,1].map(d=>`<g transform="scale(${d} 1)">${[0,1,2,3,4,5].map(k=>`<ellipse cx="${70+k*6}" cy="0" rx="${110-k*8}" ry="18" fill="${k%2?'#F6D890':'#FBE6B0'}" stroke="#C8962A" stroke-width="2.5" transform="rotate(${-58+k*11})"/>`).join('')}</g>`).join('')}</g>
+  <g transform="translate(280 1066) scale(1.5)">${RUTH({look:2})}</g><g transform="translate(440 1066) scale(1.6)">${BOAZ({look:-2,arm:'ba'})}</g>`;
+ LAB('RUTH 2:12 · ESV','left:80px;top:196px');
+ const a=BODY('"...under whose <span style="color:'+C.or+'">wings</span> you have come to take refuge!"','left:80px;top:224px;width:560px;font-size:32px');
+ const l2=LAB('RUTH 3:9 · ESV','left:80px;top:316px');
+ const b=BODY('"Spread your <span style="color:'+C.or+'">wings</span> over your servant, for you are a redeemer."','left:80px;top:344px;width:560px;font-size:32px');
+ const hw=GEN('כָּנָף','left:80px;top:436px;font-size:64px');
+ const tr=LAB('KANAF','left:80px;top:522px;color:'+INK+';letter-spacing:5px');
+ const en=HEAD('Wings, or the corner of a garment','left:230px;top:452px;width:420px;font-size:32px');
+ const ans=HEAD('Boaz became the <span style="color:'+C.or+'">answer</span> to his own prayer.','left:80px;top:570px;width:560px;font-size:36px');
+ const wg=q(s,'wg');
+ return t=>{rise(a,t,T.afull-z-.2);rise(l2,t,T.spread-z-.3);rise(b,t,T.spread-z);rise(hw,t,T.kanaf-z-.4);rise(tr,t,T.kanaf-z-.2);rise(en,t,T.wings-z);rise(ans,t,T.answer-z-.2);
+  const w=eio(pr(t,T.wings-z,1.2));wg.setAttribute('opacity',(w*.9).toFixed(2));wg.setAttribute('transform',`translate(360 ${820+Math.sin(t*2)*6}) scale(${.4+.6*w} ${(.4+.6*w)*(1+Math.sin(t*3)*.04)})`);
+  const k=eio(pr(t,T.prayed-z,1.2));setA(s,'ba',14,-106,lerp(18,-20,k),lerp(-62,-84,k),4);
+  }}});
+/* 5 redeemer & line */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ const N=[['BOAZ + RUTH',T.buys],['OBED',T.obed],['JESSE',T.obed+.8],['DAVID',T.david],['...',T.david+.9],['JESUS',T.jesus]];
+ s.innerHTML=`<path id="ln" d="M360 640 V1120" stroke="${INK}" stroke-width="4" stroke-dasharray="6 8"/>`+N.map((n,i)=>`<g class="nd" opacity="0" transform="translate(360 ${660+i*92})"><rect x="-130" y="-30" width="260" height="60" rx="30" fill="${i==5?C.gold:i==3?'#E8D0A0':'#FBF4E4'}" ${K}/><text y="10" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="28" fill="${INK}">${n[0]}</text></g>`).join('');
+ const hw=GEN('גֹּאֵל','left:80px;top:200px;font-size:72px');
+ const tr=LAB('GO\'EL','left:80px;top:294px;color:'+INK+';letter-spacing:5px');
+ const en=HEAD('Kinsman-<span style="color:'+C.or+'">redeemer</span>','left:240px;top:222px;width:420px;font-size:40px');
+ const b=BODY('He buys back the family land and marries her.','left:80px;top:330px;width:560px;font-size:30px');
+ const c=HEAD('From David\'s line: Jesus, our <span style="color:'+C.or+'">Redeemer.</span>','left:80px;top:420px;width:560px;font-size:40px');
+ LAB('RUTH 4:13-17 · MATTHEW 1:5-6','left:80px;top:540px');
+ const nd=[...s.querySelectorAll('.nd')];
+ return t=>{rise(hw,t,0,.3);rise(tr,t,.2);rise(en,t,T.goel-z);rise(b,t,T.buys-z);rise(c,t,T.jesus-z);nd.forEach((g,i)=>{const k=eb(pr(t,N[i][1]-z,.45));g.setAttribute('opacity',k>0?1:0);g.setAttribute('transform',`translate(360 ${660+i*92}) scale(${Math.max(0,k)})`)})}}});
+/* 6 put together */
+SC.push({build(){const z=this.start;clear('#CFE6EA');const s=full();
+ s.innerHTML=SKY+GROUND(1050,'#D8B868')+WHEAT(14,1110,20,52)+`<g transform="translate(360 760)">${GLW('g6',1)}</g><g transform="translate(360 1066) scale(1.7)">${RUTH({look:1,arm:'ra'})}</g>`+WHEAT(12,1180,0,62);
+ const a=HEAD('Ruth didn\'t chase a man. She was <span style="color:'+C.or+'">faithful</span> in the field in front of her.','left:80px;top:210px;width:560px;font-size:42px');
+ const b=HEAD('What looked like chance was <span style="color:'+C.teal+'">God\'s hand.</span>','left:80px;top:390px;width:560px;font-size:42px');
+ const c=BODY('You may not see Him in your story yet. He\'s there anyway.','left:80px;top:510px;width:560px;font-size:32px');
+ const g6=q(s,'g6');
+ return t=>{rise(a,t,0,.4);rise(b,t,T.what-z-.1);rise(c,t,T.may-z);sway(s,t);const g=(Math.sin(t*2)+1)/2;setA(s,'ra',14,-106,lerp(20,28,g),lerp(-60,-34,g),4);g6.setAttribute('opacity',eo(pr(t,T.what-z,1)).toFixed(2));g6.setAttribute('transform',`scale(${1+Math.sin(t*3)*.06})`)}}});
+/* 7 declaration */
+SC.push({build(){const z=this.start;clear(C.navy);
+ const sun=el('div',`left:160px;top:940px;width:400px;height:400px;border-radius:50%;background:${C.gold};border:3px solid ${INK}`);
+ const say=LAB('SAY IT WITH ME','left:80px;top:210px;color:'+C.gold);
+ const L=['"The heart of man','plans his way,','but the LORD','establishes his steps."'];
+ const els=L.map((l,i)=>el('div',`left:80px;top:${256+i*62}px;font-family:Fraunces;font-weight:800;font-size:44px;line-height:1.1;color:${i>1?C.gold:C.cream};white-space:nowrap`,0,l));
+ const r=LAB('PROVERBS 16:9 · ESV','left:82px;top:520px;color:'+C.cream);
+ return t=>{sun.style.transform=`translateY(${eio(pr(t,0,6))*40}px)`;rise(say,t,.1);els.forEach((x,i)=>rise(x,t,T.d[i]-z));rise(r,t,T.dref-z)}}});
