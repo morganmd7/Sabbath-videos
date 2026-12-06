@@ -1,0 +1,113 @@
+/* ===== While He Slept (felt-textured flat) ===== */
+const T={six:5.81,good:8.77,then:9.57,wasnt:11.57,itis:12.45,
+ heb:18.29,isnt:21.41,most:22.21,my:25.73,kn:27.73,face:29.65,strong:30.93,
+ so:33.97,took:38.21,woman:44.53,brought:45.01,deep:46.33,tard:47.41,abram:50.29,
+ rib:52.45,hebr:53.41,every:55.25,foot:57.77,head:59.49,side:60.09,
+ when:61.89,this:64.77,atlast:69.09,
+ search:70.13,rested:73.25,whatever:76.69,hes:80.13,
+ d:[83.17,84.29,85.17,86.69,87.33,88.69,89.65],dref:90.45,share:91.33};
+const B=[0,4.25,5.65,16.85,33.85,52.35,61.85,70.05,81.95,91.05,96.15];
+const GEN=(txt,css)=>el('div',`font-family:Heb;font-weight:700;color:${C.teal};direction:rtl;${css}`,0,txt);
+const GROUND=(y,col)=>`<path d="M0 ${y} Q360 ${y-24} 720 ${y} V1280 H0Z" fill="${col||'#8AB86A'}" ${K}/>`;
+const GLW=(id,o)=>`<g id="${id}" opacity="${o==null?0:o}">${[64,44,28].map((r,i)=>`<circle r="${r}" fill="#F6C860" opacity="${[.22,.32,.6][i]}"/>`).join('')}</g>`;
+const ADAM=(o)=>FIG(Object.assign({robe:'#A8885A',hair:'#4A3020',fb:'#4A3020'},o||{}));
+const EVE=(o)=>FIG(Object.assign({robe:'#7A9A6A',hair:'#6A4028'},o||{}));
+const TREE=(x,y,s,fruit)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-12 0 L-8 -120 L8 -120 L12 0Z" fill="#7A5434" ${K}/><circle cx="0" cy="-160" r="70" fill="#5A9A5A" ${K}/><circle cx="-50" cy="-130" r="44" fill="#6AAA62" ${K}/><circle cx="50" cy="-130" r="44" fill="#6AAA62" ${K}/>${fruit?[[-30,-170],[20,-140],[40,-180],[-50,-120]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#D85A3A" ${K} stroke-width="2"/>`).join(''):''}</g>`;
+const EDEN=(sky)=>`<rect width="720" height="1280" fill="${sky||'#CFE8E0'}"/>`+TREE(110,1040,1.1,1)+TREE(620,1050,1.25,1)+GROUND(1050)+[[60,1100],[200,1130],[520,1110],[660,1150],[330,1160]].map(p=>`<g transform="translate(${p[0]} ${p[1]})">${[0,1,2].map(i=>`<circle cx="${(i-1)*8}" cy="${i==1?-6:0}" r="5" fill="${['#F6E07A','#F0A0B0','#FFFFFF'][i]}"/>`).join('')}</g>`).join('');
+const SLEEPER=(id)=>`<g id="${id}"><g transform="rotate(-90)">${ADAM({look:0})}</g></g>`;
+const ZZZ=`<g class="zz">${[0,1,2].map(i=>`<text class="z" x="${i*16}" y="${-i*20}" font-family="Fraunces" font-weight="800" font-size="${22+i*6}" fill="#5A6A9A">z</text>`).join('')}</g>`;
+
+/* 0 hook */
+SC.push({build(){clear('#2E3A5A');const s=full();
+ s.innerHTML=EDEN('#2E3A5A')+`<circle cx="560" cy="700" r="30" fill="#F6EED0"/>${[[100,620],[230,700],[420,640],[640,580],[330,560]].map(p=>`<circle class="st" cx="${p[0]}" cy="${p[1]}" r="3" fill="#FFF8DC"/>`).join('')}
+  <g transform="translate(300 1046) scale(1.45)">${SLEEPER('sl')}</g><g id="zz" transform="translate(160 920)">${ZZZ}</g><g transform="translate(330 920)">${GLW('g0',0)}</g>`;
+ const h=HEAD('What was Adam doing when God brought him his wife?','left:80px;top:220px;width:560px;font-size:52px;color:'+C.cream);
+ const h2=HEAD('Sleeping.','left:80px;top:500px;width:560px;font-size:76px;color:#F6C860');
+ const st=[...s.querySelectorAll('.st')],z=[...s.querySelectorAll('.z')],g0=q(s,'g0');
+ return t=>{rise(h,t,0,.25);pop(h2,t,3.25);st.forEach((x,i)=>x.setAttribute('opacity',(.5+.5*Math.sin(t*3+i*1.3)).toFixed(2)));z.forEach((x,i)=>x.setAttribute('opacity',(.5+.5*Math.sin(t*3-i)).toFixed(2)));q(s,'zz').setAttribute('transform',`translate(160 ${920-Math.sin(t*2)*6})`);g0.setAttribute('opacity',eo(pr(t,1.2,1)).toFixed(2))}}});
+/* 1 title */
+SC.push({build(){clear('#CFE8E0');const s=full();
+ s.innerHTML=EDEN()+`<g transform="translate(300 1046) scale(1.45)">${SLEEPER('sl')}</g><g transform="translate(150 900)">${ZZZ}</g>`;
+ LAB('GENESIS 2','left:0;width:720px;text-align:center;top:236px');
+ const h=HEAD('While He Slept','left:0;width:720px;text-align:center;top:268px;font-size:80px;white-space:nowrap');
+ const sub=BODY('The first love story in the Bible','left:0;width:720px;text-align:center;top:372px;font-size:30px');
+ return t=>{pop(h,t,0,0,.35);pop(sub,t,.3,0,.35)}}});
+/* 2 not good */
+SC.push({build(){const z=this.start;clear('#CFE8E0');const s=full();
+ s.innerHTML=EDEN()+`<g transform="translate(360 1060) scale(1.5)">${ADAM({look:0,sad:1})}</g><g transform="translate(560 1080) scale(.9)">${SHEEP}</g><g transform="translate(200 1090) scale(.8)">${SHEEP}</g>`;
+ const ds=[0,1,2,3,4,5].map(i=>el('div',`left:${80+i*94}px;top:250px;width:80px;height:80px;border-radius:50%;background:#FBF4E4;border:3px solid ${INK};text-align:center;font-family:Fraunces;font-weight:800;font-size:16px;line-height:1.1;padding-top:14px;color:${INK}`,0,`DAY ${i+1}<br><span style="color:${C.green};font-size:26px">✓</span>`));
+ const g=BODY('God looked at what He made and called it <span style="color:'+C.green+'">good.</span>','left:80px;top:350px;width:560px;font-size:30px');
+ const ng=HEAD('Then, for the first time: <span style="color:'+C.or+'">not good.</span>','left:80px;top:430px;width:560px;font-size:42px');
+ LAB('GENESIS 2:18 · ESV','left:80px;top:548px');
+ const qq=BODY('"It is not good that the man should be <span style="color:'+C.or+'">alone</span>; I will make him a helper fit for him."','left:80px;top:576px;width:560px;font-size:30px');
+ return t=>{ds.forEach((d,i)=>pop(d,t,T.six-z+i*.4));rise(g,t,T.good-z-.5);rise(ng,t,T.wasnt-z-.3);rise(qq,t,T.itis-z)}}});
+/* 3 ezer kenegdo */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1070,'#B8D49A')+`<g id="pa" transform="translate(290 1066) scale(1.5)">${ADAM({look:3})}</g><g id="pe" transform="translate(430 1066) scale(1.45)">${EVE({look:-3})}</g><g id="gx" opacity="0" transform="translate(360 860)">${[56,36].map((r,i)=>`<circle r="${r}" fill="#F6C860" opacity="${[.25,.5][i]}"/>`).join('')}</g>`;
+ const hw=GEN('עֵזֶר כְּנֶגְדּוֹ','left:0;width:720px;text-align:center;top:210px;font-size:66px');
+ const tr=LAB('EZER KENEGDO','left:0;width:720px;text-align:center;top:304px;color:'+INK+';letter-spacing:5px');
+ const en=HEAD('"Helper fit for him"','left:0;width:720px;text-align:center;top:334px;font-size:40px');
+ const a=BODY('It sounds small. <span style="color:'+C.or+'">It isn\'t.</span> Most other times <i>ezer</i> appears, it describes God himself:','left:80px;top:410px;width:560px;font-size:30px');
+ const b=HEAD('"My <span style="color:'+C.teal+'">help</span> comes from the LORD."','left:80px;top:530px;width:560px;font-size:36px');
+ LAB('PSALM 121:1-2','left:82px;top:620px');
+ const c=BODY('<i>Kenegdo</i>: face to face. A <span style="color:'+C.or+'">strong helper</span>, standing face to face.','left:80px;top:654px;width:560px;font-size:30px');
+ const gx=q(s,'gx');
+ return t=>{rise(hw,t,T.heb-z-.4);rise(tr,t,T.heb-z-.2);rise(en,t,T.heb-z);rise(a,t,T.isnt-z-.1);rise(b,t,T.my-z-.1);rise(c,t,T.kn-z);gx.setAttribute('opacity',eo(pr(t,T.strong-z,.8)).toFixed(2))}}});
+/* 4 deep sleep */
+SC.push({build(){const z=this.start;clear('#3A4A6A');const s=full();
+ s.innerHTML=EDEN('#3A4A6A')+`<g transform="translate(250 1046) scale(1.45)">${SLEEPER('sl')}</g><g transform="translate(120 910)">${ZZZ}</g><g transform="translate(470 880)">${GLW('g4',0)}</g><g id="ev" opacity="0" transform="translate(480 1060) scale(1.4)">${EVE({look:-2})}</g>`;
+ LAB('GENESIS 2:21-22 · ESV','left:80px;top:196px;color:'+C.gold);
+ const qq=BODY('"So the LORD God caused a <span style="color:#F6C860">deep sleep</span> to fall upon the man... and the rib that the LORD God had taken from the man he made into a woman and <span style="color:#F6C860">brought her to the man.</span>"','left:80px;top:224px;width:560px;font-size:30px;color:'+C.cream);
+ const hw=GEN('תַּרְדֵּמָה','left:80px;top:430px;font-size:56px;color:#8ED0D8');
+ const tr=LAB('TARDEMAH','left:80px;top:508px;color:'+C.cream+';letter-spacing:5px');
+ const ab=BODY('The same deep sleep God put on Abram before His covenant.','left:300px;top:440px;width:340px;font-size:26px;color:'+C.cream);
+ LAB('GENESIS 15:12','left:300px;top:540px;color:'+C.gold);
+ const g4=q(s,'g4'),ev=q(s,'ev'),z2=[...s.querySelectorAll('.z')];
+ return t=>{rise(qq,t,0,.4);rise(hw,t,T.tard-z-.4);rise(tr,t,T.tard-z-.2);rise(ab,t,T.abram-z-.6);z2.forEach((x,i)=>x.setAttribute('opacity',(.5+.5*Math.sin(t*3-i)).toFixed(2)));
+  const k=eo(pr(t,T.woman-z-.8,1.4));g4.setAttribute('opacity',k.toFixed(2));g4.setAttribute('transform',`translate(470 880) scale(${1+Math.sin(t*3)*.06})`);ev.setAttribute('opacity',eo(pr(t,T.brought-z-.3,1)).toFixed(2))}}});
+/* 5 side */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`<g transform="translate(360 1040) scale(1.9)">${ADAM({look:0})}</g>
+  <g id="mf" opacity="0"><path d="M300 1010 L340 1050 M340 1010 L300 1050" stroke="${C.or}" stroke-width="7" stroke-linecap="round"/></g>
+  <g id="mh" opacity="0"><path d="M290 700 L330 740 M330 700 L290 740" stroke="${C.or}" stroke-width="7" stroke-linecap="round"/></g>
+  <g id="ms" opacity="0"><circle cx="420" cy="900" r="34" fill="none" stroke="${C.green}" stroke-width="6"/><path d="M404 900 L416 912 L438 888" stroke="${C.green}" stroke-width="6" fill="none" stroke-linecap="round"/></g>`;
+ const hw=GEN('צֵלָע','left:80px;top:206px;font-size:66px');
+ const tr=LAB('TSELA','left:80px;top:300px;color:'+INK+';letter-spacing:5px');
+ const en=HEAD('"Rib"?','left:250px;top:222px;font-size:46px');
+ const a=BODY('Everywhere else in the Bible, it means <span style="color:'+C.or+'">"side."</span>','left:80px;top:340px;width:560px;font-size:32px');
+ const b=HEAD('Not from his foot. Not from his head. From his <span style="color:'+C.green+'">side.</span>','left:80px;top:430px;width:560px;font-size:40px');
+ const mf=q(s,'mf'),mh=q(s,'mh'),ms=q(s,'ms');
+ return t=>{rise(hw,t,T.hebr-z-.4);rise(tr,t,T.hebr-z-.2);rise(en,t,0,.3);rise(a,t,T.every-z);rise(b,t,T.foot-z-.1);[[mf,T.foot],[mh,T.head],[ms,T.side]].forEach(([g,c])=>g.setAttribute('opacity',eo(pr(t,c-z,.4)).toFixed(2)))}}});
+/* 6 first words */
+SC.push({build(){const z=this.start;clear('#CFE8E0');const s=full();
+ s.innerHTML=EDEN()+`<g transform="translate(360 860)">${GLW('g6',0)}</g><g id="aw" transform="translate(280 1060) scale(1.55)">${ADAM({look:3})}</g><g transform="translate(440 1060) scale(1.5)">${EVE({look:-3})}</g>`;
+ LAB('GENESIS 2:23 · ESV','left:80px;top:200px');
+ const a=BODY('His first recorded words:','left:80px;top:230px;font-size:30px');
+ const b=HEAD('"This at last is bone of my bones and flesh of my flesh."','left:80px;top:280px;width:560px;font-size:44px');
+ const c=HEAD('<span style="color:'+C.or+'">At last.</span>','left:80px;top:480px;font-size:72px');
+ const g6=q(s,'g6');
+ return t=>{rise(a,t,0,.4);rise(b,t,T.this-z-.1);pop(c,t,T.atlast-z);g6.setAttribute('opacity',eo(pr(t,T.this-z,1)).toFixed(2));g6.setAttribute('transform',`scale(${1+Math.sin(t*3)*.06})`)}}});
+/* 7 put together */
+SC.push({build(){const z=this.start;clear('#2E3A5A');const s=full();
+ s.innerHTML=EDEN('#2E3A5A')+`<circle cx="560" cy="700" r="30" fill="#F6EED0"/>${[[100,620],[230,700],[420,640],[640,580],[330,560]].map(p=>`<circle class="st" cx="${p[0]}" cy="${p[1]}" r="3" fill="#FFF8DC"/>`).join('')}<g transform="translate(300 1046) scale(1.45)">${SLEEPER('sl')}</g><g transform="translate(160 920)">${ZZZ}</g><g transform="translate(360 820)">${GLW('g7',0)}</g>`;
+ const a=HEAD('Adam didn\'t search, scheme or strive. He <span style="color:#F6C860">rested.</span>','left:80px;top:210px;width:560px;font-size:44px;color:'+C.cream);
+ const b=BODY('God did the work, and brought her to him.','left:80px;top:362px;width:560px;font-size:32px;color:'+C.cream);
+ const c=HEAD('You don\'t have to stay up late carrying it. He\'s still the one <span style="color:#F6C860">doing the bringing.</span>','left:80px;top:452px;width:560px;font-size:38px;color:'+C.cream);
+ const st=[...s.querySelectorAll('.st')],z2=[...s.querySelectorAll('.z')],g7=q(s,'g7');
+ return t=>{rise(a,t,0,.4);rise(b,t,T.rested-z+.8);rise(c,t,T.whatever-z);st.forEach((x,i)=>x.setAttribute('opacity',(.5+.5*Math.sin(t*3+i*1.3)).toFixed(2)));z2.forEach((x,i)=>x.setAttribute('opacity',(.5+.5*Math.sin(t*3-i)).toFixed(2)));g7.setAttribute('opacity',eo(pr(t,T.hes-z,1)).toFixed(2))}}});
+/* 8 declaration */
+SC.push({build(){const z=this.start;clear(C.navy);
+ const sun=el('div',`left:160px;top:940px;width:400px;height:400px;border-radius:50%;background:${C.gold};border:3px solid ${INK}`);
+ const say=LAB('SAY IT WITH ME','left:80px;top:210px;color:'+C.gold);
+ const L=['"It is in vain that you','rise up early','and go late to rest,','eating the bread','of anxious toil;','for he gives to his','beloved sleep."'];
+ const els=L.map((l,i)=>el('div',`left:80px;top:${256+i*54}px;font-family:Fraunces;font-weight:800;font-size:38px;line-height:1.1;color:${i>4?C.gold:C.cream};white-space:nowrap`,0,l));
+ const r=LAB('PSALM 127:2 · ESV','left:82px;top:650px;color:'+C.cream);
+ return t=>{sun.style.transform=`translateY(${eio(pr(t,0,8))*40}px)`;rise(say,t,.1);els.forEach((x,i)=>rise(x,t,T.d[i]-z));rise(r,t,T.dref-z)}}});
+/* 9 share card */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/><g id="pl" transform="translate(360 860)"><path d="M-70 10 L80 -60 L20 70 L4 26Z" fill="#FFFFFF" ${K}/><path d="M4 26 L80 -60" ${K}/><path d="M4 26 L-6 60 L20 40" fill="#E8DCC8" ${K}/></g>`+
+  [0,1,2].map(i=>`<path class="tr" d="M${250-i*40} ${920+i*20} q-30 10 -60 0" stroke="${C.or}" stroke-width="4" fill="none" stroke-dasharray="4 10" stroke-linecap="round"/>`).join('');
+ LAB('SHARE THIS','left:0;width:720px;text-align:center;top:250px');
+ const a=HEAD('If you\'re waiting on God, send this to someone who\'s <span style="color:'+C.or+'">waiting with you.</span>','left:80px;top:290px;width:560px;text-align:center;font-size:46px');
+ const pl=q(s,'pl');
+ return t=>{pop(a,t,T.share-z-.2);pl.setAttribute('transform',`translate(${360+Math.sin(t*1.5)*20} ${860-Math.sin(t*2)*14}) rotate(${Math.sin(t*1.5)*6})`)}}});
