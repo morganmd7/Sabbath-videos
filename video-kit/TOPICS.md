@@ -2,6 +2,16 @@
 
 Carousels are paused (Matthew: "Good topics should just be explainer videos since those do so well"). Former carousel ideas move here as explainer video candidates. Every fact gets verified when the script is written.
 
+## SCHEDULED: The Wedding series, Dec 27 to Jan 1 (approved by Matthew Dec 7)
+Return of Christ and wedding theme going into the new year. One explainer video a day, each labeled Part N of 6, each ending with a teaser for the next part.
+- Dec 27 Part 1: I go to prepare a place (John 14:2-3)
+- Dec 28 Part 2: The bride price (1 Corinthians 6:20)
+- Dec 29 Part 3: The cup he wouldn't drink (Matthew 26:29)
+- Dec 30 Part 4: Betrothed but not yet home (Hosea 2:19-20, 2 Corinthians 11:2)
+- Dec 31 Part 5: Lamps at midnight (Matthew 25:1-13), New Year's Eve
+- Jan 1 Part 6: The last wedding (Revelation 19:7-9; Cana in John 2), New Year's Day, possible declaration Revelation 21:5
+Hedge debated wedding-custom parallels ("many believe").
+
 ## Relationship series (approved earlier)
 - Jacob's 7 years for Rachel
 - Song of Songs
