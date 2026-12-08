@@ -1,5 +1,7 @@
 # Carousel plan (approved by Matthew)
 
+**PAUSED Dec 7, 2026:** carousels are on hold; these topics moved to video-kit/TOPICS.md as explainer video ideas.
+
 The carousel task follows this file. Make the FIRST item below whose short_name has no slides in carousels/ yet. Every claim still gets verified on each run.
 
 ## Series: The Jewish Wedding and the Return of Jesus (6 parts)
