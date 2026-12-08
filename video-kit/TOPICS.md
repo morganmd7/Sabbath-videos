@@ -28,3 +28,8 @@ Hedge debated wedding-custom parallels ("many believe").
 - Why did Mary think the risen Jesus was the gardener? (John 20:15)
 - The strangest word in the Lord's Prayer (epiousios)
 - Why did people tear their clothes? (Joel 2:13)
+
+## Christmas lineup changes (Dec 8)
+- Dec 19: The two birds and Egypt (Lev 12:8, Luke 2:22-24, Matt 2:11-15, Hosea 11:1). Hedge: the gold funding the Egypt trip is a common inference, not stated.
+- Dec 20: The four women in Jesus's family tree (Matt 1:3-6: Tamar, Rahab, Ruth, the wife of Uriah).
+(Replaces "first Christmas carols" and "swaddling cloths".)
