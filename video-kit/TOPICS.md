@@ -1,5 +1,7 @@
 # Video topic backlog (Dec 7, 2026)
 
+**POSTING RULE (Dec 8):** TikTok gets a photo carousel of each video (8 to 11 frames: hook, title, word cards, declaration, share card; slides in tiktok/<name>_N.jpg, autoAddMusic), NOT the Reel. The Reel goes to Instagram, Facebook and YouTube only. Same 9 AM slot and caption.
+
 Carousels are paused (Matthew: "Good topics should just be explainer videos since those do so well"). Former carousel ideas move here as explainer video candidates. Every fact gets verified when the script is written.
 
 ## SCHEDULED: The Wedding series, Dec 27 to Jan 1 (approved by Matthew Dec 7)
