@@ -35,3 +35,18 @@ Hedge debated wedding-custom parallels ("many believe").
 - Dec 19: The two birds and Egypt (Lev 12:8, Luke 2:22-24, Matt 2:11-15, Hosea 11:1). Hedge: the gold funding the Egypt trip is a common inference, not stated.
 - Dec 20: The four women in Jesus's family tree (Matt 1:3-6: Tamar, Rahab, Ruth, the wife of Uriah).
 (Replaces "first Christmas carols" and "swaddling cloths".)
+
+## FORMAT MODEL (Dec 8): contrarian "doesn't mean what you think"
+Matthew picked this as the model. Take a verse or saying people treat as settled, show the common reading, then the Hebrew/Greek or context that changes it. Must be TRUE, verified, not clickbait; land on what the verse really offers (better than the myth). Hooks can be shock statements, which beat questions on TikTok.
+Candidates (verify each when scripting):
+- "Honor your parents": kabed, to give weight (kaved, heavy; kavod, glory)
+- Hope is a rope: tikvah = Rahab's scarlet cord (Joshua 2:18, 21), from qavah
+- "Be still": raphah, let go, drop your hands (Psalm 46:10)
+- "God won't give you more than you can handle": not in the Bible; 1 Cor 10:13 is about temptation, 2 Cor 1:8-9 "beyond our strength"
+- Jeremiah 29:11 was written to exiles told to settle in for 70 years (29:4-10)
+- Philippians 4:13 is about contentment in hunger and plenty (4:11-12)
+- "Money is the root of all evil": "the love of money is a root of all kinds of evils" (1 Tim 6:10)
+- Eye of the needle: no evidence of a "needle gate"; Jesus meant impossible, "with God all things are possible" (Matt 19:24-26)
+- Mary Magdalene was never called a prostitute in the Bible (conflation traced to Gregory the Great's 591 sermon; verify)
+- "Born again" = anothen, from above (John 3:3-7)
+- Abba doesn't mean "Daddy"
