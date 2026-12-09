@@ -1,6 +1,6 @@
 # Video topic backlog (Dec 7, 2026)
 
-**POSTING RULE (Dec 8):** TikTok gets a photo carousel of each video (8 to 11 frames: hook, title, word cards, declaration, share card; slides in tiktok/<name>_N.jpg, autoAddMusic), NOT the Reel. The Reel goes to Instagram, Facebook and YouTube only. Same 9 AM slot and caption.
+**POSTING RULE (Dec 9 update):** TikTok gets a STORY-FIRST photo carousel of each video, NOT the Reel and NOT raw video frames (Matthew: frames didn't tell the story). Build with carousel-kit/tiktok/render.py: 8 to 9 slides at 1080x1350, each with a reference label, a headline that moves the story forward and 1 to 3 sentences of body text, with the video's illustration below. Slide 1 = hook (if the hook answers itself, the answer goes on slide 2). Name Greek/Hebrew words as Greek/Hebrew. Last slide dark: payoff, save, share line, SABBATH MEDITATION. Slides in tiktok/story/<name>_c_N.jpg, autoAddMusic. The Reel goes to Instagram, Facebook and YouTube only. Same 9 AM slot and caption.
 
 Carousels are paused (Matthew: "Good topics should just be explainer videos since those do so well"). Former carousel ideas move here as explainer video candidates. Every fact gets verified when the script is written.
 

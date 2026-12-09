@@ -1,0 +1,81 @@
+{
+"name": "selah_c",
+"slides": [
+{
+"label": "Psalms · Habakkuk",
+"head": "Nobody knows what *\"Selah\"* means.",
+"body": "It's in the Bible 74 times. Swipe to see why that might be the point.",
+"art": {
+"src": "/home/claude/sabbath-videos/tiktok/selah_1.jpg",
+"y0": 1000,
+"y1": 1640
+}
+},
+{
+"label": "Where it appears",
+"head": "*71* times in the Psalms. *3* in Habakkuk.",
+"body": "It sits at the end of lines like a note in the margin. And no one is sure what it meant.",
+"art": {
+"src": "/home/claude/sabbath-videos/tiktok/selah_2.jpg",
+"y0": 800,
+"y1": 1300
+}
+},
+{
+"label": "The Septuagint",
+"head": "Even the ancient Greek translators *didn't seem to know.*",
+"body": "Translating the Hebrew Bible into Greek, they wrote diapsalma, a word just as mysterious.",
+"art": {
+"src": "/home/claude/sabbath-videos/tiktok/selah_3.jpg",
+"y0": 1150,
+"y1": 1600
+}
+},
+{
+"label": "Best guess #1",
+"head": "Most scholars think it's a *musical mark.*",
+"body": "A pause or interlude. The singers stop, and the music plays on.",
+"art": {
+"src": "/home/claude/sabbath-videos/tiktok/selah_4.jpg",
+"y0": 1150,
+"y1": 1600
+}
+},
+{
+"label": "Best guess #2",
+"head": "Others trace it to the Hebrew *salal:* to lift up.",
+"body": "Lift your voice. Lift your eyes. Either way, something rises."
+},
+{
+"label": "Psalm 46:7",
+"head": "But look *where* it shows up.",
+"body": "*\"The LORD of hosts is with us; the God of Jacob is our fortress. Selah.\"* Right after something too big to rush past.",
+"art": {
+"src": "/home/claude/sabbath-videos/tiktok/selah_5.jpg",
+"y0": 1150,
+"y1": 1640
+}
+},
+{
+"label": "Put it together",
+"head": "Pause or lift up, it says the *same thing.*",
+"body": "Stop. Let that land. Then lift your eyes to Him.",
+"art": {
+"src": "/home/claude/sabbath-videos/tiktok/selah_6.jpg",
+"y0": 1150,
+"y1": 1640
+}
+},
+{
+"dark": true,
+"head": "Some truths need a *Selah.*",
+"body": "Save this for later.\nSend it to someone who *needs a Selah today.*",
+"footer": true,
+"art": {
+"src": "/home/claude/sabbath-videos/tiktok/selah_7.jpg",
+"y0": 1380,
+"y1": 1840
+}
+}
+]
+}
