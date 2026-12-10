@@ -14,6 +14,8 @@ Return of Christ and wedding theme going into the new year. One explainer video 
 - Jan 1 Part 6: The last wedding (Revelation 19:7-9; Cana in John 2), New Year's Day, possible declaration Revelation 21:5
 Hedge debated wedding-custom parallels ("many believe").
 
+## SCHEDULED: Jan 3, Call to Me (Jeremiah 33:3, deliverance). Script approved Dec 10, narration recorded (narration/call_to_me.mp3).
+
 ## SCHEDULED: Jan 2, Day One (Daniel 10, persistent prayer). Script approved Dec 8, narration recorded (narration/day_one.mp3).
 
 ## Relationship series (approved earlier)
