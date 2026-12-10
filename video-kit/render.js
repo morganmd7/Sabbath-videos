@@ -1,6 +1,7 @@
+const fs=require('fs');
 // node render.js 0 2 4 ...  saves 12 fps stop-motion frames to frames/XX/, then encodes out/s_XX.mp4
-const {chromium}=require('playwright');const {execFileSync}=require('child_process');const fs=require('fs');
-(async()=>{const idx=process.argv.slice(2).map(Number);const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});const p=await b.newPage({viewport:{width:720,height:1280},deviceScaleFactor:1.5});
+const {chromium}=require('playwright');const {execFileSync}=require('child_process');
+(async()=>{const idx=process.argv.slice(2).map(Number);const b=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:(fs.existsSync('/usr/bin/google-chrome')?{executablePath:'/usr/bin/google-chrome'}:{}));const p=await b.newPage({viewport:{width:720,height:1280},deviceScaleFactor:1.5});
 await p.goto('file://'+__dirname+'/index.html');await p.evaluate(()=>document.fonts.ready);
 for(const i of idx){const {dur,start}=await p.evaluate(i=>loadScene(i),i);const n=Math.round((start+dur)*24)-Math.round(start*24);const name=String(i).padStart(2,'0');
  const dir=`${__dirname}/frames/${name}`;fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});
