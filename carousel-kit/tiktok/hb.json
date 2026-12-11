@@ -1,0 +1,98 @@
+{
+"name": "house_of_bread_c",
+"slides": [
+{
+"label": "Luke 2 · John 6",
+"head": "Why was the Bread of Life born in a town called *House of Bread?*",
+"body": "Swipe to see the thread that runs through it.",
+"art": {
+"src": "/tmp/hbs/v_00.png",
+"y0": 1050,
+"y1": 1700
+}
+},
+{
+"label": "Bethlehem · Hebrew",
+"head": "Beit Lechem means *\"house of bread.\"*",
+"body": "Bethlehem's name was a promise of plenty.",
+"art": {
+"src": "/tmp/hbs/v_02.png",
+"y0": 1150,
+"y1": 1700
+}
+},
+{
+"label": "Ruth 1:1",
+"head": "But the House of Bread once *ran out of bread.*",
+"body": "Ruth's story opens with *\"a famine in the land.\"* A man of Bethlehem takes his family to Moab to survive.",
+"art": {
+"src": "/tmp/hbs/v_03.png",
+"y0": 1150,
+"y1": 1700
+}
+},
+{
+"label": "Ruth 1:6 · 4:13-17",
+"head": "Then God gave His people *food again.*",
+"body": "Naomi comes home with Ruth. Ruth marries Boaz, and from their family comes King David, and from David's line, *Jesus.*",
+"art": {
+"src": "/tmp/hbs/v_04.png",
+"y0": 1000,
+"y1": 1700
+}
+},
+{
+"dark": true,
+"label": "Luke 2:7 · Greek",
+"head": "God's Son is laid in a *manger.*",
+"body": "The Greek is phatne: a feeding trough. The Bread from heaven, placed where the hungry come to eat.",
+"art": {
+"src": "/tmp/hbs/v_05.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"label": "John 6:28",
+"head": "After He fed 5,000, the crowd *wanted more.*",
+"body": "*\"What must we do, to be doing the works of God?\"* They wanted a task.",
+"art": {
+"src": "/tmp/hbs/v_06.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"label": "John 6:29, 35",
+"head": "Jesus gave them *one word: believe.*",
+"body": "*\"This is the work of God, that you believe in him whom he has sent.\"* Then: \"I am the bread of life.\"",
+"art": {
+"src": "/tmp/hbs/v_07.png",
+"y0": 1150,
+"y1": 1720
+}
+},
+{
+"label": "2 Corinthians 5:7",
+"head": "The work isn't earning the bread. It's *trusting the One* who is the bread.",
+"body": "*\"For we walk by faith, not by sight.\"*",
+"art": {
+"src": "/tmp/hbs/v_08.png",
+"y0": 1150,
+"y1": 1700
+}
+},
+{
+"dark": true,
+"label": "Proverbs 3:5",
+"head": "*\"Trust in the LORD with all your heart.\"*",
+"body": "Save this for later.\nSend it to someone who's *hungry for more than bread* this Christmas.",
+"footer": true,
+"art": {
+"src": "/tmp/hbs/v_09.png",
+"y0": 1300,
+"y1": 1840
+}
+}
+]
+}
