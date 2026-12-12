@@ -1,0 +1,109 @@
+{
+ "name": "scroll_in_cave_c",
+ "slides": [
+  {
+   "label": "Guess the book",
+   "head": "\"He was pierced for our transgressions.\" *Which part of the Bible is that from?*",
+   "body": "Most people guess the New Testament. Swipe.",
+   "art": {
+    "src": "/tmp/sc/v_00.png",
+    "y0": 1080,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "Street interviews",
+   "head": "Many guessed Jesus. *It's Isaiah 53.*",
+   "body": "Jewish people were handed this passage and asked who it describes. Many assumed it came from the New Testament.",
+   "art": {
+    "src": "/tmp/sc/v_02.png",
+    "y0": 1000,
+    "y1": 1700
+   }
+  },
+  {
+   "dark": true,
+   "label": "Isaiah 53:3, 5",
+   "head": "\"With his wounds *we are healed.\"*",
+   "body": "\"He was despised and rejected by men, a man of sorrows and acquainted with grief.\"",
+   "art": {
+    "src": "/tmp/sc/v_03.png",
+    "y0": 1250,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "Pierced \u00b7 Hebrew",
+   "head": "Mecholal: *pierced through.*",
+   "body": "From a root meaning to pierce through.",
+   "art": {
+    "src": "/tmp/sc/v_04.png",
+    "y0": 1100,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "Lamb \u00b7 Hebrew",
+   "head": "Seh: the same word as *the Passover lamb.*",
+   "body": "\"Like a lamb that is led to the slaughter... so he opened not his mouth.\" (Isaiah 53:7)",
+   "art": {
+    "src": "/tmp/sc/v_05.png",
+    "y0": 1150,
+    "y1": 1700
+   }
+  },
+  {
+   "dark": true,
+   "label": "The skeptic's question",
+   "head": "Did Christians *write this in later?*",
+   "body": "A cave near the Dead Sea answered that.",
+   "art": {
+    "src": "/tmp/sc/v_06.png",
+    "y0": 1200,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "Qumran \u00b7 1946-47",
+   "head": "Shepherds found *jars in a cave.*",
+   "body": "One held the Great Isaiah Scroll: about 24 feet long, nearly the whole book, *chapter 53 included.*",
+   "art": {
+    "src": "/tmp/sc/v_07.png",
+    "y0": 1050,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "Dating the scroll",
+   "head": "It's older than *the manger.*",
+   "body": "Radiocarbon and handwriting date it to the second century before Christ.",
+   "art": {
+    "src": "/tmp/sc/v_08.png",
+    "y0": 1050,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "Acts 8:34-35",
+   "head": "\"About whom, I ask you, *does the prophet say this?\"*",
+   "body": "Philip began with this Scripture and told him *the good news about Jesus.*",
+   "art": {
+    "src": "/tmp/sc/v_09.png",
+    "y0": 1150,
+    "y1": 1700
+   }
+  },
+  {
+   "dark": true,
+   "label": "Isaiah 53:5",
+   "head": "\"Upon him was the chastisement that *brought us peace.\"*",
+   "body": "Save this for later.\nSend it to someone who thinks the Old Testament has *nothing to say about Jesus.*",
+   "footer": true,
+   "art": {
+    "src": "/tmp/sc/v_11.png",
+    "y0": 1300,
+    "y1": 1840
+   }
+  }
+ ]
+}
