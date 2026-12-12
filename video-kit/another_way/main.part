@@ -1,0 +1,195 @@
+const GRK=(txt,css)=>el('div',`font-family:'Noto Sans','DejaVu Sans',sans-serif;font-weight:700;color:${C.teal};${css}`,0,txt);
+const GROUND=(y,col)=>`<path d="M0 ${y} Q360 ${y-20} 720 ${y} V1280 H0Z" fill="${col||'#D8B878'}" ${K}/>`;
+const GLW=(id,o)=>`<g id="${id}" opacity="${o==null?0:o}">${[64,44,28].map((r,i)=>`<circle r="${r}" fill="#F6C860" opacity="${[.22,.32,.6][i]}"/>`).join('')}</g>`;
+const JOSEPH=(o)=>FIG(Object.assign({robe:'#8A6A44',hood:'#D8C8A8',band:'#6A4A2A',fb:'#4A3020'},o||{}));
+const MARY=(o)=>FIG(Object.assign({robe:'#4A6A9A',hood:'#E8E0D0',band:'#E8E0D0'},o||{}));
+const HOSTM=(o)=>FIG(Object.assign({robe:'#7A4A3A',hood:'#E8E0D0',band:C.gold,fb:'#7A6050'},o||{}));
+const HOSTW=(o)=>FIG(Object.assign({robe:'#B0473A',hood:'#E8D8B8',band:'#E8D8B8'},o||{}));
+const MANGER=`<g><path d="M-44 -34 L44 -34 L32 0 L-32 0Z" fill="#9A7A54" ${K}/><path d="M-40 -34 Q0 -46 40 -34" fill="#E8C870" ${K}/></g>`;
+const BABY=`<g><ellipse cx="0" cy="-40" rx="24" ry="11" fill="#F6F2E8" ${K}/><circle cx="-20" cy="-44" r="9" fill="${SKIN}" ${K}/><path d="M-10 -46 L14 -34 M-6 -34 L10 -46" stroke="#D8CCB4" stroke-width="2"/></g>`;
+const OX=`<g><ellipse rx="40" ry="24" fill="#8A6A4A" ${K}/><path d="M-30 18 V36 M-12 20 V36 M14 20 V36 M30 18 V36" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><ellipse cx="44" cy="-12" rx="16" ry="13" fill="#8A6A4A" ${K}/><path d="M38 -24 q-4 -12 -12 -10 M50 -24 q4 -12 12 -10" stroke="#E8DCC8" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="48" cy="-14" r="2" fill="${INK}"/></g>`;
+const DONKEY=`<g><ellipse rx="34" ry="20" fill="#9A9AA0" ${K}/><path d="M-24 16 V32 M-8 18 V32 M10 18 V32 M24 16 V32" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><ellipse cx="40" cy="-14" rx="13" ry="11" fill="#9A9AA0" ${K}/><path d="M36 -24 l-4 -16 M44 -24 l2 -16" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="-16" r="2" fill="${INK}"/></g>`;
+const STARS=(n)=>Array.from({length:n},(_,i)=>`<circle class="st" cx="${(i*137)%700+10}" cy="${(i*89)%420+120}" r="${2+(i%3)}" fill="#FFF8DC"/>`).join('');
+const BARN=`<g><path d="M-120 0 V-150 L0 -230 L120 -150 V0Z" fill="#A0503A" ${K}/><path d="M-40 0 V-90 H40 V0" fill="#5A3020" ${K}/><path d="M-40 -90 L40 0 M40 -90 L-40 0" stroke="#E8DCC8" stroke-width="5"/><path d="M-130 -146 L0 -240 L130 -146" fill="none" stroke="${INK}" stroke-width="5"/></g>`;
+const HOUSE=(w,h)=>`<g><rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" fill="#E8D2A0" ${K}/><rect x="${-w/2-10}" y="${-h-16}" width="${w+20}" height="18" fill="#B89A68" ${K}/><rect x="-22" y="-74" width="44" height="74" rx="20" fill="#7A5434" ${K}/></g>`;
+const TABLE=`<g><rect x="-150" y="-10" width="300" height="20" rx="4" fill="#8A6A44" ${K}/><path d="M-130 10 V60 M130 10 V60" stroke="${INK}" stroke-width="8"/><ellipse cx="-40" cy="-18" rx="34" ry="10" fill="#E8C070" ${K}/><path d="M40 -40 h28 l-6 30 h-16Z" fill="#9A3A3A" ${K}/></g>`;
+/* ===== Another Way (Magi vs Herod) ===== */
+const T={title:5.04,magoi:9.04,sch:10.08,three:12.88,kings:15.08,trad:16.16,
+ how:18.32,day4:19.92,let:23.52,signs:27.76,otot:28.72,seas:29.92,moad:30.96,appt:31.92,begin:33.6,
+ bal:39.44,aram:41.57,saw:43.72,isee:45.8,star:49.84,tied:54.0,
+ cent:58.2,dan:60.44,chief:62.4,jew:65.04,fam:69.04,rose:73.64,
+ where:76.72,wrong:82.72,herod:84.24,mar:85.76,sons:87.6,roman:90.4,greek:94.4,hus:96.24,huios:98.24,laws:100.08,not:103.28,
+ when:104.8,troub:109.52,tar:110.4,stir:111.6,shaken:112.6,city:115.6,
+ called:117.76,beth:121.36,six:123.56,verse:125.04,faith:126.2,home:127.88,
+ wor:129.84,pros:130.8,three3:133.36,wm:135.56,hsaid:137.68,lying:140.8,fin:142.0,same:144.16,two:145.12,bowed:146.24,plot:147.2,
+ warn:148.32,way:153.92,hodos:154.72,came:157.2,cant:159.68,
+ pit:163.28,power:164.32,wise:167.6,priests:170.4,ones:173.68,
+ d:[179.76,183.76,185.2,187.24],dref:189.52,share:191.6};
+const B=[0,4.95,6.4,18.2,36.8,58.1,76.6,82.6,104.7,117.6,129.7,148.2,163.2,178.6,191.5,197.1];
+const CAP=(c)=>`<path d="M-17 -150 Q-14 -178 0 -186 Q14 -178 17 -150 Q0 -156 -17 -150Z" fill="${c}" ${K}/>`;
+const MAGUS=(robe,cap,fb,look)=>`<g>${FIG({robe,hood:cap,band:C.gold,fb,look:look||0,sash:C.gold})}${CAP(cap)}</g>`;
+const MAGI=(look)=>`<g transform="translate(-80 0)">${MAGUS('#6A3A7A','#B0473A','#3A2A20',look)}</g><g>${MAGUS('#2E6A6A','#E8C870','#6A6A6A',look)}</g><g transform="translate(80 0)">${MAGUS('#9A4A2A','#3A4A7A','#1E1612',look)}</g>`;
+const HEROD=(o)=>`<g>${FIG(Object.assign({robe:'#7A2A4A',hood:'#E8D8B8',band:C.gold,fb:'#5A4030',sash:C.gold},o||{}))}<g transform="translate(0 -168) scale(.42)">${CROWN}</g></g>`;
+const THRONE=`<g><rect x="-60" y="-200" width="120" height="200" rx="10" fill="#C89A3A" ${K}/><rect x="-46" y="-186" width="92" height="120" rx="6" fill="#8A2A3A" ${K}/></g>`;
+const PALACE=`<g><rect x="-300" y="-330" width="600" height="330" fill="#E8D8B8" ${K}/>${[-240,-140,-40,60,160,260].map(x=>`<rect x="${x-14}" y="-300" width="28" height="300" fill="#F6EFE2" ${K}/>`).join('')}<path d="M-320 -330 H320 L300 -360 H-300Z" fill="#C8A870" ${K}/></g>`;
+const BIGSTAR=(id,o)=>`<g id="${id}" opacity="${o==null?1:o}">${[70,46,28].map((r,i)=>`<circle r="${r}" fill="#F6C860" opacity="${[.15,.25,.45][i]}"/>`).join('')}<path d="M0 -30 L7 -7 L30 0 L7 7 L0 30 L-7 7 L-30 0 L-7 -7Z" fill="#FFF4C8" ${K} stroke-width="2"/></g>`;
+const SCROLL=`<g><rect x="-50" y="-30" width="100" height="60" fill="#F2E6C8" ${K}/><rect x="-60" y="-36" width="14" height="72" rx="7" fill="#B89A68" ${K}/><rect x="46" y="-36" width="14" height="72" rx="7" fill="#B89A68" ${K}/><path d="M-36 -14 H36 M-36 0 H30 M-36 14 H24" stroke="#8A7A5A" stroke-width="3"/></g>`;
+const PIG=`<g><ellipse rx="54" ry="34" fill="#F0B8B0" ${K}/><ellipse cx="54" cy="-6" rx="26" ry="22" fill="#F0B8B0" ${K}/><ellipse cx="74" cy="-2" rx="10" ry="8" fill="#E89A92" ${K} stroke-width="2"/><circle cx="56" cy="-14" r="2.5" fill="${INK}"/><path d="M44 -26 l6 -12 l6 10" fill="#E89A92" ${K} stroke-width="2"/><path d="M-36 30 V48 M-14 32 V48 M16 32 V48 M36 30 V48" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M-54 -6 q-14 -6 -10 8 q4 8 -6 8" fill="none" stroke="${INK}" stroke-width="3"/></g>`;
+const CHIP=(id,x,y,txt,col,w)=>`<g id="${id}" opacity="0" transform="translate(${x} ${y})"><rect x="${-(w||170)/2}" y="-26" width="${w||170}" height="52" rx="26" fill="${col||'#F6EFE2'}" ${K}/><text y="9" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="23" fill="${col?'#FFF':INK}">${txt}</text></g>`;
+const HEBW=(txt,css)=>el('div',`font-family:Heb;color:${C.teal};${css}`,0,txt);
+const KN=(r,c)=>KNEEL.replace(/#9A8A74/g,r).replace('#B8AA92',c).replace(/<circle cx="-?\d+" cy="-?\d+" r="4" fill="#E2D6B8"\/>/g,'');
+const NIGHT='#24304E';
+const fade=(n,t,a,d)=>n.setAttribute('opacity',eo(pr(t,a,d||.5)).toFixed(2));
+const twinkle=(s,t)=>[...s.querySelectorAll('.st')].forEach((x,i)=>x.setAttribute('opacity',(.5+.5*Math.sin(t*3+i*1.3)).toFixed(2)));
+
+/* 0 hook */
+SC.push({build(){clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/><g transform="translate(360 1110)">${PALACE}</g>${GROUND(1110,'#C8A870')}<g transform="translate(520 1110) scale(1.15)">${THRONE}<g transform="translate(0 -20)">${HEROD({look:-4})}</g></g><g id="mg" transform="translate(-120 1120) scale(1.1)">${MAGI(4)}</g>`;
+ const h=HEAD('What happens when you ask a <span style="color:'+C.or+'">paranoid king</span> where the <span style="color:'+C.or+'">new king</span> is?','left:110px;top:210px;width:500px;font-size:48px');
+ const mg=q(s,'mg');
+ return t=>{rise(h,t,0,.25);mg.setAttribute('transform',`translate(${-120+eio(pr(t,.2,3.5))*330} 1120) scale(1.1)`);walk(mg,t,t<3.7?1:0)}}});
+/* 1 title */
+SC.push({build(){clear(NIGHT);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${NIGHT}"/>${STARS(18)}${GROUND(1110,'#6A5A44')}<g transform="translate(360 640)">${BIGSTAR('bs')}</g><g transform="translate(360 1110) scale(1.1)">${MAGI(0)}</g>`;
+ LAB('MATTHEW 2','left:0;width:720px;text-align:center;top:236px;color:'+C.gold);
+ const h=HEAD('Another Way','left:0;width:720px;text-align:center;top:276px;font-size:64px;white-space:nowrap;color:'+C.cream);
+ const sub=BODY('The magi, and the king who feared a baby','left:110px;width:500px;text-align:center;top:370px;font-size:30px;color:'+C.cream);
+ return t=>{pop(h,t,0,0,.35);pop(sub,t,.3,0,.35);twinkle(s,t)}}});
+/* 2 magoi */
+SC.push({build(){const z=this.start;clear(NIGHT);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${NIGHT}"/>${STARS(18)}${GROUND(1110,'#6A5A44')}<g transform="translate(360 1110) scale(1.25)">${MAGI(-2)}</g><g transform="translate(560 960) scale(.8)">${SCROLL}</g>
+  ${CHIP('c1',230,770,'Not "three"','#B0473A',190)}${CHIP('c2',490,770,'Not "kings"','#B0473A',190)}`;
+ LAB('WISE MEN · GREEK','left:110px;top:200px;color:'+C.gold);
+ const hw=GRK('μάγοι','left:110px;top:230px;font-size:70px;color:#8ED0D8');
+ const tr=LAB('MAGOI (MAH-GOY)','left:110px;top:330px;color:'+C.cream+';letter-spacing:4px');
+ const b=BODY('Scholars and <span style="color:#F6C860">star-watchers</span> from the east.','left:110px;top:372px;width:500px;font-size:34px;color:'+C.cream);
+ const c=BODY('Matthew never gives a number or a crown. That came later, from tradition.','left:110px;top:500px;width:500px;font-size:28px;color:'+C.cream);
+ const c1=q(s,'c1'),c2=q(s,'c2');
+ return t=>{rise(hw,t,T.magoi-z-.4);rise(tr,t,T.magoi-z-.2);rise(b,t,T.sch-z-.3);fade(c1,t,T.three-z);fade(c2,t,T.kings-z);rise(c,t,T.trad-z-.3);twinkle(s,t)}}});
+/* 3 signs and seasons */
+SC.push({build(){const z=this.start;clear(NIGHT);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${NIGHT}"/>${STARS(26)}<circle cx="560" cy="1000" r="60" fill="#F2EAD0" ${K}/><circle cx="586" cy="986" r="54" fill="${NIGHT}"/>${GROUND(1150,'#4A4A3A')}<g transform="translate(200 1150) scale(1.1)">${MAGUS('#2E6A6A','#E8C870','#6A6A6A',-3)}</g>`;
+ const a=HEAD('So how did they <span style="color:#F6C860">know?</span>','left:110px;top:200px;width:500px;font-size:46px;color:'+C.cream);
+ LAB('GENESIS 1:14 · ESV','left:110px;top:322px;color:'+C.gold);
+ const b=BODY('"Let them be for <span style="color:#F6C860">signs</span> and for <span style="color:#F6C860">seasons</span>, and for days and years."','left:110px;top:354px;width:500px;font-size:30px;color:'+C.cream);
+ const w1=HEBW('אֹתֹת','left:110px;top:480px;font-size:60px;color:#8ED0D8');
+ const t1=LAB('OTOT · HEBREW: SIGNS','left:250px;top:508px;color:'+C.cream);
+ const w2=HEBW('מוֹעֲדִים','left:110px;top:570px;font-size:60px;color:#8ED0D8');
+ const t2=LAB('MO\'ADIM · HEBREW: APPOINTED TIMES','left:110px;top:660px;color:'+C.cream);
+ const c=BODY('From the beginning, the sky was meant to <span style="color:#F6C860">point to something.</span>','left:110px;top:710px;width:500px;font-size:30px;color:'+C.cream);
+ return t=>{rise(a,t,0,.3);rise(b,t,T.let-z-.3);rise(w1,t,T.signs-z);rise(t1,t,T.otot-z);rise(w2,t,T.seas-z);rise(t2,t,T.moad-z);rise(c,t,T.begin-z-.3);twinkle(s,t)}}});
+/* 4 Balaam */
+SC.push({build(){const z=this.start;clear(NIGHT);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${NIGHT}"/>${STARS(20)}<g transform="translate(580 880) scale(.7)">${BIGSTAR('bs',0)}</g><path d="M0 1160 Q200 1010 380 1060 Q560 1110 720 1080 V1280 H0Z" fill="#5A5A44" ${K}/><g transform="translate(200 1060) scale(1.25)">${FIG({robe:'#7A5A3A',hood:'#C8B898',band:'#7A5A3A',fb:'#B8B0A8',look:4})}</g>`;
+ const a=HEAD('Balaam was a prophet <span style="color:#F6C860">from the east.</span>','left:110px;top:200px;width:500px;font-size:42px;color:'+C.cream);
+ LAB('NUMBERS 23:7 · 24:17 · ESV','left:110px;top:316px;color:'+C.gold);
+ const b=BODY('"From Aram Balak has brought me."','left:110px;top:350px;width:500px;font-size:28px;color:'+C.cream);
+ const c=BODY('"I see him, but not now; I behold him, but not near: <span style="color:#F6C860">a star shall come out of Jacob</span>, and a scepter shall rise out of Israel."','left:110px;top:410px;width:500px;font-size:30px;color:'+C.cream);
+ const d=HEAD('A star tied to a <span style="color:#F6C860">king.</span>','left:110px;top:620px;width:500px;font-size:38px;color:'+C.cream);
+ const bs=q(s,'bs');
+ return t=>{rise(a,t,T.bal-z-.4);rise(b,t,T.aram-z-.2);rise(c,t,T.isee-z-.2);fade(bs,t,T.star-z,1);rise(d,t,T.tied-z-.2);twinkle(s,t)}}});
+/* 5 Daniel in Babylon */
+SC.push({build(){const z=this.start;clear('#E8D8B8');const s=full();
+ const wise=[[470,.85],[560,.85],[650,.85]].map(([x,k],i)=>`<g transform="translate(${x} 1100) scale(${k})">${MAGUS(['#6A3A7A','#2E6A6A','#9A4A2A'][i],['#B0473A','#E8C870','#3A4A7A'][i],['#3A2A20','#6A6A6A','#1E1612'][i],-3)}</g>`).join('');
+ s.innerHTML=`<rect width="720" height="1280" fill="#E8D8B8"/><path d="M60 1100 V880 H200 V820 H320 V880 H460 V760 H600 V1100Z" fill="#D2B48A" ${K} opacity=".55"/>${GROUND(1100,'#C8A870')}<g transform="translate(230 1100) scale(1.35)">${FIG({robe:'#3A4A8A',hood:'#E8E0D0',band:C.gold,fb:'#3A2A20',sash:C.gold,look:3})}</g>${wise}<g id="sc" opacity="0" transform="translate(360 1170) scale(.9)">${SCROLL}</g>`;
+ LAB('DANIEL 2:48','left:110px;top:200px');
+ const a=HEAD('In Babylon, the king made Daniel <span style="color:'+C.or+'">chief over all the wise men.</span>','left:110px;top:236px;width:500px;font-size:40px');
+ const b=BODY('A Jewish prophet, in charge of the very class the magi came from.','left:110px;top:400px;width:500px;font-size:30px');
+ const c=BODY('Many Jewish families stayed in the east after the exile, <span style="color:'+C.or+'">carrying the Scriptures</span> with them.','left:110px;top:510px;width:500px;font-size:28px');
+ const sc=q(s,'sc');
+ return t=>{rise(a,t,T.dan-z-.6);rise(b,t,T.jew-z-.3);rise(c,t,T.fam-z-.3);fade(sc,t,T.fam-z+2)}}});
+/* 6 where is he */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/><g transform="translate(360 1110)">${PALACE}</g>${GROUND(1110,'#C8A870')}<g transform="translate(540 1110) scale(1.2)">${THRONE}<g transform="translate(0 -20)">${HEROD({look:-4})}</g></g><g transform="translate(240 1120) scale(1.15)">${MAGI(4)}</g>`;
+ LAB('MATTHEW 2:2 · ESV','left:110px;top:200px');
+ const a=HEAD('"Where is he who has been born <span style="color:'+C.or+'">king of the Jews?</span>','left:110px;top:236px;width:500px;font-size:40px');
+ const b=BODY('For we saw his star when it rose and have come to worship him."','left:110px;top:390px;width:500px;font-size:32px');
+ return t=>{rise(a,t,0,.3);rise(b,t,T.where-z+2.4)}}});
+/* 7 Herod */
+SC.push({build(){const z=this.start;clear('#3A2A34');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#3A2A34"/>${GROUND(1110,'#5A4A44')}<g id="hr" transform="translate(220 1110) scale(1.4)">${HEROD({look:3})}</g><g id="pg" opacity="0" transform="translate(500 1080) scale(1.3)">${PIG}</g>`;
+ const a=HEAD('They asked <span style="color:#F08A6A">the wrong man.</span>','left:110px;top:196px;width:500px;font-size:42px;color:'+C.cream);
+ const b=BODY('Herod the Great executed his own wife, Mariamne. Years later, two of their sons.','left:110px;top:318px;width:500px;font-size:28px;color:'+C.cream);
+ const c=LAB('A JOKE ATTRIBUTED TO CAESAR AUGUSTUS','left:110px;top:430px;color:'+C.gold);
+ const d1=el('div',`left:110px;top:462px;width:500px;font-family:Fraunces;font-weight:700;font-size:30px;color:${C.cream}`,0,'Better to be Herod\'s <b style="color:#F6C860">pig</b> than his <b style="color:#F6C860">son.</b>');
+ const g1=GRK('ὗς','left:110px;top:550px;font-size:54px;color:#8ED0D8');
+ const l1=LAB('HUS · GREEK: PIG','left:190px;top:572px;color:'+C.cream);
+ const g2=GRK('υἱός','left:110px;top:622px;font-size:54px;color:#8ED0D8');
+ const l2=LAB('HUIOS · GREEK: SON','left:230px;top:644px;color:'+C.cream);
+ const e=BODY('Herod kept Jewish food laws. His pigs were safe. <span style="color:#F08A6A">His sons were not.</span>','left:110px;top:712px;width:500px;font-size:28px;color:'+C.cream);
+ const pg=q(s,'pg');
+ return t=>{rise(a,t,0,.3);rise(b,t,T.herod-z-.3);rise(c,t,T.roman-z-.2);rise(d1,t,T.greek-z);rise(g1,t,T.hus-z-.2);rise(l1,t,T.hus-z);rise(g2,t,T.huios-z-.2);rise(l2,t,T.huios-z);fade(pg,t,T.hus-z);rise(e,t,T.laws-z-.2)}}});
+/* 8 troubled */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/><g transform="translate(360 1000)"><ellipse rx="230" ry="80" fill="#B8A078" ${K}/><ellipse id="wt" rx="200" ry="62" fill="#6AA8C8"/><g id="sw">${[0,1,2,3].map(i=>`<path d="M${-150+i*30} 0 Q${-60+i*20} ${-40+i*8} ${40+i*10} ${-10} Q${120-i*10} ${20} ${60-i*20} ${30}" stroke="#FFFFFF" stroke-width="4" fill="none" opacity=".6"/>`).join('')}</g></g>`;
+ LAB('MATTHEW 2:3 · ESV','left:110px;top:200px');
+ const a=HEAD('"When Herod the king heard this, he was <span style="color:'+C.or+'">troubled</span>, and all Jerusalem with him."','left:110px;top:236px;width:500px;font-size:38px');
+ const hw=GRK('ταράσσω','left:110px;top:430px;font-size:58px');
+ const tr=LAB('TARASSO (tah-RAHS-so) · GREEK','left:110px;top:510px;color:'+INK);
+ const b=BODY('Stirred up. Shaken, like water <span style="color:'+C.or+'">churned until it\'s muddy.</span>','left:110px;top:550px;width:500px;font-size:30px');
+ const c=BODY('A whole city holding its breath.','left:110px;top:650px;width:500px;font-size:28px');
+ const wt=q(s,'wt'),sw=q(s,'sw');
+ return t=>{rise(a,t,0,.3);rise(hw,t,T.troub-z-.2);rise(tr,t,T.tar-z);rise(b,t,T.stir-z-.2);rise(c,t,T.city-z-.2);const k=eo(pr(t,T.shaken-z,2));wt.setAttribute('fill',mix('#6AA8C8','#8A7048',k));sw.setAttribute('transform',`rotate(${t*60*k})`)}}});
+/* 9 the priests */
+SC.push({build(){const z=this.start;clear('#E8D8B8');const s=full();
+ const pr2=[[120,'#F6F2E8'],[210,'#E8E0D0']].map(([x,c])=>`<g transform="translate(${x} 1100) scale(1.1)">${FIG({robe:c,hood:'#3A4A7A',band:C.gold,fb:'#6A6A6A',look:3})}</g>`).join('');
+ s.innerHTML=`<rect width="720" height="1280" fill="#E8D8B8"/>${GROUND(1100,'#C8A870')}${pr2}<g transform="translate(330 1060) scale(.8)">${SCROLL}</g><g id="mg" transform="translate(560 1110) scale(.9)">${MAGI(4)}</g><g transform="translate(600 880) scale(.6)">${BIGSTAR('bs')}</g>`;
+ LAB('MATTHEW 2:4-6 · MICAH 5:2','left:110px;top:200px');
+ const a=HEAD('The chief priests knew right away: <span style="color:'+C.or+'">Bethlehem.</span>','left:110px;top:236px;width:500px;font-size:40px');
+ const b=BODY('About six miles away.','left:110px;top:350px;width:500px;font-size:30px');
+ const l1=HEAD('They had the verse.','left:110px;top:430px;width:500px;font-size:36px');
+ const l2=HEAD('The foreigners had <span style="color:'+C.or+'">the faith.</span>','left:110px;top:490px;width:500px;font-size:36px');
+ const l3=HEAD('The experts <span style="color:#B0473A">stayed home.</span>','left:110px;top:600px;width:500px;font-size:36px');
+ const mg=q(s,'mg');
+ return t=>{rise(a,t,T.beth-z-.6);rise(b,t,T.six-z-.2);rise(l1,t,T.verse-z-.2);rise(l2,t,T.faith-z-.4);rise(l3,t,T.home-z-.4);mg.setAttribute('transform',`translate(${560+eio(pr(t,T.faith-z,4))*200} 1110) scale(.9)`);walk(mg,t,(t>T.faith-z&&t<T.faith-z+4)?1:0)}}});
+/* 10 proskyneo */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<g transform="translate(140 1110) scale(1.3)">${KN('#6A3A7A','#B0473A')}</g><g transform="translate(290 1110) scale(1.3)">${KN('#2E6A6A','#E8C870')}</g><g transform="translate(560 1110) scale(1.25)">${HEROD({look:-3,sad:true})}</g>`+
+  CHIP('c1',360,690+60,'2:2 · came to worship','#2E6A6A',300)+CHIP('c2',360,820,'2:8 · Herod\'s lie','#B0473A',300)+CHIP('c3',360,890,'2:11 · fell down and worshiped','#2E6A6A',360);
+ LAB('WORSHIP · GREEK','left:110px;top:196px');
+ const hw=GRK('προσκυνέω','left:110px;top:226px;font-size:58px');
+ const tr=LAB('PROSKUNEO (pros-koo-NEH-oh): TO BOW LOW','left:110px;top:304px;color:'+INK);
+ const b=BODY('It shows up three times in this story.','left:110px;top:344px;width:500px;font-size:30px');
+ const c=BODY('Herod: <span style="color:#B0473A">"that I too may come and worship him."</span> He was lying.','left:110px;top:430px;width:500px;font-size:28px');
+ const d=HEAD('Same word. Two hearts. <span style="color:'+C.or+'">One bowed. One plotted.</span>','left:110px;top:530px;width:500px;font-size:38px');
+ const C3=['c1','c2','c3'].map(i=>q(s,i));
+ return t=>{rise(hw,t,T.wor-z-.2);rise(tr,t,T.pros-z);rise(b,t,T.three3-z-.2);fade(C3[0],t,T.wm-z);fade(C3[1],t,T.hsaid-z);rise(c,t,T.hsaid-z-.2);fade(C3[2],t,T.fin-z);rise(d,t,T.same-z-.2)}}});
+/* 11 another way */
+SC.push({build(){const z=this.start;clear(NIGHT);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${NIGHT}"/>${STARS(20)}<path d="M0 1000 Q360 960 720 1000 V1280 H0Z" fill="#5A5A44" ${K}/>
+  <path d="M360 1280 Q360 1120 200 1000" stroke="#C8A870" stroke-width="40" fill="none" opacity=".7"/><path d="M360 1280 Q380 1120 600 990" stroke="#E8C870" stroke-width="40" fill="none"/>
+  <g transform="translate(170 1000) scale(.45)">${PALACE}</g><text x="120" y="820" font-family="Fraunces" font-weight="800" font-size="20" fill="${C.cream}">HEROD</text>
+  <g id="mg" transform="translate(360 1200) scale(.8)">${MAGI(3)}</g>`;
+ LAB('MATTHEW 2:12 · ESV','left:110px;top:196px;color:'+C.gold);
+ const a=BODY('"And being warned in a dream not to return to Herod, they departed to their own country <span style="color:#F6C860">by another way.</span>"','left:110px;top:230px;width:500px;font-size:32px;color:'+C.cream);
+ const hw=GRK('ὁδός','left:110px;top:400px;font-size:58px;color:#8ED0D8');
+ const tr=LAB('HODOS (ho-DOSS) · GREEK: A ROAD, A PATH','left:110px;top:480px;color:'+C.cream);
+ const b=HEAD('You can\'t really meet Jesus and go home <span style="color:#F6C860">the same way you came.</span>','left:110px;top:530px;width:500px;font-size:36px;color:'+C.cream);
+ const mg=q(s,'mg');
+ return t=>{rise(a,t,0,.3);rise(hw,t,T.way-z-.2);rise(tr,t,T.hodos-z);rise(b,t,T.cant-z-.3);const k=eio(pr(t,T.came-z,5));mg.setAttribute('transform',`translate(${360+k*170} ${1200-k*180}) scale(${.8-k*.35})`);walk(mg,t,(t>T.came-z&&t<T.came-z+5)?1:0);twinkle(s,t)}}});
+/* 12 put it together */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8A870')}<g transform="translate(140 1110) scale(.95)">${HEROD({look:2})}</g><g transform="translate(360 1110) scale(.85)">${MAGI(0)}</g><g transform="translate(600 1110) scale(.95)">${FIG({robe:'#F6F2E8',hood:'#3A4A7A',band:C.gold,fb:'#6A6A6A',look:-2})}</g>`;
+ LAB('PUT IT TOGETHER','left:110px;top:200px');
+ const l1=BODY('Herod had power, and it made him <span style="color:#B0473A">afraid of a baby.</span>','left:110px;top:236px;width:500px;font-size:32px');
+ const l2=BODY('The wise men read the signs, and <span style="color:'+C.or+'">made the trip.</span>','left:110px;top:336px;width:500px;font-size:32px');
+ const l3=BODY('The priests read the same Scriptures, and <span style="color:#B0473A">stayed home.</span>','left:110px;top:436px;width:500px;font-size:32px');
+ const l4=HEAD('The ones with the long road found him, and <span style="color:'+C.or+'">went home changed.</span>','left:110px;top:546px;width:500px;font-size:36px');
+ return t=>{rise(l1,t,T.power-z-.4);rise(l2,t,T.wise-z-.2);rise(l3,t,T.priests-z-.2);rise(l4,t,T.ones-z-.2)}}});
+/* 13 declaration */
+SC.push({build(){const z=this.start;clear(C.navy);const s=full();
+ s.innerHTML=`<g transform="translate(360 1000) scale(.8)">${BIGSTAR('pt',0)}</g><path d="M60 1180 Q360 1120 660 1180" stroke="${C.gold}" stroke-width="8" fill="none" stroke-dasharray="2 22" stroke-linecap="round"/>`;
+ const say=LAB('SAY IT WITH ME','left:110px;top:200px;color:'+C.gold);
+ const L=['"When they saw the star, they rejoiced exceedingly with great joy.','And going into the house,','they saw the child with Mary his mother,','and they fell down and worshiped him."'];
+ const tops=[240,390,450,550];
+ const els=L.map((l,i)=>el('div',`left:110px;top:${tops[i]}px;width:500px;font-family:Fraunces;font-weight:800;font-size:34px;line-height:1.15;color:${i>2?C.gold:C.cream}`,0,l));
+ const r=LAB('MATTHEW 2:10-11 · ESV','left:110px;top:660px;color:'+C.cream);
+ const pt=q(s,'pt');
+ return t=>{rise(say,t,.1);els.forEach((x,i)=>rise(x,t,T.d[i]-z-.1));rise(r,t,T.dref-z);fade(pt,t,T.d[0]-z,1.2)}}});
+/* 14 share */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/><g id="pl" transform="translate(360 860)"><path d="M-70 10 L80 -60 L20 70 L4 26Z" fill="#FFFFFF" ${K}/><path d="M4 26 L80 -60" ${K}/><path d="M4 26 L-6 60 L20 40" fill="#E8DCC8" ${K}/></g>`;
+ LAB('SHARE THIS','left:0;width:720px;text-align:center;top:250px');
+ const a=HEAD('If God is leading you home <span style="color:'+C.or+'">another way</span>, send this to someone walking it with you.','left:110px;top:290px;width:500px;text-align:center;font-size:42px');
+ const pl=q(s,'pl');
+ return t=>{pop(a,t,T.share-z-.6);pl.setAttribute('transform',`translate(${360+Math.sin(t*1.5)*20} ${860-Math.sin(t*2)*14}) rotate(${Math.sin(t*1.5)*6})`)}}});
