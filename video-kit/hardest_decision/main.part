@@ -1,0 +1,138 @@
+const GRK=(txt,css)=>el('div',`font-family:'Noto Sans','DejaVu Sans',sans-serif;font-weight:700;color:${C.teal};${css}`,0,txt);
+const GROUND=(y,col)=>`<path d="M0 ${y} Q360 ${y-20} 720 ${y} V1280 H0Z" fill="${col||'#D8B878'}" ${K}/>`;
+const GLW=(id,o)=>`<g id="${id}" opacity="${o==null?0:o}">${[64,44,28].map((r,i)=>`<circle r="${r}" fill="#F6C860" opacity="${[.22,.32,.6][i]}"/>`).join('')}</g>`;
+const JOSEPH=(o)=>FIG(Object.assign({robe:'#8A6A44',hood:'#D8C8A8',band:'#6A4A2A',fb:'#4A3020'},o||{}));
+const MARY=(o)=>FIG(Object.assign({robe:'#4A6A9A',hood:'#E8E0D0',band:'#E8E0D0'},o||{}));
+const HOSTM=(o)=>FIG(Object.assign({robe:'#7A4A3A',hood:'#E8E0D0',band:C.gold,fb:'#7A6050'},o||{}));
+const HOSTW=(o)=>FIG(Object.assign({robe:'#B0473A',hood:'#E8D8B8',band:'#E8D8B8'},o||{}));
+const MANGER=`<g><path d="M-44 -34 L44 -34 L32 0 L-32 0Z" fill="#9A7A54" ${K}/><path d="M-40 -34 Q0 -46 40 -34" fill="#E8C870" ${K}/></g>`;
+const BABY=`<g><ellipse cx="0" cy="-40" rx="24" ry="11" fill="#F6F2E8" ${K}/><circle cx="-20" cy="-44" r="9" fill="${SKIN}" ${K}/><path d="M-10 -46 L14 -34 M-6 -34 L10 -46" stroke="#D8CCB4" stroke-width="2"/></g>`;
+const OX=`<g><ellipse rx="40" ry="24" fill="#8A6A4A" ${K}/><path d="M-30 18 V36 M-12 20 V36 M14 20 V36 M30 18 V36" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><ellipse cx="44" cy="-12" rx="16" ry="13" fill="#8A6A4A" ${K}/><path d="M38 -24 q-4 -12 -12 -10 M50 -24 q4 -12 12 -10" stroke="#E8DCC8" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="48" cy="-14" r="2" fill="${INK}"/></g>`;
+const DONKEY=`<g><ellipse rx="34" ry="20" fill="#9A9AA0" ${K}/><path d="M-24 16 V32 M-8 18 V32 M10 18 V32 M24 16 V32" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><ellipse cx="40" cy="-14" rx="13" ry="11" fill="#9A9AA0" ${K}/><path d="M36 -24 l-4 -16 M44 -24 l2 -16" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="-16" r="2" fill="${INK}"/></g>`;
+const STARS=(n)=>Array.from({length:n},(_,i)=>`<circle class="st" cx="${(i*137)%700+10}" cy="${(i*89)%420+120}" r="${2+(i%3)}" fill="#FFF8DC"/>`).join('');
+const BARN=`<g><path d="M-120 0 V-150 L0 -230 L120 -150 V0Z" fill="#A0503A" ${K}/><path d="M-40 0 V-90 H40 V0" fill="#5A3020" ${K}/><path d="M-40 -90 L40 0 M40 -90 L-40 0" stroke="#E8DCC8" stroke-width="5"/><path d="M-130 -146 L0 -240 L130 -146" fill="none" stroke="${INK}" stroke-width="5"/></g>`;
+const HOUSE=(w,h)=>`<g><rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" fill="#E8D2A0" ${K}/><rect x="${-w/2-10}" y="${-h-16}" width="${w+20}" height="18" fill="#B89A68" ${K}/><rect x="-22" y="-74" width="44" height="74" rx="20" fill="#7A5434" ${K}/></g>`;
+const TABLE=`<g><rect x="-150" y="-10" width="300" height="20" rx="4" fill="#8A6A44" ${K}/><path d="M-130 10 V60 M130 10 V60" stroke="${INK}" stroke-width="8"/><ellipse cx="-40" cy="-18" rx="34" ry="10" fill="#E8C070" ${K}/><path d="M40 -40 h28 l-6 30 h-16Z" fill="#9A3A3A" ${K}/></g>`;
+/* ===== The Hardest Decision (Joseph) ===== */
+const T={mat:7.92,bind:15.79,husb:17.96,end:20.8,v19:22.72,
+ just:29.76,dik:30.72,righ:32.96,man:33.92,
+ put:36.16,dg:38.48,pub:40.08,shows:41.76,col:44.4,right:48.32,ref:50.56,
+ his:51.76,chose:54.4,
+ but:57.68,donot:62.88,woke:65.84,
+ wait:70.24,barg:71.24,carried:72.48,
+ then:76.16,naming:79.52,claimed:81.76,heir:84.56,
+ god:87.92,obeyed:93.08,
+ d:[96.88,99.4,102.44,103.84],dref:106.08,share:108.08};
+const B=[0,5.9,7.8,22.6,29.6,36.0,51.6,57.5,70.0,76.0,86.6,95.4,107.8,111.8];
+const fade=(n,t,a,d)=>n.setAttribute('opacity',eo(pr(t,a,d||.5)).toFixed(2));
+const ANGEL=(id)=>`<g id="${id||''}"><path d="M-14 -110 Q-90 -150 -70 -40 Q-40 -70 -14 -70Z" fill="#FFFFFF" ${K}/><path d="M14 -110 Q90 -150 70 -40 Q40 -70 14 -70Z" fill="#FFFFFF" ${K}/>${FIG({robe:'#FBF8F0',hair:'#C89A4A',look:0})}<ellipse cx="0" cy="-174" rx="18" ry="5" fill="none" stroke="${C.gold}" stroke-width="4"/></g>`;
+const SLEEPER=`<g><rect x="-110" y="-14" width="220" height="20" rx="8" fill="#B89A68" ${K}/><g transform="translate(-10 -10) rotate(-90)">${FIG({robe:'#8A6A44',hood:'#D8C8A8',band:'#6A4A2A',fb:'#4A3020'})}</g></g>`;
+const BUBBLE=(x,y,id)=>`<g id="${id}" opacity="0" transform="translate(${x} ${y})"><path d="M-40 -26 H40 Q52 -26 52 -14 V8 Q52 20 40 20 H-6 L-18 34 L-16 20 H-40 Q-52 20 -52 8 V-14 Q-52 -26 -40 -26Z" fill="#FFFFFF" ${K}/><circle cx="-18" cy="-3" r="5" fill="${INK}"/><circle cx="0" cy="-3" r="5" fill="${INK}"/><circle cx="18" cy="-3" r="5" fill="${INK}"/></g>`;
+const RINGS=`<g><circle cx="-14" r="22" fill="none" stroke="${C.gold}" stroke-width="7"/><circle cx="14" r="22" fill="none" stroke="${C.gold}" stroke-width="7"/></g>`;
+const NIGHT='#24304E';
+const SCROLLJ=`<g><rect x="-50" y="-30" width="100" height="60" fill="#F2E6C8" ${K}/><rect x="-60" y="-36" width="14" height="72" rx="7" fill="#B89A68" ${K}/><rect x="46" y="-36" width="14" height="72" rx="7" fill="#B89A68" ${K}/><path d="M-36 -14 H36 M-36 0 H30 M-36 14 H24" stroke="#8A7A5A" stroke-width="3"/></g>`;
+
+/* 0 hook */
+SC.push({build(){clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8A870')}<g transform="translate(250 1110) scale(1.5)">${JOSEPH({look:3,sad:true})}</g><g id="mr" transform="translate(470 1110) scale(1.45)">${MARY({look:-3})}</g>`;
+ const h=HEAD('What would you do if the woman you were about to marry was <span style="color:'+C.or+'">pregnant</span>, and you knew <span style="color:'+C.or+'">the child wasn\'t yours?</span>','left:110px;top:210px;width:500px;font-size:44px');
+ return t=>{rise(h,t,0,.25)}}});
+/* 1 title */
+SC.push({build(){clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<g transform="translate(300 1110) scale(1.4)">${JOSEPH({look:2})}</g><g transform="translate(420 1110) scale(1.35)">${MARY({look:-2})}</g>`;
+ LAB('MATTHEW 1:18-25','left:0;width:720px;text-align:center;top:236px');
+ const h=HEAD('The Hardest Decision','left:0;width:720px;text-align:center;top:276px;font-size:56px;white-space:nowrap');
+ const sub=BODY('What Joseph did before he knew','left:0;width:720px;text-align:center;top:360px;font-size:30px');
+ return t=>{pop(h,t,0,0,.35);pop(sub,t,.3,0,.35)}}});
+/* 2 betrothal */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8A870')}<g transform="translate(200 1110) scale(1.3)">${JOSEPH({look:3})}</g><g transform="translate(520 1110) scale(1.3)">${MARY({look:-3})}</g><g id="rg" opacity="0" transform="translate(360 900) scale(1.3)">${RINGS}</g>`;
+ LAB('MATTHEW 1:18 · ESV','left:110px;top:200px');
+ const a=BODY('"When his mother Mary had been betrothed to Joseph, before they came together, she was found to be <span style="color:'+C.or+'">with child."</span>','left:110px;top:236px;width:500px;font-size:32px');
+ const b=HEAD('Betrothal was <span style="color:'+C.or+'">legally binding.</span>','left:110px;top:420px;width:500px;font-size:38px');
+ const c=BODY('Matthew already calls Joseph "her husband." Ending it would take <span style="color:'+C.or+'">a divorce.</span>','left:110px;top:530px;width:500px;font-size:30px');
+ const rg=q(s,'rg');
+ return t=>{rise(a,t,0,.3);rise(b,t,T.bind-z-.3);fade(rg,t,T.bind-z);rise(c,t,T.husb-z-.2)}}});
+/* 3 verse 19 */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<g transform="translate(360 1110) scale(1.6)">${JOSEPH({look:0,sad:true})}</g>`;
+ LAB('MATTHEW 1:19 · ESV','left:110px;top:200px');
+ const a=HEAD('"And her husband Joseph, being a <span style="color:'+C.or+'">just</span> man and unwilling to <span style="color:'+C.or+'">put her to shame</span>, resolved to divorce her quietly."','left:110px;top:236px;width:500px;font-size:40px');
+ return t=>{rise(a,t,0,.3)}}});
+/* 4 dikaios */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<g transform="translate(360 1110) scale(1.6)">${JOSEPH({look:0})}</g><g transform="translate(540 930) scale(.9)">${SCROLLJ}</g>`;
+ LAB('JUST · GREEK','left:110px;top:200px');
+ const hw=GRK('δίκαιος','left:110px;top:232px;font-size:72px');
+ const tr=LAB('DIKAIOS (DEE-kai-os)','left:110px;top:330px;color:'+INK+';letter-spacing:4px');
+ const b=HEAD('Righteous.','left:110px;top:380px;width:500px;font-size:44px;color:'+C.or);
+ const c=BODY('A man who kept God\'s law.','left:110px;top:450px;width:500px;font-size:32px');
+ return t=>{rise(hw,t,T.just-z-.2);rise(tr,t,T.dik-z);rise(b,t,T.righ-z-.2);rise(c,t,T.man-z-.2)}}});
+/* 5 deigmatizo */
+SC.push({build(){const z=this.start;clear('#3A2A34');const s=full();
+ const crowd=[[90,.8],[170,.85],[550,.85],[630,.8]].map(([x,k],i)=>`<g transform="translate(${x} 1110) scale(${k})">${FIG({robe:['#6A5A4A','#5A6A7A','#7A5A3A','#4A5A4A'][i],hood:'#C8B8A0',band:'#6A5A4A',fb:i%2?'#3A2A20':null,look:i<2?3:-3})}</g>`).join('');
+ s.innerHTML=`<rect width="720" height="1280" fill="#3A2A34"/>${GROUND(1110,'#5A4A44')}${crowd}<g transform="translate(360 1110) scale(1.3)">${MARY({look:0,sad:true})}</g><g id="jo" opacity="0" transform="translate(260 1110) scale(1.35)">${JOSEPH({look:2})}</g>`;
+ LAB('PUT HER TO SHAME · GREEK','left:110px;top:196px;color:'+C.gold);
+ const hw=GRK('δειγματίζω','left:110px;top:226px;font-size:60px;color:#8ED0D8');
+ const tr=LAB('DEIGMATIZO (dayg-mah-TEED-zo)','left:110px;top:306px;color:'+C.cream);
+ const b=HEAD('To make a <span style="color:#F6C860">public example.</span>','left:110px;top:346px;width:500px;font-size:40px;color:'+C.cream);
+ const c=BODY('Its only other New Testament use: Christ put the powers of darkness <span style="color:#F6C860">to open shame</span> at the cross.','left:110px;top:456px;width:500px;font-size:28px;color:'+C.cream);
+ const r=LAB('COLOSSIANS 2:15','left:110px;top:566px;color:'+C.gold);
+ const d=HEAD('Joseph had the right to do that to Mary. <span style="color:#F6C860">He refused.</span>','left:110px;top:610px;width:500px;font-size:36px;color:'+C.cream);
+ const jo=q(s,'jo');
+ return t=>{rise(hw,t,T.dg-z-.4);rise(tr,t,T.dg-z-.2);rise(b,t,T.pub-z-.2);rise(c,t,T.shows-z-.2);rise(r,t,T.col-z);rise(d,t,T.right-z-.2);fade(jo,t,T.ref-z)}}});
+/* 6 mercy */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8A870')}<g transform="translate(360 900)">${GLW('g6',.6)}<g transform="scale(1.4)">${HEART}</g></g><g transform="translate(220 1110) scale(1.35)">${JOSEPH({look:3})}</g><g transform="translate(500 1110) scale(1.3)">${MARY({look:-3})}</g>`;
+ const a=HEAD('His righteousness had <span style="color:'+C.or+'">mercy built in.</span>','left:110px;top:220px;width:500px;font-size:46px');
+ const b=BODY('And he chose mercy <span style="color:'+C.or+'">before he knew about the miracle.</span>','left:110px;top:380px;width:500px;font-size:34px');
+ return t=>{rise(a,t,0,.3);rise(b,t,T.chose-z-.2)}}});
+/* 7 dream */
+SC.push({build(){const z=this.start;clear(NIGHT);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${NIGHT}"/>${STARS(18)}${GROUND(1120,'#4A4A3A')}<g transform="translate(330 1100) scale(1.3)">${SLEEPER}</g><g id="an" opacity="0" transform="translate(470 930) scale(1.1)"><g transform="translate(0 -80)">${GLW('ga',.7)}</g>${ANGEL()}</g>`;
+ LAB('MATTHEW 1:20, 24 · ESV','left:110px;top:200px;color:'+C.gold);
+ const a=BODY('"But as he considered these things, behold, an angel of the Lord appeared to him in a dream."','left:110px;top:236px;width:500px;font-size:30px;color:'+C.cream);
+ const b=HEAD('"Do not fear to take Mary as your wife."','left:110px;top:376px;width:500px;font-size:38px;color:#F6C860');
+ const c=BODY('"When Joseph woke from sleep, he did as the angel of the Lord commanded him."','left:110px;top:500px;width:500px;font-size:30px;color:'+C.cream);
+ const an=q(s,'an');
+ return t=>{rise(a,t,0,.3);fade(an,t,T.but-z+2,1);rise(b,t,T.donot-z-.2);rise(c,t,T.woke-z-.2);[...s.querySelectorAll('.st')].forEach((x,i)=>x.setAttribute('opacity',(.5+.5*Math.sin(t*3+i*1.3)).toFixed(2)))}}});
+/* 8 obey / whispers */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ const town=[[90,.8],[630,.8]].map(([x,k],i)=>`<g transform="translate(${x} 1110) scale(${k})">${FIG({robe:['#6A5A4A','#7A5A3A'][i],hood:'#C8B8A0',band:'#6A5A4A',fb:i?'#3A2A20':null,look:i?-3:3})}</g>`).join('');
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8A870')}${town}${BUBBLE(110,860,'b1')}${BUBBLE(610,860,'b2')}<g transform="translate(310 1110) scale(1.4)">${JOSEPH({look:2})}</g><g transform="translate(420 1110) scale(1.35)">${MARY({look:-2})}</g>`;
+ const a=HEAD('He didn\'t wait. <span style="color:'+C.or+'">He didn\'t bargain.</span>','left:110px;top:220px;width:500px;font-size:46px');
+ const b=BODY('He carried the whispers of the town, <span style="color:'+C.or+'">right alongside her.</span>','left:110px;top:380px;width:500px;font-size:34px');
+ const b1=q(s,'b1'),b2=q(s,'b2');
+ return t=>{rise(a,t,0,.3);rise(b,t,T.carried-z-.2);fade(b1,t,T.carried-z+.5);fade(b2,t,T.carried-z+1)}}});
+/* 9 naming */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8A870')}<g transform="translate(360 960)">${GLW('g9',.6)}</g><g transform="translate(260 1110) scale(1.4)">${JOSEPH({look:3})}</g><g transform="translate(460 1110) scale(1.35)">${MARY({look:-3})}</g><g transform="translate(360 1050) scale(1.5)">${MANGER}${BABY}</g>`;
+ LAB('MATTHEW 1:25 · ESV','left:110px;top:200px');
+ const a=HEAD('"And he called his name <span style="color:'+C.or+'">Jesus.</span>"','left:110px;top:236px;width:500px;font-size:44px');
+ const b=BODY('Naming the child was a <span style="color:'+C.or+'">father\'s right.</span>','left:110px;top:350px;width:500px;font-size:32px');
+ const c=BODY('By doing it, Joseph claimed him as his own son, <span style="color:'+C.or+'">an heir in David\'s line.</span>','left:110px;top:460px;width:500px;font-size:32px');
+ return t=>{rise(a,t,0,.3);rise(b,t,T.naming-z-.2);rise(c,t,T.claimed-z-.2)}}});
+/* 10 put it together */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<g transform="translate(360 960)">${GLW('g10',.6)}</g><g transform="translate(300 1110) scale(1.5)">${JOSEPH({look:3})}</g><g transform="translate(345 1030) scale(1.1)">${BABY}</g>`;
+ LAB('PUT IT TOGETHER','left:110px;top:200px');
+ const a=HEAD('God trusted His Son to a man who <span style="color:'+C.or+'">chose mercy</span> when he had every right to choose shame,','left:110px;top:236px;width:500px;font-size:38px');
+ const b=HEAD('and who <span style="color:'+C.or+'">obeyed the moment God spoke.</span>','left:110px;top:440px;width:500px;font-size:38px');
+ return t=>{rise(a,t,0,.3);rise(b,t,T.obeyed-z-.2)}}});
+/* 11 declaration */
+SC.push({build(){const z=this.start;clear(C.navy);const s=full();
+ s.innerHTML=`<path d="M60 1180 Q360 1120 660 1180" stroke="${C.gold}" stroke-width="8" fill="none" stroke-dasharray="2 22" stroke-linecap="round"/><path id="pt" opacity="0" d="M250 1280 L350 900 L370 900 L470 1280Z" fill="#F6C860"/>`;
+ const say=LAB('SAY IT WITH ME','left:110px;top:200px;color:'+C.gold);
+ const L=['"He has told you, O man, what is good;','and what does the LORD require of you but to do justice,','and to love kindness,','and to walk humbly with your God?"'];
+ const tops=[240,350,500,560];
+ const els=L.map((l,i)=>el('div',`left:110px;top:${tops[i]}px;width:500px;font-family:Fraunces;font-weight:800;font-size:36px;line-height:1.15;color:${i>2?C.gold:C.cream}`,0,l));
+ const r=LAB('MICAH 6:8 · ESV','left:110px;top:670px;color:'+C.cream);
+ const pt=q(s,'pt');
+ return t=>{rise(say,t,.1);els.forEach((x,i)=>rise(x,t,T.d[i]-z-.1));rise(r,t,T.dref-z);fade(pt,t,T.d[3]-z,1)}}});
+/* 12 share */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/><g id="pl" transform="translate(360 860)"><path d="M-70 10 L80 -60 L20 70 L4 26Z" fill="#FFFFFF" ${K}/><path d="M4 26 L80 -60" ${K}/><path d="M4 26 L-6 60 L20 40" fill="#E8DCC8" ${K}/></g>`;
+ LAB('SHARE THIS','left:0;width:720px;text-align:center;top:250px');
+ const a=HEAD('Send this to someone facing <span style="color:'+C.or+'">a hard decision.</span>','left:110px;top:290px;width:500px;text-align:center;font-size:46px');
+ const pl=q(s,'pl');
+ return t=>{pop(a,t,T.share-z-.2);pl.setAttribute('transform',`translate(${360+Math.sin(t*1.5)*20} ${860-Math.sin(t*2)*14}) rotate(${Math.sin(t*1.5)*6})`)}}});

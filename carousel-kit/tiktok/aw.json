@@ -1,0 +1,112 @@
+{
+ "name": "another_way_c",
+ "slides": [
+  {
+   "label": "Matthew 2",
+   "head": "What happens when you ask a *paranoid king* where the new king is?",
+   "body": "The wise men did exactly that. Swipe.",
+   "art": {
+    "src": "/tmp/aw/v_00.png",
+    "y0": 1150,
+    "y1": 1700
+   }
+  },
+  {
+   "dark": true,
+   "label": "Wise men \u00b7 Greek",
+   "head": "Magoi: *scholars and star-watchers* from the east.",
+   "body": "Matthew never says there were three, and never says they were kings. That came later, from tradition.",
+   "art": {
+    "src": "/tmp/aw/v_02.png",
+    "y0": 1250,
+    "y1": 1720
+   }
+  },
+  {
+   "dark": true,
+   "label": "Genesis 1:14",
+   "head": "The lights were made for *signs and seasons.*",
+   "body": "Otot: signs. Mo'adim: appointed times. From the beginning, the sky was meant to point to something.",
+   "art": {
+    "src": "/tmp/aw/v_03.png",
+    "y0": 1250,
+    "y1": 1720
+   }
+  },
+  {
+   "dark": true,
+   "label": "Numbers 24:17",
+   "head": "\"A star shall come *out of Jacob.\"*",
+   "body": "Prophesied by Balaam, a man from the east. A star tied to a king.",
+   "art": {
+    "src": "/tmp/aw/v_04.png",
+    "y0": 1250,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "Daniel 2:48",
+   "head": "Daniel was made *chief over all the wise men* of Babylon.",
+   "body": "Jewish families stayed in the east after the exile, carrying the Scriptures with them.",
+   "art": {
+    "src": "/tmp/aw/v_05.png",
+    "y0": 1150,
+    "y1": 1700
+   }
+  },
+  {
+   "dark": true,
+   "label": "Herod the Great",
+   "head": "They asked *the wrong man.*",
+   "body": "Herod executed his wife and two of their sons. A joke attributed to Augustus: better to be Herod's pig (hus) than his son (huios).",
+   "art": {
+    "src": "/tmp/aw/v_07.png",
+    "y0": 1250,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "Matthew 2:4-6",
+   "head": "The experts had the verse. *They stayed home.*",
+   "body": "Bethlehem was about six miles away. The foreigners had the faith.",
+   "art": {
+    "src": "/tmp/aw/v_09.png",
+    "y0": 1150,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "Worship \u00b7 Greek",
+   "head": "Proskuneo: to bow low. *Same word, two hearts.*",
+   "body": "The wise men came to worship. Herod said he would too. He was lying. One bowed. One plotted.",
+   "art": {
+    "src": "/tmp/aw/v_10.png",
+    "y0": 1150,
+    "y1": 1700
+   }
+  },
+  {
+   "dark": true,
+   "label": "Matthew 2:12",
+   "head": "They went home *by another way.*",
+   "body": "Hodos: a road, a path. You can't really meet Jesus and go home the same way you came.",
+   "art": {
+    "src": "/tmp/aw/v_11.png",
+    "y0": 1250,
+    "y1": 1720
+   }
+  },
+  {
+   "dark": true,
+   "label": "Matthew 2:10",
+   "head": "\"They rejoiced *exceedingly with great joy.\"*",
+   "body": "Save this for later.\nIf God is leading you home *another way*, send this to someone walking it with you.",
+   "footer": true,
+   "art": {
+    "src": "/tmp/aw/v_13.png",
+    "y0": 1300,
+    "y1": 1840
+   }
+  }
+ ]
+}

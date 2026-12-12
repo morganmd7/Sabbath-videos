@@ -1,0 +1,143 @@
+const GRK=(txt,css)=>el('div',`font-family:'Noto Sans','DejaVu Sans',sans-serif;font-weight:700;color:${C.teal};${css}`,0,txt);
+const GROUND=(y,col)=>`<path d="M0 ${y} Q360 ${y-20} 720 ${y} V1280 H0Z" fill="${col||'#D8B878'}" ${K}/>`;
+const GLW=(id,o)=>`<g id="${id}" opacity="${o==null?0:o}">${[64,44,28].map((r,i)=>`<circle r="${r}" fill="#F6C860" opacity="${[.22,.32,.6][i]}"/>`).join('')}</g>`;
+const JOSEPH=(o)=>FIG(Object.assign({robe:'#8A6A44',hood:'#D8C8A8',band:'#6A4A2A',fb:'#4A3020'},o||{}));
+const MARY=(o)=>FIG(Object.assign({robe:'#4A6A9A',hood:'#E8E0D0',band:'#E8E0D0'},o||{}));
+const HOSTM=(o)=>FIG(Object.assign({robe:'#7A4A3A',hood:'#E8E0D0',band:C.gold,fb:'#7A6050'},o||{}));
+const HOSTW=(o)=>FIG(Object.assign({robe:'#B0473A',hood:'#E8D8B8',band:'#E8D8B8'},o||{}));
+const MANGER=`<g><path d="M-44 -34 L44 -34 L32 0 L-32 0Z" fill="#9A7A54" ${K}/><path d="M-40 -34 Q0 -46 40 -34" fill="#E8C870" ${K}/></g>`;
+const BABY=`<g><ellipse cx="0" cy="-40" rx="24" ry="11" fill="#F6F2E8" ${K}/><circle cx="-20" cy="-44" r="9" fill="${SKIN}" ${K}/><path d="M-10 -46 L14 -34 M-6 -34 L10 -46" stroke="#D8CCB4" stroke-width="2"/></g>`;
+const OX=`<g><ellipse rx="40" ry="24" fill="#8A6A4A" ${K}/><path d="M-30 18 V36 M-12 20 V36 M14 20 V36 M30 18 V36" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><ellipse cx="44" cy="-12" rx="16" ry="13" fill="#8A6A4A" ${K}/><path d="M38 -24 q-4 -12 -12 -10 M50 -24 q4 -12 12 -10" stroke="#E8DCC8" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="48" cy="-14" r="2" fill="${INK}"/></g>`;
+const DONKEY=`<g><ellipse rx="34" ry="20" fill="#9A9AA0" ${K}/><path d="M-24 16 V32 M-8 18 V32 M10 18 V32 M24 16 V32" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><ellipse cx="40" cy="-14" rx="13" ry="11" fill="#9A9AA0" ${K}/><path d="M36 -24 l-4 -16 M44 -24 l2 -16" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="-16" r="2" fill="${INK}"/></g>`;
+const STARS=(n)=>Array.from({length:n},(_,i)=>`<circle class="st" cx="${(i*137)%700+10}" cy="${(i*89)%420+120}" r="${2+(i%3)}" fill="#FFF8DC"/>`).join('');
+const BARN=`<g><path d="M-120 0 V-150 L0 -230 L120 -150 V0Z" fill="#A0503A" ${K}/><path d="M-40 0 V-90 H40 V0" fill="#5A3020" ${K}/><path d="M-40 -90 L40 0 M40 -90 L-40 0" stroke="#E8DCC8" stroke-width="5"/><path d="M-130 -146 L0 -240 L130 -146" fill="none" stroke="${INK}" stroke-width="5"/></g>`;
+const HOUSE=(w,h)=>`<g><rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" fill="#E8D2A0" ${K}/><rect x="${-w/2-10}" y="${-h-16}" width="${w+20}" height="18" fill="#B89A68" ${K}/><rect x="-22" y="-74" width="44" height="74" rx="20" fill="#7A5434" ${K}/></g>`;
+const TABLE=`<g><rect x="-150" y="-10" width="300" height="20" rx="4" fill="#8A6A44" ${K}/><path d="M-130 10 V60 M130 10 V60" stroke="${INK}" stroke-width="8"/><ellipse cx="-40" cy="-18" rx="34" ry="10" fill="#E8C070" ${K}/><path d="M40 -40 h28 l-6 30 h-16Z" fill="#9A3A3A" ${K}/></g>`;
+/* ===== God Remembers (Zechariah) ===== */
+const T={righ:10.0,
+ zname:12.88,zheb:15.52,zakar:17.04,yah:19.04,zrem:21.4,
+ her:23.28,eheb:25.72,usual:26.8,
+ then:30.0,donot:31.76,doubts:35.16,
+ on:38.6,but:42.24,asks:45.68,his:48.32,imm:49.96,
+ john:55.12,jheb:56.8,grac:57.92,
+ put:59.68,r1:61.68,r2:62.96,r3:64.4,
+ now:66.16,god:70.12,rem:78.08,oath:80.16,sing:82.2,
+ godh:85.6,he:88.76,
+ d:[93.12,95.2],dref:97.76,share:99.44};
+const B=[0,4.7,6.3,12.85,23.2,29.9,38.6,55.0,59.6,66.0,84.4,92.0,99.4,103.1];
+const fade=(n,t,a,d)=>n.setAttribute('opacity',eo(pr(t,a,d||.5)).toFixed(2));
+const ZECH=(o)=>FIG(Object.assign({robe:'#F6F2E8',hood:'#3A4A7A',band:C.gold,fb:'#C8C0B8',sash:'#3A4A7A'},o||{}));
+const ELIZ=(o)=>FIG(Object.assign({robe:'#7A5A7A',hood:'#E8E0D0',band:'#B8B0A8'},o||{}));
+const ANGEL=()=>`<g><path d="M-14 -110 Q-90 -150 -70 -40 Q-40 -70 -14 -70Z" fill="#FFFFFF" ${K}/><path d="M14 -110 Q90 -150 70 -40 Q40 -70 14 -70Z" fill="#FFFFFF" ${K}/>${FIG({robe:'#FBF8F0',hair:'#C89A4A',look:0})}<ellipse cx="0" cy="-174" rx="18" ry="5" fill="none" stroke="${C.gold}" stroke-width="4"/></g>`;
+const ALTAR=`<g><rect x="-40" y="-90" width="80" height="90" fill="#C89A3A" ${K}/><path d="M-46 -90 H46 V-80 H-46Z" fill="#E8C870" ${K}/><path id="smk" d="M0 -96 q-14 -30 0 -60 q14 -30 0 -60" stroke="#D8D0C8" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/></g>`;
+const TABLET=`<g><rect x="-90" y="-60" width="180" height="120" rx="8" fill="#8A6A44" ${K}/><rect x="-76" y="-46" width="152" height="92" rx="4" fill="#D8B878" ${K} stroke-width="2"/></g>`;
+const NCARD=(id,x,y,heb,eng,col)=>`<g id="${id}" opacity="0" transform="translate(${x} ${y})"><rect x="-220" y="-56" width="440" height="112" rx="16" fill="${col}" ${K}/><text y="-6" font-family="Heb" font-size="42" fill="#FFF" text-anchor="middle">${heb}</text><text y="38" font-family="Fraunces" font-weight="800" font-size="28" fill="#FFF" text-anchor="middle">${eng}</text></g>`;
+const QCARD=(id,x,y)=>`<g id="${id}" transform="translate(${x} ${y})"><rect x="-80" y="-60" width="160" height="120" rx="16" fill="#F6EFE2" ${K}/><text y="22" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="64" fill="${C.or}">?</text></g>`;
+const HEBW=(txt,css)=>el("div",`font-family:Heb;color:${C.teal};${css}`,0,txt);
+const NIGHT='#24304E';
+
+/* 0 hook */
+SC.push({build(){clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${QCARD('q1',200,800)}${QCARD('q2',360,800)}${QCARD('q3',520,800)}`;
+ const h=HEAD('Three names in the Christmas story <span style="color:'+C.or+'">spell out a promise.</span>','left:110px;top:220px;width:500px;font-size:48px');
+ const b=BODY('Do you know what they say?','left:110px;top:420px;width:500px;font-size:34px');
+ const Q=['q1','q2','q3'].map(i=>q(s,i));
+ return t=>{rise(h,t,0,.25);rise(b,t,3.1);Q.forEach((x,i)=>x.setAttribute('transform',`translate(${200+i*160} ${800-Math.sin(t*2+i)*10}) scale(${.85*eo(pr(t,.6+i*.3,.4))})`))}}});
+/* 1 title */
+SC.push({build(){clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<g transform="translate(300 1110) scale(1.4)">${ZECH({look:2})}</g><g transform="translate(420 1110) scale(1.35)">${ELIZ({look:-2})}</g>`;
+ LAB('LUKE 1','left:0;width:720px;text-align:center;top:236px');
+ const h=HEAD('God Remembers','left:0;width:720px;text-align:center;top:280px;font-size:54px;white-space:nowrap');
+ const sub=BODY('Zechariah, Elizabeth, and John','left:0;width:720px;text-align:center;top:366px;font-size:30px');
+ return t=>{pop(h,t,0,0,.35);pop(sub,t,.3,0,.35)}}});
+/* 2 old couple */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8A870')}<g transform="translate(290 1110) scale(1.5)">${ZECH({look:2,sad:true})}</g><g transform="translate(440 1110) scale(1.45)">${ELIZ({look:-2,sad:true})}</g>`;
+ LAB('LUKE 1:5-7','left:110px;top:200px');
+ const a=HEAD('An old priest and his wife had <span style="color:'+C.or+'">prayed for a child for years.</span>','left:110px;top:236px;width:500px;font-size:42px');
+ const b=BODY('Righteous. Faithful. <span style="color:'+C.or+'">Childless.</span>','left:110px;top:420px;width:500px;font-size:34px');
+ return t=>{rise(a,t,0,.3);rise(b,t,T.righ-z-.2)}}});
+/* 3 Zechariah */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<g transform="translate(360 1110) scale(1.6)">${ZECH({look:0})}</g>`;
+ LAB('ZECHARIAH · HEBREW','left:110px;top:200px');
+ const hw=HEBW('זְכַרְיָה','left:110px;top:226px;font-size:76px');
+ const tr=LAB('ZEKHARYAH (Zekh-ar-YAH)','left:110px;top:336px;color:'+INK+';letter-spacing:3px');
+ const b=BODY('<b style="color:'+C.teal+'">zakar</b> = to remember','left:110px;top:380px;width:500px;font-size:32px');
+ const c=BODY('<b style="color:'+C.teal+'">Yah</b> = short for the LORD','left:110px;top:430px;width:500px;font-size:32px');
+ const d=HEAD('"The LORD <span style="color:'+C.or+'">remembers.</span>"','left:110px;top:500px;width:500px;font-size:46px');
+ return t=>{rise(hw,t,T.zname-z);rise(tr,t,T.zheb-z-.2);rise(b,t,T.zakar-z-.2);rise(c,t,T.yah-z-.2);rise(d,t,T.zrem-z-.2)}}});
+/* 4 Elizabeth */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<g transform="translate(360 1110) scale(1.6)">${ELIZ({look:0})}</g>`;
+ LAB('ELIZABETH · HEBREW','left:110px;top:200px');
+ const hw=HEBW('אֱלִישֶׁבַע','left:110px;top:226px;font-size:76px');
+ const tr=LAB('ELISHEVA (Eh-lee-SHEH-vah)','left:110px;top:336px;color:'+INK+';letter-spacing:3px');
+ const b=BODY('Usually understood as:','left:110px;top:390px;width:500px;font-size:30px');
+ const d=HEAD('"My God is <span style="color:'+C.or+'">an oath.</span>"','left:110px;top:440px;width:500px;font-size:46px');
+ return t=>{rise(hw,t,T.her-z);rise(tr,t,T.eheb-z-.2);rise(b,t,T.usual-z-.2);rise(d,t,T.usual-z+1)}}});
+/* 5 angel in the temple */
+SC.push({build(){const z=this.start;clear('#3A3050');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#3A3050"/>${GROUND(1110,'#6A5A44')}<g transform="translate(360 1110) scale(1.2)">${ALTAR}</g><g transform="translate(200 1110) scale(1.4)">${ZECH({look:3})}</g><g id="an" opacity="0" transform="translate(540 1000) scale(1.1)"><g transform="translate(0 -80)">${GLW('ga',.7)}</g>${ANGEL()}</g>`;
+ LAB('LUKE 1:13 · ESV','left:110px;top:200px;color:'+C.gold);
+ const a=HEAD('"Do not be afraid, Zechariah, for <span style="color:#F6C860">your prayer has been heard.</span>"','left:110px;top:236px;width:500px;font-size:40px;color:'+C.cream);
+ const b=BODY('He doubts, and he\'s <span style="color:#F6C860">struck silent</span> until the promise comes true.','left:110px;top:430px;width:500px;font-size:30px;color:'+C.cream);
+ const an=q(s,'an'),smk=q(s,'smk');
+ return t=>{fade(an,t,0,.8);rise(a,t,T.donot-z-.3);rise(b,t,T.doubts-z-.2);smk.setAttribute('transform',`translate(${Math.sin(t*1.5)*6} 0)`)}}});
+/* 6 naming day */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ const rel=[[80,.8],[150,.85]].map(([x,k],i)=>`<g transform="translate(${x} 1110) scale(${k})">${FIG({robe:['#6A5A4A','#7A5A3A'][i],hood:'#C8B8A0',band:'#6A5A4A',fb:i?null:'#3A2A20',look:3})}</g>`).join('');
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8A870')}${rel}<g transform="translate(300 1110) scale(1.35)">${ELIZ({look:3})}</g><g transform="translate(330 1010) scale(1)">${BABY}</g><g transform="translate(520 1110) scale(1.4)">${ZECH({look:-2})}</g><g id="tb" opacity="0" transform="translate(520 870) scale(.95)">${TABLET}<text y="-6" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="26" fill="${INK}">His name</text><text y="28" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="30" fill="${C.or}">is John.</text></g>`;
+ LAB('LUKE 1:59-64 · ESV','left:110px;top:200px');
+ const a=BODY('On the eighth day, the relatives want to name him after his father.','left:110px;top:236px;width:500px;font-size:30px');
+ const b=HEAD('"No; he shall be called <span style="color:'+C.or+'">John.</span>"','left:110px;top:336px;width:500px;font-size:40px');
+ const c=BODY('"And immediately his mouth was opened and his tongue loosed, and he spoke, <span style="color:'+C.or+'">blessing God.</span>"','left:110px;top:470px;width:500px;font-size:30px');
+ const tb=q(s,'tb');
+ return t=>{rise(a,t,0,.3);rise(b,t,T.but-z+.6);fade(tb,t,T.asks-z+1);rise(c,t,T.imm-z-.2)}}});
+/* 7 John */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<g transform="translate(360 960)">${GLW('g7',.6)}</g><g transform="translate(360 1100) scale(1.8)">${MANGER}${BABY}</g>`;
+ LAB('JOHN · HEBREW','left:110px;top:200px');
+ const hw=HEBW('יוֹחָנָן','left:110px;top:226px;font-size:76px');
+ const tr=LAB('YOCHANAN (Yo-kha-NAHN)','left:110px;top:336px;color:'+INK+';letter-spacing:3px');
+ const d=HEAD('"The LORD <span style="color:'+C.or+'">is gracious.</span>"','left:110px;top:390px;width:500px;font-size:46px');
+ return t=>{rise(hw,t,0,.3);rise(tr,t,T.jheb-z-.2);rise(d,t,T.grac-z-.2)}}});
+/* 8 three names */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${NCARD('n1',360,500,'זְכַרְיָה','The LORD remembers',C.teal)}${NCARD('n2',360,630,'אֱלִישֶׁבַע','My God is an oath','#7A5A7A')}${NCARD('n3',360,760,'יוֹחָנָן','The LORD is gracious',C.or)}`;
+ const a=HEAD('Put the three names <span style="color:'+C.or+'">side by side.</span>','left:110px;top:220px;width:500px;font-size:46px');
+ const N=['n1','n2','n3'].map(i=>q(s,i));
+ return t=>{rise(a,t,0,.3);[T.r1,T.r2,T.r3].forEach((c,i)=>fade(N[i],t,c-z-.2))}}});
+/* 9 Benedictus */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<g transform="translate(300 1110) scale(1.4)">${ZECH({look:2})}</g><g transform="translate(430 1110) scale(1.35)">${ELIZ({look:-2})}</g><g id="nt">${[0,1,2].map(i=>`<text class="nt" x="${230+i*40}" y="${880-i*30}" font-size="38" fill="${C.or}">♪</text>`).join('')}</g>`;
+ LAB('LUKE 1:72-73 · ESV','left:110px;top:200px');
+ const a=BODY('After months of silence, his first song: God has come "to show the mercy promised to our fathers and to <b style="color:'+C.teal+'">remember</b> his holy covenant, the <b style="color:#7A5A7A">oath</b> that he swore to our father Abraham."','left:110px;top:236px;width:500px;font-size:30px');
+ const b=HEAD('<span style="color:'+C.teal+'">Remember:</span> his name. <span style="color:#7A5A7A">Oath:</span> his wife\'s.','left:110px;top:470px;width:500px;font-size:36px');
+ const c=HEAD('He was singing <span style="color:'+C.or+'">his family\'s names.</span>','left:110px;top:580px;width:500px;font-size:40px');
+ const nt=[...s.querySelectorAll('.nt')];
+ return t=>{rise(a,t,0,.3);rise(b,t,T.rem-z-.2);rise(c,t,T.sing-z-.2);nt.forEach((x,i)=>{x.setAttribute('opacity',eo(pr(t,T.god-z+i*.4,.5)).toFixed(2));x.setAttribute('transform',`translate(0 ${-Math.sin(t*2+i)*8})`)})}}});
+/* 10 put it together */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8A870')}<g transform="translate(360 900)">${GLW('g10',.6)}<g transform="scale(1.4)">${HEART}</g></g>`;
+ LAB('PUT IT TOGETHER','left:110px;top:200px');
+ const a=HEAD('God hadn\'t forgotten them, and <span style="color:'+C.or+'">He hasn\'t forgotten you.</span>','left:110px;top:236px;width:500px;font-size:42px');
+ const b=BODY('He remembers His oath, and <span style="color:'+C.or+'">His answer is grace.</span>','left:110px;top:420px;width:500px;font-size:34px');
+ return t=>{rise(a,t,0,.3);rise(b,t,T.he-z-.2)}}});
+/* 11 declaration */
+SC.push({build(){const z=this.start;clear(C.navy);const s=full();
+ s.innerHTML=`<path d="M60 1180 Q360 1120 660 1180" stroke="${C.gold}" stroke-width="8" fill="none" stroke-dasharray="2 22" stroke-linecap="round"/><path id="pt" opacity="0" d="M250 1280 L350 900 L370 900 L470 1280Z" fill="#F6C860"/>`;
+ const say=LAB('SAY IT WITH ME','left:110px;top:200px;color:'+C.gold);
+ const L=['"Blessed be the Lord God of Israel,','for he has visited and redeemed his people."'];
+ const tops=[250,360];
+ const els=L.map((l,i)=>el('div',`left:110px;top:${tops[i]}px;width:500px;font-family:Fraunces;font-weight:800;font-size:42px;line-height:1.15;color:${i?C.gold:C.cream}`,0,l));
+ const r=LAB('LUKE 1:68 · ESV','left:110px;top:500px;color:'+C.cream);
+ const pt=q(s,'pt');
+ return t=>{rise(say,t,.1);els.forEach((x,i)=>rise(x,t,T.d[i]-z-.1));rise(r,t,T.dref-z);fade(pt,t,T.d[1]-z,1)}}});
+/* 12 share */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/><g id="pl" transform="translate(360 860)"><path d="M-70 10 L80 -60 L20 70 L4 26Z" fill="#FFFFFF" ${K}/><path d="M4 26 L80 -60" ${K}/><path d="M4 26 L-6 60 L20 40" fill="#E8DCC8" ${K}/></g>`;
+ LAB('SHARE THIS','left:0;width:720px;text-align:center;top:250px');
+ const a=HEAD('Send this to someone who <span style="color:'+C.or+'">feels forgotten.</span>','left:110px;top:290px;width:500px;text-align:center;font-size:46px');
+ const pl=q(s,'pl');
+ return t=>{pop(a,t,T.share-z-.2);pl.setAttribute('transform',`translate(${360+Math.sin(t*1.5)*20} ${860-Math.sin(t*2)*14}) rotate(${Math.sin(t*1.5)*6})`)}}});

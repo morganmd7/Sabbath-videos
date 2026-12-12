@@ -1,0 +1,98 @@
+{
+ "name": "god_remembers_c",
+ "slides": [
+  {
+   "label": "Luke 1",
+   "head": "Three names in the Christmas story *spell out a promise.*",
+   "body": "Do you know what they say? Swipe.",
+   "art": {
+    "src": "/tmp/zr/v_00.png",
+    "y0": 1100,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "Luke 1:5-7",
+   "head": "An old priest and his wife had *prayed for a child for years.*",
+   "body": "Righteous. Faithful. Childless.",
+   "art": {
+    "src": "/tmp/zr/v_02.png",
+    "y0": 1150,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "Zechariah \u00b7 Hebrew",
+   "head": "Zekharyah: *\"The LORD remembers.\"*",
+   "body": "Zakar means \"to remember.\" Yah is short for the LORD.",
+   "art": {
+    "src": "/tmp/zr/v_03.png",
+    "y0": 1150,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "Elizabeth \u00b7 Hebrew",
+   "head": "Elisheva: *\"My God is an oath.\"*",
+   "body": "That's the usual reading of her name.",
+   "art": {
+    "src": "/tmp/zr/v_04.png",
+    "y0": 1150,
+    "y1": 1700
+   }
+  },
+  {
+   "dark": true,
+   "label": "Luke 1:13",
+   "head": "\"Your prayer *has been heard.\"*",
+   "body": "Zechariah doubts the angel, and he's struck silent until the promise comes true.",
+   "art": {
+    "src": "/tmp/zr/v_05.png",
+    "y0": 1250,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "Luke 1:60-64",
+   "head": "\"His name is *John.\"*",
+   "body": "He writes it on a tablet, and immediately his mouth is opened. He speaks, *blessing God.*",
+   "art": {
+    "src": "/tmp/zr/v_06.png",
+    "y0": 1100,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "John \u00b7 Hebrew",
+   "head": "Yochanan: *\"The LORD is gracious.\"*",
+   "body": "Now put the three names side by side.",
+   "art": {
+    "src": "/tmp/zr/v_07.png",
+    "y0": 1100,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "Luke 1:72-73",
+   "head": "He was singing *his family's names.*",
+   "body": "His first song after the silence: God came \"to *remember* his holy covenant, the *oath* that he swore to our father Abraham.\"",
+   "art": {
+    "src": "/tmp/zr/v_09.png",
+    "y0": 1150,
+    "y1": 1700
+   }
+  },
+  {
+   "dark": true,
+   "label": "Luke 1:68",
+   "head": "\"Blessed be the Lord God of Israel, for he has *visited and redeemed* his people.\"",
+   "body": "Save this for later.\nSend it to someone who *feels forgotten.*",
+   "footer": true,
+   "art": {
+    "src": "/tmp/zr/v_11.png",
+    "y0": 1300,
+    "y1": 1840
+   }
+  }
+ ]
+}
