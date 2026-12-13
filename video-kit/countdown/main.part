@@ -1,0 +1,150 @@
+const GRK=(txt,css)=>el('div',`font-family:'Noto Sans','DejaVu Sans',sans-serif;font-weight:700;color:${C.teal};${css}`,0,txt);
+const GROUND=(y,col)=>`<path d="M0 ${y} Q360 ${y-20} 720 ${y} V1280 H0Z" fill="${col||'#D8B878'}" ${K}/>`;
+const GLW=(id,o)=>`<g id="${id}" opacity="${o==null?0:o}">${[64,44,28].map((r,i)=>`<circle r="${r}" fill="#F6C860" opacity="${[.22,.32,.6][i]}"/>`).join('')}</g>`;
+const JOSEPH=(o)=>FIG(Object.assign({robe:'#8A6A44',hood:'#D8C8A8',band:'#6A4A2A',fb:'#4A3020'},o||{}));
+const MARY=(o)=>FIG(Object.assign({robe:'#4A6A9A',hood:'#E8E0D0',band:'#E8E0D0'},o||{}));
+const HOSTM=(o)=>FIG(Object.assign({robe:'#7A4A3A',hood:'#E8E0D0',band:C.gold,fb:'#7A6050'},o||{}));
+const HOSTW=(o)=>FIG(Object.assign({robe:'#B0473A',hood:'#E8D8B8',band:'#E8D8B8'},o||{}));
+const MANGER=`<g><path d="M-44 -34 L44 -34 L32 0 L-32 0Z" fill="#9A7A54" ${K}/><path d="M-40 -34 Q0 -46 40 -34" fill="#E8C870" ${K}/></g>`;
+const BABY=`<g><ellipse cx="0" cy="-40" rx="24" ry="11" fill="#F6F2E8" ${K}/><circle cx="-20" cy="-44" r="9" fill="${SKIN}" ${K}/><path d="M-10 -46 L14 -34 M-6 -34 L10 -46" stroke="#D8CCB4" stroke-width="2"/></g>`;
+const OX=`<g><ellipse rx="40" ry="24" fill="#8A6A4A" ${K}/><path d="M-30 18 V36 M-12 20 V36 M14 20 V36 M30 18 V36" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><ellipse cx="44" cy="-12" rx="16" ry="13" fill="#8A6A4A" ${K}/><path d="M38 -24 q-4 -12 -12 -10 M50 -24 q4 -12 12 -10" stroke="#E8DCC8" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="48" cy="-14" r="2" fill="${INK}"/></g>`;
+const DONKEY=`<g><ellipse rx="34" ry="20" fill="#9A9AA0" ${K}/><path d="M-24 16 V32 M-8 18 V32 M10 18 V32 M24 16 V32" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><ellipse cx="40" cy="-14" rx="13" ry="11" fill="#9A9AA0" ${K}/><path d="M36 -24 l-4 -16 M44 -24 l2 -16" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="-16" r="2" fill="${INK}"/></g>`;
+const STARS=(n)=>Array.from({length:n},(_,i)=>`<circle class="st" cx="${(i*137)%700+10}" cy="${(i*89)%420+120}" r="${2+(i%3)}" fill="#FFF8DC"/>`).join('');
+const BARN=`<g><path d="M-120 0 V-150 L0 -230 L120 -150 V0Z" fill="#A0503A" ${K}/><path d="M-40 0 V-90 H40 V0" fill="#5A3020" ${K}/><path d="M-40 -90 L40 0 M40 -90 L-40 0" stroke="#E8DCC8" stroke-width="5"/><path d="M-130 -146 L0 -240 L130 -146" fill="none" stroke="${INK}" stroke-width="5"/></g>`;
+const HOUSE=(w,h)=>`<g><rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" fill="#E8D2A0" ${K}/><rect x="${-w/2-10}" y="${-h-16}" width="${w+20}" height="18" fill="#B89A68" ${K}/><rect x="-22" y="-74" width="44" height="74" rx="20" fill="#7A5434" ${K}/></g>`;
+const TABLE=`<g><rect x="-150" y="-10" width="300" height="20" rx="4" fill="#8A6A44" ${K}/><path d="M-130 10 V60 M130 10 V60" stroke="${INK}" stroke-width="8"/><ellipse cx="-40" cy="-18" rx="34" ry="10" fill="#E8C070" ${K}/><path d="M40 -40 h28 l-6 30 h-16Z" fill="#9A3A3A" ${K}/></g>`;
+/* ===== shared extras (Dec 19-21 batch) ===== */
+const fade=(n,t,a,d)=>n.setAttribute('opacity',eo(pr(t,a,d||.5)).toFixed(2));
+const HEBW=(txt,css)=>el('div',`font-family:Heb;color:${C.teal};${css}`,0,txt);
+const NIGHT='#24304E';
+const twinkle=(s,t)=>[...s.querySelectorAll('.st')].forEach((x,i)=>x.setAttribute('opacity',(.5+.5*Math.sin(t*3+i*1.3)).toFixed(2)));
+const ANGEL=()=>`<g><path d="M-14 -110 Q-90 -150 -70 -40 Q-40 -70 -14 -70Z" fill="#FFFFFF" ${K}/><path d="M-20 -104 Q-66 -124 -62 -64 M-18 -92 Q-50 -100 -50 -66" stroke="#D8D0C0" stroke-width="2" fill="none"/><path d="M14 -110 Q90 -150 70 -40 Q40 -70 14 -70Z" fill="#FFFFFF" ${K}/><path d="M20 -104 Q66 -124 62 -64 M18 -92 Q50 -100 50 -66" stroke="#D8D0C0" stroke-width="2" fill="none"/>${FIG({robe:'#FBF8F0',hair:'#C89A4A',look:0})}<ellipse cx="0" cy="-174" rx="18" ry="5" fill="none" stroke="${C.gold}" stroke-width="4"/></g>`;
+const CHIPX=(id,x,y,txt,col,w)=>`<g id="${id}" opacity="0" transform="translate(${x} ${y})"><rect x="${-(w||200)/2}" y="-26" width="${w||200}" height="52" rx="26" fill="${col||'#F6EFE2'}" ${K}/><text y="9" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="23" fill="${col?'#FFF':INK}">${txt}</text></g>`;
+const DOVE=(c)=>`<g><ellipse rx="24" ry="14" fill="${c||'#D8D0C8'}" ${K}/><circle cx="22" cy="-12" r="10" fill="${c||'#D8D0C8'}" ${K}/><path d="M31 -12 l8 3 l-8 2Z" fill="#C88A5A" ${K} stroke-width="1.5"/><circle cx="24" cy="-14" r="2" fill="${INK}"/><path d="M-10 -8 Q4 -26 16 -6" fill="${c?'#B8A898':'#C0B8B0'}" ${K} stroke-width="2"/><path d="M-6 -4 q6 -8 12 -2 M-2 -10 q6 -6 10 0" stroke="#8A8278" stroke-width="1.5" fill="none"/><path d="M-24 0 l-14 -6 l2 10Z" fill="${c||'#D8D0C8'}" ${K} stroke-width="2"/><path d="M18 -4 q4 2 2 6" stroke="#A89888" stroke-width="2" fill="none"/><path d="M-4 12 v8 M6 12 v8" stroke="#C88A5A" stroke-width="3"/></g>`;
+const CAGE=`<g><path d="M-60 0 V-80 Q0 -130 60 -80 V0Z" fill="none" stroke="#8A6A44" stroke-width="5"/>${[-40,-20,0,20,40].map(x=>`<path d="M${x} 0 V${-80-Math.round(30*Math.cos(x/60*1.5))}" stroke="#A88A5A" stroke-width="3"/>`).join('')}<rect x="-66" y="-6" width="132" height="12" rx="4" fill="#8A6A44" ${K} stroke-width="2"/><g transform="translate(-20 -26) scale(.8)">${DOVE()}</g><g transform="translate(24 -30) scale(-.8 .8)">${DOVE('#E0D6CA')}</g><circle cy="-118" r="8" fill="none" stroke="#8A6A44" stroke-width="4"/></g>`;
+const LAMBF=`<g>${[[-24,-6],[-12,-16],[4,-18],[18,-12],[26,0],[-26,6],[-10,8],[8,8],[22,8]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="#FBF8F0" ${K} stroke-width="2"/>`).join('')}<ellipse rx="30" ry="16" fill="#FBF8F0"/><path d="M-18 18 V36 M-6 20 V36 M8 20 V36 M20 18 V36" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><ellipse cx="38" cy="-14" rx="13" ry="11" fill="#E8DCC8" ${K}/><path d="M30 -22 q-10 -2 -14 6" fill="#D8C8B0" ${K} stroke-width="2"/><circle cx="42" cy="-16" r="2.2" fill="${INK}"/></g>`;
+const SCALE=`<g><rect x="-6" y="-200" width="12" height="200" fill="#8A6A44" ${K}/><rect x="-50" y="-8" width="100" height="16" rx="6" fill="#8A6A44" ${K}/><g id="beam"><rect x="-150" y="-206" width="300" height="12" rx="6" fill="#B89A68" ${K}/><path d="M-140 -200 L-170 -120 M-140 -200 L-110 -120 M140 -200 L110 -120 M140 -200 L170 -120" stroke="#8A6A44" stroke-width="3"/><path d="M-180 -120 Q-140 -96 -100 -120Z" fill="#C8A060" ${K}/><path d="M100 -120 Q140 -96 180 -120Z" fill="#C8A060" ${K}/></g></g>`;
+const POUCH=(n)=>`<g><path d="M-40 -20 Q-56 30 0 36 Q56 30 40 -20 Q20 -34 0 -30 Q-20 -34 -40 -20Z" fill="#8A6A44" ${K}/><path d="M-30 -24 Q0 -10 30 -24" stroke="#5A4030" stroke-width="4" fill="none"/><path d="M-6 -28 q-10 -14 -2 -20 M6 -28 q10 -14 2 -20" stroke="#5A4030" stroke-width="3" fill="none"/>${Array.from({length:n||0},(_,i)=>`<ellipse cx="${-50+i*24}" cy="${44+(i%2)*6}" rx="12" ry="5" fill="${C.gold}" ${K} stroke-width="2"/>`).join('')}</g>`;
+const GIFTS=`<g><g transform="translate(-70 0)"><rect x="-30" y="-40" width="60" height="40" fill="#B0473A" ${K}/><path d="M-34 -40 Q0 -64 34 -40Z" fill="#8A2A2A" ${K}/><rect x="-6" y="-48" width="12" height="10" fill="${C.gold}" ${K} stroke-width="2"/>${[-16,0,16].map(x=>`<circle cx="${x}" cy="-20" r="6" fill="${C.gold}" ${K} stroke-width="2"/>`).join('')}</g><g><path d="M-18 0 Q-26 -30 -14 -50 H14 Q26 -30 18 0Z" fill="#E8C870" ${K}/><path d="M-12 -50 Q0 -62 12 -50" fill="#C8A040" ${K} stroke-width="2"/><path d="M0 -66 q-8 -14 0 -28 q8 -14 0 -26" stroke="#D8D0C8" stroke-width="5" fill="none" opacity=".8"/></g><g transform="translate(70 0)"><path d="M-14 0 V-56 Q0 -66 14 -56 V0Z" fill="#7A4A6A" ${K}/><rect x="-8" y="-72" width="16" height="16" rx="3" fill="#5A3050" ${K} stroke-width="2"/><path d="M-14 -30 H14" stroke="${C.gold}" stroke-width="4"/></g></g>`;
+const PYRAMIDS=`<g><path d="M-160 0 L-80 -110 L0 0Z" fill="#C8A060" ${K}/><path d="M-80 -110 L-40 -55 L-60 0" stroke="#A88040" stroke-width="3" fill="none"/><path d="M-20 0 L40 -80 L100 0Z" fill="#D8B070" ${K}/><path d="M40 -80 L70 -40 L56 0" stroke="#A88040" stroke-width="3" fill="none"/></g>`;
+const PALM=`<g><path d="M0 0 Q-6 -60 4 -120" stroke="#8A6A44" stroke-width="12" fill="none" stroke-linecap="round"/>${[[-60,-110],[-50,-150],[10,-170],[60,-140],[56,-104]].map(([x,y])=>`<path d="M4 -120 Q${(x/2).toFixed(0)} ${y} ${x} ${y+30}" stroke="#4A7A4A" stroke-width="10" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
+const COLS=(n,x0,dx,y,h)=>Array.from({length:n},(_,i)=>`<g transform="translate(${x0+i*dx} ${y})"><rect x="-16" y="${-h}" width="32" height="${h}" fill="#F6EFE2" ${K}/><rect x="-24" y="${-h-14}" width="48" height="16" fill="#E8D8B8" ${K}/><rect x="-22" y="-10" width="44" height="10" fill="#E8D8B8" ${K} stroke-width="2"/>${[-8,0,8].map(o=>`<path d="M${o} ${-h+8} V-16" stroke="#DCCFB8" stroke-width="2"/>`).join('')}</g>`).join('');
+/* share + declaration builders */
+const SHARE=(z,cue,html,fs)=>{clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/><g id="pl" transform="translate(360 860)"><path d="M-70 10 L80 -60 L20 70 L4 26Z" fill="#FFFFFF" ${K}/><path d="M4 26 L80 -60" ${K}/><path d="M4 26 L-6 60 L20 40" fill="#E8DCC8" ${K}/></g>`;
+ LAB('SHARE THIS','left:0;width:720px;text-align:center;top:250px');
+ const a=HEAD(html,`left:110px;top:290px;width:500px;text-align:center;font-size:${fs||44}px`);
+ const pl=q(s,'pl');
+ return t=>{pop(a,t,cue-z-.2);pl.setAttribute('transform',`translate(${360+Math.sin(t*1.5)*20} ${860-Math.sin(t*2)*14}) rotate(${Math.sin(t*1.5)*6})`)}};
+const DECL=(z,lines,tops,cues,ref,refTop,refCue,fs)=>{clear(C.navy);const s=full();
+ s.innerHTML=`<path d="M60 1180 Q360 1120 660 1180" stroke="${C.gold}" stroke-width="8" fill="none" stroke-dasharray="2 22" stroke-linecap="round"/><path id="pt" opacity="0" d="M250 1280 L350 900 L370 900 L470 1280Z" fill="#F6C860"/>`;
+ const say=LAB('SAY IT WITH ME','left:110px;top:200px;color:'+C.gold);
+ const els=lines.map((l,i)=>el('div',`left:110px;top:${tops[i]}px;width:500px;font-family:Fraunces;font-weight:800;font-size:${fs||36}px;line-height:1.15;color:${i==lines.length-1?C.gold:C.cream}`,0,l));
+ const r=LAB(ref,`left:110px;top:${refTop}px;color:${C.cream}`);
+ const pt=q(s,'pt');
+ return t=>{rise(say,t,.1);els.forEach((x,i)=>rise(x,t,cues[i]-z-.1));rise(r,t,refCue-z);fade(pt,t,cues[cues.length-1]-z,1)}};
+const CAP=(c)=>`<path d="M-17 -150 Q-14 -178 0 -186 Q14 -178 17 -150 Q0 -156 -17 -150Z" fill="${c}" ${K}/>`;
+const MAGUS=(robe,cap,fb,look)=>`<g>${FIG({robe,hood:cap,band:C.gold,fb,look:look||0,sash:C.gold})}${CAP(cap)}</g>`;
+const KN=(r,c)=>KNEEL.replace(/#9A8A74/g,r).replace('#B8AA92',c).replace(/<circle cx="-?\d+" cy="-?\d+" r="4" fill="#E2D6B8"\/>/g,'');
+/* ===== The Countdown (Gabriel) ===== */
+const T={every:3.68,title:6.6,gab:7.92,twd:9.64,twl:10.8,
+ dan:12.08,evq:14.08,brings:17.64,sev:19.17,
+ weeks:21.92,heb:22.88,sevens:24.64,
+ runs:25.56,aq:26.72,anoint:29.64,aheb:30.88,mess:32.76,
+ how:34.72,point:37.4,godc:38.88,
+ cent:40.44,temple:42.84,prayer:45.32,iam:46.92,
+ six:50.4,naz:51.64,yq:53.4,
+ put:58.24,angel:59.39,timing:63.2,counted:64.88,
+ d:[67.15,69.04,72.72,74.64],dref:77.31,share:79.52};
+const B=[0,6.55,7.88,12.05,21.88,25.5,34.68,40.4,50.36,58.2,66.05,79.48,83.6];
+const ALTAR=`<g><rect x="-40" y="-90" width="80" height="90" fill="#C89A3A" ${K}/><path d="M-46 -90 H46 V-80 H-46Z" fill="#E8C870" ${K}/>${[-46,46].map(x=>`<path d="M${x-6} -90 l6 -12 l6 12Z" fill="#E8C870" ${K} stroke-width="2"/>`).join('')}<path d="M-30 -60 H30 M-30 -40 H30" stroke="#A87A2A" stroke-width="3"/><path id="smk" d="M0 -96 q-14 -30 0 -60 q14 -30 0 -60" stroke="#D8D0C8" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/></g>`;
+const WINDOW=`<g><rect x="-90" y="-160" width="180" height="200" rx="90" fill="#F6A860" ${K}/><path d="M-90 -60 H90 M0 -160 V40" stroke="#8A6A44" stroke-width="8"/><circle cx="40" cy="-100" r="18" fill="#F6D8A0"/><path d="M-70 20 L-30 -20 L10 10 L60 -30 L90 0 V40 H-90 V20Z" fill="#C8784A" opacity=".7"/></g>`;
+const HORN=`<g><path d="M-60 -20 Q-10 -70 60 -40 L56 -26 Q-4 -50 -50 -8Z" fill="#E8D8B0" ${K}/><path d="M60 -40 L74 -36 L66 -22 L56 -26Z" fill="#C8B080" ${K} stroke-width="2"/><path d="M70 -24 q6 20 0 40" stroke="#E8C040" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="70" cy="22" rx="8" ry="4" fill="#E8C040"/></g>`;
+const HOURGLASS=`<g><rect x="-60" y="-130" width="120" height="14" rx="4" fill="#8A6A44" ${K}/><rect x="-60" y="116" width="120" height="14" rx="4" fill="#8A6A44" ${K}/><path d="M-46 -116 Q-46 -20 -6 0 Q-46 20 -46 116 H46 Q46 20 6 0 Q46 -20 46 -116Z" fill="#EAF2F6" ${K}/><path id="sandT" d="M-34 -60 Q0 -30 34 -60 Q30 -20 4 -4 H-4 Q-30 -20 -34 -60Z" fill="#E8C070"/><path d="M-2 0 V100" stroke="#E8C070" stroke-width="3"/><path id="sandB" d="M-40 110 Q0 60 40 110Z" fill="#E8C070"/></g>`;
+const TALLY=`<g>${Array.from({length:70},(_,i)=>`<rect class="tk" x="${(i%10)*46}" y="${Math.floor(i/10)*40}" width="36" height="30" rx="6" fill="${C.teal}" opacity="0"/>`).join('')}</g>`;
+
+/* 0 hook */
+SC.push({build(){const z=this.start;clear(NIGHT);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${NIGHT}"/>${STARS(20)}<g transform="translate(360 1040)">${GLW('g0',.8)}</g><g transform="translate(360 1110) scale(1.5)">${ANGEL()}</g><g id="ct" transform="translate(360 760)"><circle r="70" fill="none" stroke="#F6C860" stroke-width="6"/><text id="ctn" y="26" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="76" fill="#F6C860">4</text></g>`;
+ const h=HEAD('One angel shows up <span style="color:#F6C860">only four times</span> in the whole Bible.','left:110px;top:210px;width:500px;font-size:46px;color:'+C.cream);
+ const b=BODY('And every time, he\'s <span style="color:#F6C860">counting down to Jesus.</span>','left:110px;top:400px;width:500px;font-size:34px;color:'+C.cream);
+ const ctn=q(s,'ctn');
+ return t=>{rise(h,t,0,.25);rise(b,t,T.every-.2);q(s,'ct').setAttribute('transform',`translate(360 760) scale(${(1+.05*Math.sin(t*3)).toFixed(3)})`);twinkle(s,t)}}});
+/* 1 title */
+SC.push({build(){clear(NIGHT);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${NIGHT}"/>${STARS(20)}<g transform="translate(360 1110) scale(1.3)">${ANGEL()}</g>`;
+ LAB('DANIEL 8-9 · LUKE 1','left:0;width:720px;text-align:center;top:236px;color:'+C.gold);
+ const h=HEAD('The Countdown','left:0;width:720px;text-align:center;top:276px;font-size:58px;white-space:nowrap;color:'+C.cream);
+ const sub=BODY('Gabriel\'s four appearances','left:0;width:720px;text-align:center;top:360px;font-size:30px;color:'+C.cream);
+ return t=>{pop(h,t,0,0,.35);pop(sub,t,.3,0,.35);twinkle(s,t)}}});
+/* 2 four appearances */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<g transform="translate(360 1110) scale(1.4)">${ANGEL()}</g>`+CHIPX('c1',240,520,'Daniel 8:16','#3A4A7A',200)+CHIPX('c2',480,520,'Daniel 9:21','#3A4A7A',200)+CHIPX('c3',240,600,'Luke 1:19','#B0473A',200)+CHIPX('c4',480,600,'Luke 1:26','#B0473A',200);
+ LAB('HIS NAME','left:110px;top:200px');
+ const a=HEAD('<span style="color:'+C.or+'">Gabriel.</span>','left:110px;top:236px;width:500px;font-size:60px');
+ const b=BODY('Twice in Daniel. Twice in Luke.','left:110px;top:340px;width:500px;font-size:34px');
+ const C4=['c1','c2','c3','c4'].map(i=>q(s,i));
+ return t=>{rise(a,t,0,.3);rise(b,t,T.twd-z-.2);fade(C4[0],t,T.twd-z);fade(C4[1],t,T.twd-z+.4);fade(C4[2],t,T.twl-z);fade(C4[3],t,T.twl-z+.4)}}});
+/* 3 Daniel praying */
+SC.push({build(){const z=this.start;clear('#5A3A4A');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#5A3A4A"/><rect x="0" y="700" width="720" height="410" fill="#6A4A50" ${K}/><g transform="translate(220 950) scale(1.2)">${WINDOW}</g>${GROUND(1110,'#4A3A3A')}<g transform="translate(230 1110) scale(1.3)">${KN('#3A4A8A','#E8E0D0')}</g><g id="gb" opacity="0" transform="translate(520 1080) scale(1.2)"><g transform="translate(0 -80)">${GLW('gg',.7)}</g>${ANGEL()}</g>`;
+ LAB('DANIEL 9:21, 24 · ESV','left:110px;top:196px;color:'+C.gold);
+ const a=BODY('Gabriel comes <span style="color:#F6C860">"at the time of the evening sacrifice,"</span> while Daniel is praying.','left:110px;top:230px;width:500px;font-size:32px;color:'+C.cream);
+ const b=HEAD('"Seventy weeks are decreed <span style="color:#F6C860">about your people."</span>','left:110px;top:380px;width:500px;font-size:40px;color:'+C.cream);
+ const gb=q(s,'gb');
+ return t=>{rise(a,t,T.evq-z-.4);fade(gb,t,T.dan-z+.5,.8);rise(b,t,T.sev-z-.3)}}});
+/* 4 shavu'im */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<g transform="translate(135 720)">${TALLY}</g>`;
+ LAB('WEEKS · HEBREW','left:110px;top:200px');
+ const hw=HEBW('שָׁבֻעִים','left:110px;top:226px;font-size:80px');
+ const tr=LAB('SHAVU\'IM (shah-voo-EEM)','left:110px;top:346px;color:'+INK+';letter-spacing:3px');
+ const b=HEAD('"Sevens."','left:110px;top:390px;width:500px;font-size:46px;color:'+C.or);
+ const tk=[...s.querySelectorAll('.tk')];
+ return t=>{rise(hw,t,0,.3);rise(tr,t,T.heb-z);rise(b,t,T.sevens-z-.2);tk.forEach((x,i)=>x.setAttribute('opacity',(eo(pr(t,.3+i*.04,.2))*.85).toFixed(2)))}}});
+/* 5 mashiach */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8A870')}<g transform="translate(360 1110) scale(1.5)">${FIG({robe:'#7A2A4A',hood:'#E8D8B8',band:C.gold,fb:'#5A4030',look:0})}</g><g id="hn" transform="translate(300 830) scale(1.3)">${HORN}</g>`;
+ LAB('DANIEL 9:25 · ESV','left:110px;top:196px');
+ const a=HEAD('"to the coming of <span style="color:'+C.or+'">an anointed one, a prince."</span>','left:110px;top:230px;width:500px;font-size:40px');
+ const hw=HEBW('מָשִׁיחַ','left:110px;top:360px;font-size:70px');
+ const tr=LAB('MASHIACH (mah-SHEE-akh) · HEBREW','left:110px;top:460px;color:'+INK+';width:500px');
+ const b=BODY('It\'s where we get the word <span style="color:'+C.or+'">Messiah.</span>','left:110px;top:520px;width:500px;font-size:32px');
+ const hn=q(s,'hn');
+ return t=>{rise(a,t,0,.3);rise(hw,t,T.anoint-z-.2);rise(tr,t,T.aheb-z);rise(b,t,T.mess-z-.2);hn.setAttribute('transform',`translate(300 830) scale(1.3) rotate(${eo(pr(t,1.5,1.5))*18})`)}}});
+/* 6 debated / God was counting */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<g transform="translate(360 940) scale(1.2)">${HOURGLASS}</g>`;
+ const a=BODY('How to count those seventy weeks is <b>heavily debated.</b>','left:110px;top:220px;width:500px;font-size:34px');
+ const b=BODY('But the point is clear.','left:110px;top:330px;width:500px;font-size:34px');
+ const c=HEAD('God was <span style="color:'+C.or+'">counting.</span>','left:110px;top:400px;width:500px;font-size:56px');
+ const st=q(s,'sandT'),sb=q(s,'sandB');
+ return t=>{rise(a,t,0,.3);rise(b,t,T.point-z-.2);rise(c,t,T.godc-z-.2);const k=Math.min(1,t/5.5);st.setAttribute('transform',`translate(0 ${-60*(1-k)*0}) scale(1 ${(1-k*.7).toFixed(2)})`);sb.setAttribute('transform',`translate(0 ${(110-110*(.5+k*.5)).toFixed(1)}) scale(1 ${(.5+k*.5).toFixed(2)})`)}}});
+/* 7 temple incense */
+SC.push({build(){const z=this.start;clear('#3A3050');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#3A3050"/><rect x="0" y="720" width="720" height="390" fill="#4A4060"/><path d="M80 1110 V760 H640 V1110" fill="none" stroke="#C89A3A" stroke-width="6"/><rect x="560" y="800" width="60" height="310" fill="#8A2A3A" ${K}/>${GROUND(1110,'#6A5A44')}<g transform="translate(360 1110) scale(1.2)">${ALTAR}</g><g transform="translate(200 1110) scale(1.4)">${FIG({robe:'#F6F2E8',hood:'#3A4A7A',band:C.gold,fb:'#C8C0B8',sash:'#3A4A7A',look:3})}</g><g id="gb" opacity="0" transform="translate(520 1030) scale(1.1)"><g transform="translate(0 -80)">${GLW('g7',.7)}</g>${ANGEL()}</g>`;
+ LAB('LUKE 1:10-11, 19 · ESV','left:110px;top:196px;color:'+C.gold);
+ const a=BODY('Centuries later, Gabriel shows up again. In the temple. <span style="color:#F6C860">At the hour of incense.</span>','left:110px;top:230px;width:500px;font-size:32px;color:'+C.cream);
+ const b=BODY('Prayer time, <span style="color:#F6C860">again.</span>','left:110px;top:370px;width:500px;font-size:32px;color:'+C.cream);
+ const c=HEAD('"I am Gabriel. I stand in <span style="color:#F6C860">the presence of God."</span>','left:110px;top:440px;width:500px;font-size:40px;color:'+C.cream);
+ const gb=q(s,'gb'),smk=q(s,'smk');
+ return t=>{rise(a,t,0,.3);fade(gb,t,T.temple-z,.8);rise(b,t,T.prayer-z-.2);rise(c,t,T.iam-z-.2);smk.setAttribute('transform',`translate(${Math.sin(t*1.5)*6} 0)`)}}});
+/* 8 Nazareth */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${[[120,280,200],[600,240,240]].map(([x,w,h])=>`<g transform="translate(${x} 1110) scale(.8)">${HOUSE(w,h)}</g>`).join('')}${GROUND(1110,'#C8A870')}<g transform="translate(260 1110) scale(1.5)">${MARY({look:3})}</g><g transform="translate(470 1060) scale(1.2)"><g transform="translate(0 -80)">${GLW('g8',.6)}</g>${ANGEL()}</g>`;
+ LAB('LUKE 1:26, 31 · ESV','left:110px;top:196px');
+ const a=BODY('Six months later, he\'s in <span style="color:'+C.or+'">Nazareth.</span>','left:110px;top:230px;width:500px;font-size:32px');
+ const b=HEAD('"You will conceive in your womb and bear a son, and you shall call his name <span style="color:'+C.or+'">Jesus."</span>','left:110px;top:330px;width:500px;font-size:38px');
+ return t=>{rise(a,t,0,.3);rise(b,t,T.yq-z-.2)}}});
+/* 9 put it together */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<g transform="translate(360 1010)">${GLW('g9',.7)}</g><g transform="translate(360 1100) scale(1.6)">${MANGER}${BABY}</g><g transform="translate(560 1110) scale(1.1)">${ANGEL()}</g>`;
+ LAB('PUT IT TOGETHER','left:110px;top:196px');
+ const a=HEAD('The angel who announced the countdown came back to <span style="color:'+C.or+'">announce the arrival.</span>','left:110px;top:230px;width:500px;font-size:38px');
+ const b=HEAD('God\'s timing isn\'t late.','left:110px;top:430px;width:500px;font-size:42px');
+ const c=HEAD('It\'s <span style="color:'+C.or+'">counted.</span>','left:110px;top:490px;width:500px;font-size:52px');
+ return t=>{rise(a,t,T.angel-z-.3);rise(b,t,T.timing-z-.2);rise(c,t,T.counted-z-.2)}}});
+/* 10 declaration */
+SC.push({build(){return DECL(this.start,['"But when the fullness of time had come,','God sent forth his Son, born of woman, born under the law,','to redeem those who were under the law,','so that we might receive adoption as sons."'],[240,330,460,550],T.d,'GALATIANS 4:4-5 · ESV',650,T.dref,32)}});
+/* 11 share */
+SC.push({build(){return SHARE(this.start,T.share,'Send this to someone who\'s <span style="color:'+C.or+'">tired of waiting on God.</span>')}});

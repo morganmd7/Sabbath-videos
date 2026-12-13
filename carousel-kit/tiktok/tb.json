@@ -1,0 +1,98 @@
+{
+ "name": "two_birds_c",
+ "slides": [
+  {
+   "label": "Luke 2 \u00b7 Matthew 2",
+   "head": "Mary and Joseph were too poor to afford a lamb. *So where did the money for Egypt come from?*",
+   "body": "Swipe.",
+   "art": {
+    "src": "/tmp/tb/v_00.png",
+    "y0": 1150,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "Luke 2:24",
+   "head": "\"A pair of turtledoves, *or two young pigeons.\"*",
+   "body": "Forty days after Jesus was born, that was their offering at the temple.",
+   "art": {
+    "src": "/tmp/tb/v_02.png",
+    "y0": 1050,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "Leviticus 12:8",
+   "head": "\"If she *cannot afford a lamb\"...*",
+   "body": "\"...then she shall take two turtledoves or two pigeons.\" The birds were the offering for families who couldn't afford a lamb.",
+   "art": {
+    "src": "/tmp/tb/v_03.png",
+    "y0": 1000,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "Turtledove \u00b7 Hebrew",
+   "head": "Tor: *the poor family's offering.*",
+   "body": "Here's the irony: they couldn't afford a lamb, and they were carrying *the Lamb of God.*",
+   "art": {
+    "src": "/tmp/tb/v_04.png",
+    "y0": 1100,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "Matthew 2:11",
+   "head": "Then the magi arrive with *\"gold* and frankincense and myrrh.\"",
+   "body": "Soon after, an angel tells Joseph to run.",
+   "art": {
+    "src": "/tmp/tb/v_06.png",
+    "y0": 1150,
+    "y1": 1700
+   }
+  },
+  {
+   "dark": true,
+   "label": "Matthew 2:14-15",
+   "head": "\"Out of Egypt *I called my son.\"*",
+   "body": "\"He rose and took the child and his mother by night and departed to Egypt.\"",
+   "art": {
+    "src": "/tmp/tb/v_07.png",
+    "y0": 1250,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "What we can say",
+   "head": "The gift came right before *an unplanned journey.*",
+   "body": "Scripture never says the gold paid for the trip. But many readers see it that way.",
+   "art": {
+    "src": "/tmp/tb/v_08.png",
+    "y0": 1050,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "Put it together",
+   "head": "The provision arrived *before the problem.*",
+   "body": "God knew about Egypt before Joseph did.",
+   "art": {
+    "src": "/tmp/tb/v_09.png",
+    "y0": 1050,
+    "y1": 1700
+   }
+  },
+  {
+   "dark": true,
+   "label": "Philippians 4:19",
+   "head": "\"And my God will supply *every need of yours* according to his riches in glory in Christ Jesus.\"",
+   "body": "Save this for later.\nSend it to someone who's wondering *how God will provide.*",
+   "footer": true,
+   "art": {
+    "src": "/tmp/tb/v_10.png",
+    "y0": 1300,
+    "y1": 1840
+   }
+  }
+ ]
+}

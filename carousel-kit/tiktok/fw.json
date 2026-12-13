@@ -1,0 +1,98 @@
+{
+ "name": "four_women_c",
+ "slides": [
+  {
+   "label": "Matthew 1",
+   "head": "Jesus's family tree includes *a disguise, a prostitute, a foreigner and a scandal.*",
+   "body": "And Matthew put them there on purpose. Swipe.",
+   "art": {
+    "src": "/tmp/fw/v_00.png",
+    "y0": 900,
+    "y1": 1640
+   }
+  },
+  {
+   "label": "Matthew 1:1 \u00b7 Greek",
+   "head": "Biblos geneseos: *\"the book of the genealogy.\"*",
+   "body": "It echoes Genesis, as if a new beginning starts here.",
+   "art": {
+    "src": "/tmp/fw/v_02.png",
+    "y0": 1020,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "The pattern",
+   "head": "Genealogies listed fathers. *Matthew names four women.*",
+   "body": "Tamar. Rahab. Ruth. And \"the wife of Uriah.\"",
+   "art": {
+    "src": "/tmp/fw/v_03.png",
+    "y0": 920,
+    "y1": 1640
+   }
+  },
+  {
+   "label": "1 \u00b7 Tamar",
+   "head": "She held Judah's *seal, cord and staff.*",
+   "body": "She disguised herself to make him keep his promise. Judah: \"She is more righteous than I.\" (Genesis 38:26)",
+   "art": {
+    "src": "/tmp/fw/v_04.png",
+    "y0": 1150,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "2 \u00b7 Rahab",
+   "head": "A Canaanite prostitute *who hid Israel's spies.*",
+   "body": "\"Salmon the father of Boaz by Rahab.\" (Matthew 1:5)",
+   "art": {
+    "src": "/tmp/fw/v_05.png",
+    "y0": 1050,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "3 \u00b7 Ruth",
+   "head": "A Moabite, from a nation *barred from the assembly.*",
+   "body": "\"Boaz the father of Obed by Ruth.\" (Matthew 1:5, Deuteronomy 23:3)",
+   "art": {
+    "src": "/tmp/fw/v_06.png",
+    "y0": 1150,
+    "y1": 1700
+   }
+  },
+  {
+   "dark": true,
+   "label": "4 \u00b7 The wife of Uriah",
+   "head": "Matthew doesn't even say Bathsheba. *He names her husband.*",
+   "body": "The man King David had killed.",
+   "art": {
+    "src": "/tmp/fw/v_07.png",
+    "y0": 1200,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "Put it together",
+   "head": "Outsiders and broken stories *belong in this family.*",
+   "body": "That's the kind of family Jesus came from, and the kind He came for.",
+   "art": {
+    "src": "/tmp/fw/v_08.png",
+    "y0": 1000,
+    "y1": 1700
+   }
+  },
+  {
+   "dark": true,
+   "label": "Ephesians 2:13",
+   "head": "\"You who once were far off have been *brought near* by the blood of Christ.\"",
+   "body": "Save this for later.\nSend it to someone who thinks *their story disqualifies them.*",
+   "footer": true,
+   "art": {
+    "src": "/tmp/fw/v_09.png",
+    "y0": 1300,
+    "y1": 1840
+   }
+  }
+ ]
+}

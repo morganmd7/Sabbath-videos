@@ -1,0 +1,100 @@
+{
+ "name": "countdown_c",
+ "slides": [
+  {
+   "dark": true,
+   "label": "Gabriel",
+   "head": "One angel shows up *only four times* in the whole Bible.",
+   "body": "And every time, he's counting down to Jesus. Swipe.",
+   "art": {
+    "src": "/tmp/cd/v_00.png",
+    "y0": 1050,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "His four appearances",
+   "head": "Twice in Daniel. *Twice in Luke.*",
+   "body": "Daniel 8:16, Daniel 9:21, Luke 1:19, Luke 1:26.",
+   "art": {
+    "src": "/tmp/cd/v_02.png",
+    "y0": 1000,
+    "y1": 1700
+   }
+  },
+  {
+   "dark": true,
+   "label": "Daniel 9:21, 24",
+   "head": "\"Seventy weeks are decreed *about your people.\"*",
+   "body": "Gabriel came \"at the time of the evening sacrifice,\" while Daniel was praying.",
+   "art": {
+    "src": "/tmp/cd/v_03.png",
+    "y0": 1150,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "Weeks \u00b7 Hebrew",
+   "head": "Shavu'im: *\"sevens.\"*",
+   "body": "And the countdown runs \"to the coming of an anointed one, a prince.\" (Daniel 9:25)",
+   "art": {
+    "src": "/tmp/cd/v_04.png",
+    "y0": 1000,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "Anointed one \u00b7 Hebrew",
+   "head": "Mashiach: where we get *\"Messiah.\"*",
+   "body": "How to count the seventy weeks is heavily debated. But God was counting.",
+   "art": {
+    "src": "/tmp/cd/v_05.png",
+    "y0": 1150,
+    "y1": 1700
+   }
+  },
+  {
+   "dark": true,
+   "label": "Luke 1:19",
+   "head": "\"I am Gabriel. I stand in *the presence of God.\"*",
+   "body": "Centuries later, he shows up again in the temple, at the hour of incense. Prayer time, again.",
+   "art": {
+    "src": "/tmp/cd/v_07.png",
+    "y0": 1150,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "Luke 1:31",
+   "head": "\"You shall call his name *Jesus.\"*",
+   "body": "Six months later, Gabriel is in Nazareth.",
+   "art": {
+    "src": "/tmp/cd/v_08.png",
+    "y0": 1050,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "Put it together",
+   "head": "God's timing isn't late. *It's counted.*",
+   "body": "The angel who announced the countdown came back to announce the arrival.",
+   "art": {
+    "src": "/tmp/cd/v_09.png",
+    "y0": 1050,
+    "y1": 1700
+   }
+  },
+  {
+   "dark": true,
+   "label": "Galatians 4:4-5",
+   "head": "\"But when *the fullness of time* had come, God sent forth his Son.\"",
+   "body": "Save this for later.\nSend it to someone who's *tired of waiting on God.*",
+   "footer": true,
+   "art": {
+    "src": "/tmp/cd/v_10.png",
+    "y0": 1300,
+    "y1": 1840
+   }
+  }
+ ]
+}

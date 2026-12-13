@@ -1,0 +1,135 @@
+const GRK=(txt,css)=>el('div',`font-family:'Noto Sans','DejaVu Sans',sans-serif;font-weight:700;color:${C.teal};${css}`,0,txt);
+const GROUND=(y,col)=>`<path d="M0 ${y} Q360 ${y-20} 720 ${y} V1280 H0Z" fill="${col||'#D8B878'}" ${K}/>`;
+const GLW=(id,o)=>`<g id="${id}" opacity="${o==null?0:o}">${[64,44,28].map((r,i)=>`<circle r="${r}" fill="#F6C860" opacity="${[.22,.32,.6][i]}"/>`).join('')}</g>`;
+const JOSEPH=(o)=>FIG(Object.assign({robe:'#8A6A44',hood:'#D8C8A8',band:'#6A4A2A',fb:'#4A3020'},o||{}));
+const MARY=(o)=>FIG(Object.assign({robe:'#4A6A9A',hood:'#E8E0D0',band:'#E8E0D0'},o||{}));
+const HOSTM=(o)=>FIG(Object.assign({robe:'#7A4A3A',hood:'#E8E0D0',band:C.gold,fb:'#7A6050'},o||{}));
+const HOSTW=(o)=>FIG(Object.assign({robe:'#B0473A',hood:'#E8D8B8',band:'#E8D8B8'},o||{}));
+const MANGER=`<g><path d="M-44 -34 L44 -34 L32 0 L-32 0Z" fill="#9A7A54" ${K}/><path d="M-40 -34 Q0 -46 40 -34" fill="#E8C870" ${K}/></g>`;
+const BABY=`<g><ellipse cx="0" cy="-40" rx="24" ry="11" fill="#F6F2E8" ${K}/><circle cx="-20" cy="-44" r="9" fill="${SKIN}" ${K}/><path d="M-10 -46 L14 -34 M-6 -34 L10 -46" stroke="#D8CCB4" stroke-width="2"/></g>`;
+const OX=`<g><ellipse rx="40" ry="24" fill="#8A6A4A" ${K}/><path d="M-30 18 V36 M-12 20 V36 M14 20 V36 M30 18 V36" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><ellipse cx="44" cy="-12" rx="16" ry="13" fill="#8A6A4A" ${K}/><path d="M38 -24 q-4 -12 -12 -10 M50 -24 q4 -12 12 -10" stroke="#E8DCC8" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="48" cy="-14" r="2" fill="${INK}"/></g>`;
+const DONKEY=`<g><ellipse rx="34" ry="20" fill="#9A9AA0" ${K}/><path d="M-24 16 V32 M-8 18 V32 M10 18 V32 M24 16 V32" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><ellipse cx="40" cy="-14" rx="13" ry="11" fill="#9A9AA0" ${K}/><path d="M36 -24 l-4 -16 M44 -24 l2 -16" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="-16" r="2" fill="${INK}"/></g>`;
+const STARS=(n)=>Array.from({length:n},(_,i)=>`<circle class="st" cx="${(i*137)%700+10}" cy="${(i*89)%420+120}" r="${2+(i%3)}" fill="#FFF8DC"/>`).join('');
+const BARN=`<g><path d="M-120 0 V-150 L0 -230 L120 -150 V0Z" fill="#A0503A" ${K}/><path d="M-40 0 V-90 H40 V0" fill="#5A3020" ${K}/><path d="M-40 -90 L40 0 M40 -90 L-40 0" stroke="#E8DCC8" stroke-width="5"/><path d="M-130 -146 L0 -240 L130 -146" fill="none" stroke="${INK}" stroke-width="5"/></g>`;
+const HOUSE=(w,h)=>`<g><rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" fill="#E8D2A0" ${K}/><rect x="${-w/2-10}" y="${-h-16}" width="${w+20}" height="18" fill="#B89A68" ${K}/><rect x="-22" y="-74" width="44" height="74" rx="20" fill="#7A5434" ${K}/></g>`;
+const TABLE=`<g><rect x="-150" y="-10" width="300" height="20" rx="4" fill="#8A6A44" ${K}/><path d="M-130 10 V60 M130 10 V60" stroke="${INK}" stroke-width="8"/><ellipse cx="-40" cy="-18" rx="34" ry="10" fill="#E8C070" ${K}/><path d="M40 -40 h28 l-6 30 h-16Z" fill="#9A3A3A" ${K}/></g>`;
+/* ===== shared extras (Dec 19-21 batch) ===== */
+const fade=(n,t,a,d)=>n.setAttribute('opacity',eo(pr(t,a,d||.5)).toFixed(2));
+const HEBW=(txt,css)=>el('div',`font-family:Heb;color:${C.teal};${css}`,0,txt);
+const NIGHT='#24304E';
+const twinkle=(s,t)=>[...s.querySelectorAll('.st')].forEach((x,i)=>x.setAttribute('opacity',(.5+.5*Math.sin(t*3+i*1.3)).toFixed(2)));
+const ANGEL=()=>`<g><path d="M-14 -110 Q-90 -150 -70 -40 Q-40 -70 -14 -70Z" fill="#FFFFFF" ${K}/><path d="M-20 -104 Q-66 -124 -62 -64 M-18 -92 Q-50 -100 -50 -66" stroke="#D8D0C0" stroke-width="2" fill="none"/><path d="M14 -110 Q90 -150 70 -40 Q40 -70 14 -70Z" fill="#FFFFFF" ${K}/><path d="M20 -104 Q66 -124 62 -64 M18 -92 Q50 -100 50 -66" stroke="#D8D0C0" stroke-width="2" fill="none"/>${FIG({robe:'#FBF8F0',hair:'#C89A4A',look:0})}<ellipse cx="0" cy="-174" rx="18" ry="5" fill="none" stroke="${C.gold}" stroke-width="4"/></g>`;
+const CHIPX=(id,x,y,txt,col,w)=>`<g id="${id}" opacity="0" transform="translate(${x} ${y})"><rect x="${-(w||200)/2}" y="-26" width="${w||200}" height="52" rx="26" fill="${col||'#F6EFE2'}" ${K}/><text y="9" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="23" fill="${col?'#FFF':INK}">${txt}</text></g>`;
+const DOVE=(c)=>`<g><ellipse rx="24" ry="14" fill="${c||'#D8D0C8'}" ${K}/><circle cx="22" cy="-12" r="10" fill="${c||'#D8D0C8'}" ${K}/><path d="M31 -12 l8 3 l-8 2Z" fill="#C88A5A" ${K} stroke-width="1.5"/><circle cx="24" cy="-14" r="2" fill="${INK}"/><path d="M-10 -8 Q4 -26 16 -6" fill="${c?'#B8A898':'#C0B8B0'}" ${K} stroke-width="2"/><path d="M-6 -4 q6 -8 12 -2 M-2 -10 q6 -6 10 0" stroke="#8A8278" stroke-width="1.5" fill="none"/><path d="M-24 0 l-14 -6 l2 10Z" fill="${c||'#D8D0C8'}" ${K} stroke-width="2"/><path d="M18 -4 q4 2 2 6" stroke="#A89888" stroke-width="2" fill="none"/><path d="M-4 12 v8 M6 12 v8" stroke="#C88A5A" stroke-width="3"/></g>`;
+const CAGE=`<g><path d="M-60 0 V-80 Q0 -130 60 -80 V0Z" fill="none" stroke="#8A6A44" stroke-width="5"/>${[-40,-20,0,20,40].map(x=>`<path d="M${x} 0 V${-80-Math.round(30*Math.cos(x/60*1.5))}" stroke="#A88A5A" stroke-width="3"/>`).join('')}<rect x="-66" y="-6" width="132" height="12" rx="4" fill="#8A6A44" ${K} stroke-width="2"/><g transform="translate(-20 -26) scale(.8)">${DOVE()}</g><g transform="translate(24 -30) scale(-.8 .8)">${DOVE('#E0D6CA')}</g><circle cy="-118" r="8" fill="none" stroke="#8A6A44" stroke-width="4"/></g>`;
+const LAMBF=`<g>${[[-24,-6],[-12,-16],[4,-18],[18,-12],[26,0],[-26,6],[-10,8],[8,8],[22,8]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="#FBF8F0" ${K} stroke-width="2"/>`).join('')}<ellipse rx="30" ry="16" fill="#FBF8F0"/><path d="M-18 18 V36 M-6 20 V36 M8 20 V36 M20 18 V36" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><ellipse cx="38" cy="-14" rx="13" ry="11" fill="#E8DCC8" ${K}/><path d="M30 -22 q-10 -2 -14 6" fill="#D8C8B0" ${K} stroke-width="2"/><circle cx="42" cy="-16" r="2.2" fill="${INK}"/></g>`;
+const SCALE=`<g><rect x="-6" y="-200" width="12" height="200" fill="#8A6A44" ${K}/><rect x="-50" y="-8" width="100" height="16" rx="6" fill="#8A6A44" ${K}/><g id="beam"><rect x="-150" y="-206" width="300" height="12" rx="6" fill="#B89A68" ${K}/><path d="M-140 -200 L-170 -120 M-140 -200 L-110 -120 M140 -200 L110 -120 M140 -200 L170 -120" stroke="#8A6A44" stroke-width="3"/><path d="M-180 -120 Q-140 -96 -100 -120Z" fill="#C8A060" ${K}/><path d="M100 -120 Q140 -96 180 -120Z" fill="#C8A060" ${K}/></g></g>`;
+const POUCH=(n)=>`<g><path d="M-40 -20 Q-56 30 0 36 Q56 30 40 -20 Q20 -34 0 -30 Q-20 -34 -40 -20Z" fill="#8A6A44" ${K}/><path d="M-30 -24 Q0 -10 30 -24" stroke="#5A4030" stroke-width="4" fill="none"/><path d="M-6 -28 q-10 -14 -2 -20 M6 -28 q10 -14 2 -20" stroke="#5A4030" stroke-width="3" fill="none"/>${Array.from({length:n||0},(_,i)=>`<ellipse cx="${-50+i*24}" cy="${44+(i%2)*6}" rx="12" ry="5" fill="${C.gold}" ${K} stroke-width="2"/>`).join('')}</g>`;
+const GIFTS=`<g><g transform="translate(-70 0)"><rect x="-30" y="-40" width="60" height="40" fill="#B0473A" ${K}/><path d="M-34 -40 Q0 -64 34 -40Z" fill="#8A2A2A" ${K}/><rect x="-6" y="-48" width="12" height="10" fill="${C.gold}" ${K} stroke-width="2"/>${[-16,0,16].map(x=>`<circle cx="${x}" cy="-20" r="6" fill="${C.gold}" ${K} stroke-width="2"/>`).join('')}</g><g><path d="M-18 0 Q-26 -30 -14 -50 H14 Q26 -30 18 0Z" fill="#E8C870" ${K}/><path d="M-12 -50 Q0 -62 12 -50" fill="#C8A040" ${K} stroke-width="2"/><path d="M0 -66 q-8 -14 0 -28 q8 -14 0 -26" stroke="#D8D0C8" stroke-width="5" fill="none" opacity=".8"/></g><g transform="translate(70 0)"><path d="M-14 0 V-56 Q0 -66 14 -56 V0Z" fill="#7A4A6A" ${K}/><rect x="-8" y="-72" width="16" height="16" rx="3" fill="#5A3050" ${K} stroke-width="2"/><path d="M-14 -30 H14" stroke="${C.gold}" stroke-width="4"/></g></g>`;
+const PYRAMIDS=`<g><path d="M-160 0 L-80 -110 L0 0Z" fill="#C8A060" ${K}/><path d="M-80 -110 L-40 -55 L-60 0" stroke="#A88040" stroke-width="3" fill="none"/><path d="M-20 0 L40 -80 L100 0Z" fill="#D8B070" ${K}/><path d="M40 -80 L70 -40 L56 0" stroke="#A88040" stroke-width="3" fill="none"/></g>`;
+const PALM=`<g><path d="M0 0 Q-6 -60 4 -120" stroke="#8A6A44" stroke-width="12" fill="none" stroke-linecap="round"/>${[[-60,-110],[-50,-150],[10,-170],[60,-140],[56,-104]].map(([x,y])=>`<path d="M4 -120 Q${(x/2).toFixed(0)} ${y} ${x} ${y+30}" stroke="#4A7A4A" stroke-width="10" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
+const COLS=(n,x0,dx,y,h)=>Array.from({length:n},(_,i)=>`<g transform="translate(${x0+i*dx} ${y})"><rect x="-16" y="${-h}" width="32" height="${h}" fill="#F6EFE2" ${K}/><rect x="-24" y="${-h-14}" width="48" height="16" fill="#E8D8B8" ${K}/><rect x="-22" y="-10" width="44" height="10" fill="#E8D8B8" ${K} stroke-width="2"/>${[-8,0,8].map(o=>`<path d="M${o} ${-h+8} V-16" stroke="#DCCFB8" stroke-width="2"/>`).join('')}</g>`).join('');
+/* share + declaration builders */
+const SHARE=(z,cue,html,fs)=>{clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/><g id="pl" transform="translate(360 860)"><path d="M-70 10 L80 -60 L20 70 L4 26Z" fill="#FFFFFF" ${K}/><path d="M4 26 L80 -60" ${K}/><path d="M4 26 L-6 60 L20 40" fill="#E8DCC8" ${K}/></g>`;
+ LAB('SHARE THIS','left:0;width:720px;text-align:center;top:250px');
+ const a=HEAD(html,`left:110px;top:290px;width:500px;text-align:center;font-size:${fs||44}px`);
+ const pl=q(s,'pl');
+ return t=>{pop(a,t,cue-z-.2);pl.setAttribute('transform',`translate(${360+Math.sin(t*1.5)*20} ${860-Math.sin(t*2)*14}) rotate(${Math.sin(t*1.5)*6})`)}};
+const DECL=(z,lines,tops,cues,ref,refTop,refCue,fs)=>{clear(C.navy);const s=full();
+ s.innerHTML=`<path d="M60 1180 Q360 1120 660 1180" stroke="${C.gold}" stroke-width="8" fill="none" stroke-dasharray="2 22" stroke-linecap="round"/><path id="pt" opacity="0" d="M250 1280 L350 900 L370 900 L470 1280Z" fill="#F6C860"/>`;
+ const say=LAB('SAY IT WITH ME','left:110px;top:200px;color:'+C.gold);
+ const els=lines.map((l,i)=>el('div',`left:110px;top:${tops[i]}px;width:500px;font-family:Fraunces;font-weight:800;font-size:${fs||36}px;line-height:1.15;color:${i==lines.length-1?C.gold:C.cream}`,0,l));
+ const r=LAB(ref,`left:110px;top:${refTop}px;color:${C.cream}`);
+ const pt=q(s,'pt');
+ return t=>{rise(say,t,.1);els.forEach((x,i)=>rise(x,t,cues[i]-z-.1));rise(r,t,refCue-z);fade(pt,t,cues[cues.length-1]-z,1)}};
+const CAP=(c)=>`<path d="M-17 -150 Q-14 -178 0 -186 Q14 -178 17 -150 Q0 -156 -17 -150Z" fill="${c}" ${K}/>`;
+const MAGUS=(robe,cap,fb,look)=>`<g>${FIG({robe,hood:cap,band:C.gold,fb,look:look||0,sash:C.gold})}${CAP(cap)}</g>`;
+const KN=(r,c)=>KNEEL.replace(/#9A8A74/g,r).replace('#B8AA92',c).replace(/<circle cx="-?\d+" cy="-?\d+" r="4" fill="#E2D6B8"\/>/g,'');
+/* ===== Two Birds and a Getaway ===== */
+const T={title:5.76,forty:7.68,quote:10.8,back:17.36,lev:20.48,birds:25.12,
+ tor:28.48,heb:29.68,irony:31.28,they:32.4,magi:36.0,run:39.84,rose:42.48,thisw:46.88,outof:49.92,
+ never:52.24,many:54.88,gift:56.64,put:59.44,god:60.56,prov:63.12,
+ d:[66.72,69.24],dref:72.16,share:74.0};
+const B=[0,5.6,7.5,19.1,28.3,31.2,35.9,39.6,52.2,59.3,65.6,73.9,78.2];
+
+/* 0 hook */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8A870')}<g transform="translate(250 1110) scale(1.45)">${JOSEPH({look:3,sad:true})}</g><g transform="translate(440 1110) scale(1.4)">${MARY({look:-3})}</g><g transform="translate(420 1000) scale(.9)">${BABY}</g><g id="pu" transform="translate(560 1080) scale(1.1)">${POUCH(0)}</g>`;
+ const h=HEAD('Mary and Joseph were <span style="color:'+C.or+'">too poor to afford a lamb.</span>','left:110px;top:210px;width:500px;font-size:46px');
+ const b=BODY('So where did the money for <span style="color:'+C.or+'">Egypt</span> come from?','left:110px;top:380px;width:500px;font-size:36px');
+ const pu=q(s,'pu');
+ return t=>{rise(h,t,0,.25);rise(b,t,3.0);pu.setAttribute('transform',`translate(560 1080) scale(1.1) rotate(${Math.sin(t*2)*3})`)}}});
+/* 1 title */
+SC.push({build(){clear('#E8D8B8');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#E8D8B8"/>${GROUND(1110,'#C8A870')}<g transform="translate(240 1060) scale(1.3)">${CAGE}</g><g transform="translate(500 1110) scale(.7)">${PYRAMIDS}</g><g transform="translate(600 1110) scale(.8)">${PALM}</g>`;
+ LAB('LUKE 2 · MATTHEW 2','left:0;width:720px;text-align:center;top:236px');
+ const h=HEAD('Two Birds and a Getaway','left:0;width:720px;text-align:center;top:280px;font-size:42px;white-space:nowrap');
+ const sub=BODY('Provision before the problem','left:0;width:720px;text-align:center;top:350px;font-size:30px');
+ return t=>{pop(h,t,0,0,.35);pop(sub,t,.3,0,.35)}}});
+/* 2 temple presentation */
+SC.push({build(){const z=this.start;clear('#E8D8B8');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#E8D8B8"/><path d="M0 760 H720" stroke="#C8B088" stroke-width="3"/>${COLS(5,80,140,1110,300)}<rect x="0" y="1110" width="720" height="170" fill="#D8C49A" ${K}/>${[0,1,2,3,4,5].map(i=>`<path d="M${i*130} 1110 L${i*130-40} 1280" stroke="#C8B088" stroke-width="2"/>`).join('')}<g transform="translate(230 1110) scale(1.35)">${JOSEPH({look:3})}</g><g transform="translate(400 1110) scale(1.3)">${MARY({look:3})}</g><g transform="translate(380 1010) scale(.85)">${BABY}</g><g transform="translate(315 1045) scale(.5)">${CAGE}</g><g transform="translate(590 1110) scale(1.3)">${FIG({robe:'#F6F2E8',hood:'#3A4A7A',band:C.gold,fb:'#B8B0A8',sash:'#3A4A7A',look:-3})}</g>`;
+ LAB('LUKE 2:22-24 · ESV','left:110px;top:196px');
+ const a=BODY('Forty days after Jesus was born, they brought Him to the temple','left:110px;top:230px;width:500px;font-size:30px');
+ const b=HEAD('"to offer a sacrifice... <span style="color:'+C.or+'">\'a pair of turtledoves, or two young pigeons.\'</span>"','left:110px;top:330px;width:500px;font-size:36px');
+ const c=BODY('That offering has a backstory.','left:110px;top:500px;width:500px;font-size:30px');
+ return t=>{rise(a,t,T.forty-z-.2);rise(b,t,T.quote-z-.2);rise(c,t,T.back-z-.2)}}});
+/* 3 leviticus scale */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<g transform="translate(360 1110) scale(1.3)">${SCALE}<g id="lp" transform="translate(-140 -128) scale(.8)">${LAMBF}</g><g id="dp" transform="translate(140 -128) scale(.6)">${DOVE()}<g transform="translate(36 6)">${DOVE('#E0D6CA')}</g></g></g>
+  ${CHIPX('c1',360,640,'A lamb: if you can afford it','#2E6A6A',360)}${CHIPX('c2',360,705,'Two birds: if you can\'t','#B0473A',360)}`;
+ LAB('LEVITICUS 12:8 · ESV','left:110px;top:196px');
+ const a=HEAD('"And if she <span style="color:'+C.or+'">cannot afford a lamb</span>, then she shall take two turtledoves or two pigeons."','left:110px;top:230px;width:500px;font-size:36px');
+ const b=BODY('The birds were the offering for families <span style="color:'+C.or+'">who couldn\'t afford a lamb.</span>','left:110px;top:470px;width:500px;font-size:30px');
+ const c1=q(s,'c1'),c2=q(s,'c2'),lp=q(s,'lp');
+ return t=>{rise(a,t,T.lev-z-.6);rise(b,t,T.birds-z-.2);fade(c1,t,T.lev-z+1);fade(c2,t,T.lev-z+3);lp.setAttribute('opacity',(1-.6*eo(pr(t,T.birds-z,1))).toFixed(2))}}});
+/* 4 tor */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<path d="M60 980 Q300 900 660 960" stroke="#8A6A44" stroke-width="10" fill="none"/><path d="M200 950 q20 -30 50 -20 M480 940 q20 -26 46 -14" stroke="#4A7A4A" stroke-width="6" fill="none"/><g transform="translate(360 930) scale(2.6)">${DOVE()}</g>`;
+ LAB('TURTLEDOVE · HEBREW','left:110px;top:200px');
+ const hw=HEBW('תֹּר','left:110px;top:226px;font-size:90px');
+ const tr=LAB('TOR (TORE)','left:110px;top:356px;color:'+INK+';letter-spacing:4px');
+ const b=BODY('The poor family\'s offering.','left:110px;top:400px;width:500px;font-size:32px');
+ return t=>{rise(hw,t,0,.3);rise(tr,t,T.heb-z);rise(b,t,T.heb-z+.6)}}});
+/* 5 irony */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8A870')}<g transform="translate(360 990)">${GLW('g5',.75)}</g><g transform="translate(330 1110) scale(1.5)">${MARY({look:2})}</g><g transform="translate(350 1000) scale(1.1)">${BABY}</g><g transform="translate(560 1070) scale(.7)">${CAGE}</g>`;
+ LAB('HERE\'S THE IRONY','left:110px;top:200px');
+ const a=HEAD('They couldn\'t afford a lamb,','left:110px;top:236px;width:500px;font-size:44px');
+ const b=HEAD('and they were carrying <span style="color:'+C.or+'">the Lamb of God.</span>','left:110px;top:350px;width:500px;font-size:44px');
+ return t=>{rise(a,t,T.they-z-.3);rise(b,t,T.they-z+1.2)}}});
+/* 6 magi gifts */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8A870')}<g transform="translate(120 1110) scale(1.1)">${HOUSE(200,220)}</g><g transform="translate(250 1110) scale(1.25)">${MARY({look:3})}</g><g transform="translate(270 1000) scale(.85)">${BABY}</g><g transform="translate(400 1110) scale(1.15)">${KN('#6A3A7A','#B0473A')}</g><g transform="translate(540 1110) scale(1.15)">${MAGUS('#2E6A6A','#E8C870','#6A6A6A',-3)}</g><g transform="translate(470 1120) scale(1)">${GIFTS}</g>`;
+ LAB('MATTHEW 2:11 · ESV','left:110px;top:200px');
+ const a=HEAD('Then the magi arrive, with <span style="color:'+C.or+'">"gold</span> and frankincense and myrrh."','left:110px;top:236px;width:500px;font-size:42px');
+ return t=>{rise(a,t,0,.3)}}});
+/* 7 flight to Egypt */
+SC.push({build(){const z=this.start;clear(NIGHT);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${NIGHT}"/>${STARS(22)}<circle cx="600" cy="780" r="40" fill="#F2EAD0" ${K}/><path d="M0 1080 Q360 1040 720 1080 V1280 H0Z" fill="#6A5A44" ${K}/><g transform="translate(600 1060) scale(.6)">${PYRAMIDS}</g><g id="fam" transform="translate(120 1120)"><g transform="translate(-100 0) scale(1.15)">${MARY({look:3})}</g><g transform="translate(-80 -96) scale(.7)">${BABY}</g><g transform="translate(20 0) scale(1.5)">${DONKEY}</g><g transform="translate(130 0) scale(1.2)">${JOSEPH({look:3})}</g><path d="M60 -40 L120 -70" stroke="#5A4030" stroke-width="3"/></g>`;
+ LAB('MATTHEW 2:14-15 · ESV','left:110px;top:196px;color:'+C.gold);
+ const a=BODY('Soon after, an angel tells Joseph <span style="color:#F6C860">to run.</span>','left:110px;top:230px;width:500px;font-size:32px;color:'+C.cream);
+ const b=BODY('"And he rose and took the child and his mother <span style="color:#F6C860">by night</span> and departed to Egypt."','left:110px;top:330px;width:500px;font-size:30px;color:'+C.cream);
+ const c=HEAD('"Out of Egypt <span style="color:#F6C860">I called my son.</span>"','left:110px;top:500px;width:500px;font-size:40px;color:'+C.cream);
+ const fam=q(s,'fam');
+ return t=>{rise(a,t,0,.3);rise(b,t,T.rose-z-.2);rise(c,t,T.outof-z-.3);fam.setAttribute('transform',`translate(${120+eio(pr(t,1,11))*220} 1120)`);walk(fam,t,t<12?1:0);twinkle(s,t)}}});
+/* 8 hedge / gold */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8A870')}<g transform="translate(360 960)">${GLW('g8',.5)}</g><g id="pu" transform="translate(360 1000) scale(2)">${POUCH(5)}</g>`;
+ LAB('WHAT WE CAN SAY','left:110px;top:200px');
+ const a=BODY('Scripture <b>never says</b> the gold paid for the trip.','left:110px;top:236px;width:500px;font-size:32px');
+ const b=BODY('But many readers see it that way.','left:110px;top:330px;width:500px;font-size:32px');
+ const c=HEAD('The gift came right before <span style="color:'+C.or+'">an unplanned journey.</span>','left:110px;top:420px;width:500px;font-size:40px');
+ return t=>{rise(a,t,0,.3);rise(b,t,T.many-z-.2);rise(c,t,T.gift-z-.2)}}});
+/* 9 put it together */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<path d="M80 1060 Q360 1000 640 1060" stroke="#C8A060" stroke-width="26" fill="none" opacity=".6"/><g transform="translate(560 1080) scale(.55)">${PYRAMIDS}</g><g transform="translate(180 1060) scale(1)">${POUCH(4)}</g><g transform="translate(360 900) scale(.6)">${ANGEL()}</g>`;
+ LAB('PUT IT TOGETHER','left:110px;top:200px');
+ const a=HEAD('God knew about Egypt <span style="color:'+C.or+'">before Joseph did.</span>','left:110px;top:236px;width:500px;font-size:44px');
+ const b=HEAD('The provision arrived <span style="color:'+C.or+'">before the problem.</span>','left:110px;top:400px;width:500px;font-size:44px');
+ return t=>{rise(a,t,T.god-z-.2);rise(b,t,T.prov-z-.2)}}});
+/* 10 declaration */
+SC.push({build(){return DECL(this.start,['"And my God will supply every need of yours','according to his riches in glory in Christ Jesus."'],[250,400],T.d,'PHILIPPIANS 4:19 · ESV',560,T.dref,40)}});
+/* 11 share */
+SC.push({build(){return SHARE(this.start,T.share,'Send this to someone who\'s wondering <span style="color:'+C.or+'">how God will provide.</span>')}});
