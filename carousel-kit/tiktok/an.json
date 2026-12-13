@@ -1,0 +1,88 @@
+{
+ "name": "anna_c",
+ "slides": [
+  {
+   "label": "Luke 2:36-38",
+   "head": "One of the first to tell a crowd about Jesus was *a widow in her eighties.*",
+   "body": "Or maybe over a hundred. Swipe.",
+   "art": {
+    "src": "/tmp/an/v_00.png",
+    "y0": 1150,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "Hebrew names",
+   "head": "Grace. The face of God. *Blessed.*",
+   "body": "Anna (Channah), daughter of Phanuel (Penuel), of the tribe of Asher, a northern tribe scattered centuries earlier.",
+   "art": {
+    "src": "/tmp/an/v_03.png",
+    "y0": 780,
+    "y1": 1600
+   }
+  },
+  {
+   "label": "Luke 2:37",
+   "head": "84 years old, *or widowed 84 years?*",
+   "body": "Luke's Greek allows both. Either way, \"She did not depart from the temple, worshiping with fasting and prayer night and day.\"",
+   "art": {
+    "src": "/tmp/an/v_04.png",
+    "y0": 960,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "Luke 2:38",
+   "head": "\"Coming up *at that very hour\"*",
+   "body": "She was there at the right moment because she never left.",
+   "art": {
+    "src": "/tmp/an/v_05.png",
+    "y0": 1150,
+    "y1": 1700
+   }
+  },
+  {
+   "dark": true,
+   "label": "1 Chronicles 12:32",
+   "head": "\"Who had understanding of the times, *to know what Israel ought to do.\"*",
+   "body": "Like the men of Issachar, she knew her times and seasons.",
+   "art": {
+    "src": "/tmp/an/v_06.png",
+    "y0": 1250,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "Redemption \u00b7 Greek",
+   "head": "Lytrosis: a ransom paid *to set someone free.*",
+   "body": "She spoke of Him to all who were waiting for it.",
+   "art": {
+    "src": "/tmp/an/v_07.png",
+    "y0": 1100,
+    "y1": 1700
+   }
+  },
+  {
+   "label": "Put it together",
+   "head": "Decades of hidden faithfulness, then *one hour that mattered more than any.*",
+   "body": "It isn't too late for you.",
+   "art": {
+    "src": "/tmp/an/v_08.png",
+    "y0": 1150,
+    "y1": 1700
+   }
+  },
+  {
+   "dark": true,
+   "label": "Psalm 92:14",
+   "head": "\"They still bear fruit *in old age.\"*",
+   "body": "Save this for later.\nSend it to someone who thinks *it's too late for them.*",
+   "footer": true,
+   "art": {
+    "src": "/tmp/an/v_09.png",
+    "y0": 1300,
+    "y1": 1840
+   }
+  }
+ ]
+}
