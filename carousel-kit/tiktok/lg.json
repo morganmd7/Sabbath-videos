@@ -1,0 +1,87 @@
+{
+ "name": "legion_c",
+ "slides": [
+  {
+   "label": "Mark 5:1-20",
+   "head": "Why would Jesus send demons into *two thousand pigs?*",
+   "body": "It sounds strange, until you know who was listening. Swipe.",
+   "art": {
+    "src": "/tmp/lgs/v_00.png",
+    "y0": 1300,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "Mark 5:3",
+   "head": "\"No one could bind him anymore, *not even with a chain.\"*",
+   "body": "A man living among the tombs in the Decapolis, a league of Greek cities. Gentile land.",
+   "art": {
+    "src": "/tmp/lgs/v_02.png",
+    "y0": 1300,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "Legion \u00b7 Greek",
+   "head": "Legion: *a Roman army unit.*",
+   "body": "\"My name is Legion, for we are many.\" A Latin word carried into Greek. To a Jewish listener, that name meant occupation.",
+   "art": {
+    "src": "/tmp/lgs/v_03.png",
+    "y0": 1350,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "Leviticus 11:7",
+   "head": "Pigs were *unclean.*",
+   "body": "Later Jewish teaching (the Mishnah, written c. AD 200) banned raising them at all. Yet here were two thousand on a Gentile hillside.",
+   "art": {
+    "src": "/tmp/lgs/v_04.png",
+    "y0": 1320,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "The Tenth Legion",
+   "head": "Its emblem? *A boar.*",
+   "body": "Many scholars think Mark's first readers would have heard the echo: an unclean army, named Legion, sent into the pigs.",
+   "art": {
+    "src": "/tmp/lgs/v_05.png",
+    "y0": 1150,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "Mark 5:13 \u00b7 Exodus 15:5",
+   "head": "\"Drowned in the sea.\" *\"Like a stone.\"*",
+   "body": "The army that held God's people captive ends up in the water.",
+   "art": {
+    "src": "/tmp/lgs/v_06.png",
+    "y0": 1420,
+    "y1": 1900
+   }
+  },
+  {
+   "label": "Right mind \u00b7 Greek",
+   "head": "\"Clothed and *in his right mind.\"*",
+   "body": "Sophroneo: sound-minded, whole. The man no chain could hold sits quietly at Jesus's feet.",
+   "art": {
+    "src": "/tmp/lgs/v_07.png",
+    "y0": 1300,
+    "y1": 1720
+   }
+  },
+  {
+   "dark": true,
+   "label": "Colossians 2:15",
+   "head": "\"He disarmed the rulers and authorities and put them to open shame, *by triumphing over them in him.\"*",
+   "body": "Save this for later.\nSend it to someone fighting something *no chain could hold.*",
+   "footer": true,
+   "art": {
+    "src": "/tmp/lgs/v_09.png",
+    "y0": 1300,
+    "y1": 1840
+   }
+  }
+ ]
+}
