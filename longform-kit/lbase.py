@@ -32,10 +32,14 @@ body{font-family:'Inter',sans-serif;color:%(ink)s}
 .word .tr{font-family:'Inter';font-weight:600;letter-spacing:3px;text-transform:uppercase;font-size:24px;color:%(terra)s;margin-top:12px}
 .ref{font-family:'Inter';font-weight:600;letter-spacing:3px;font-size:20px;text-transform:uppercase;color:%(teal2)s}
 [data-at]{transform-box:fill-box;transform-origin:center}
+[data-sway],[data-rock]{transform-box:fill-box;transform-origin:center}
 """ % P
 
 GRAIN = """<svg class="grain" width="1920" height="1080"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5"/>
 <feColorMatrix values="0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .25  0 0 0 -1.1 .62"/></filter><rect width="1920" height="1080" filter="url(#g)"/></svg>"""
+
+# felt look: a wool-fibre texture laid over the artwork (inside the camera, so it moves with the scene; text stays crisp)
+FELT = "<div style='position:absolute;inset:-40px;background:url(felt.png);background-size:960px 540px;mix-blend-mode:soft-light;opacity:.95;pointer-events:none'></div>"
 
 JS = r"""<script>
 const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
@@ -62,6 +66,19 @@ window.setT=function(t){
     const bob= (u>0&&u<1)? Math.abs(Math.sin(t*6))*-6:0;
     el.style.translate=`${lerp(dx,0,u).toFixed(1)}px ${(lerp(dy,0,u)+bob).toFixed(1)}px`;
   });
+  // continuous motion: waves, bobbing boats, hovering birds, falling rain and snow
+  document.querySelectorAll('[data-sway]').forEach(el=>{
+    const [ax,ay,rot,per,ph]=el.dataset.sway.split(',').map(Number); const w=2*Math.PI*(t/per+ph);
+    el.style.transform=`translate(${(ax*Math.sin(w)).toFixed(2)}px,${(ay*Math.sin(w*1.31+1)).toFixed(2)}px) rotate(${(rot*Math.sin(w+.6)).toFixed(3)}deg)`;
+  });
+  document.querySelectorAll('[data-rock]').forEach(el=>{
+    const [amp,per,ph]=el.dataset.rock.split(',').map(Number);
+    el.style.transform=`rotate(${(amp*Math.sin(2*Math.PI*(t/per+ph))).toFixed(2)}deg)`;
+  });
+  document.querySelectorAll('[data-loop]').forEach(el=>{
+    const [vx,vy,per]=el.dataset.loop.split(',').map(Number); const u=((t%per)+per)%per/per;
+    el.style.transform=`translate(${(vx*u).toFixed(1)}px,${(vy*u).toFixed(1)}px)`;
+  });
   const cam=document.getElementById('cam');
   if(cam&&cam.dataset.keys){
     const K=cam.dataset.keys.split(';').map(s=>s.split(',').map(Number));
@@ -76,7 +93,7 @@ window.setT=function(t){
 def page(inner, cam_keys=None, overlay=""):
     keys = f' data-keys="{cam_keys}"' if cam_keys else ""
     return (f"<!doctype html><html><head><meta charset='utf-8'><style>{_faces()}{CSS}</style></head><body>"
-            f"<div id='cam'{keys}>{inner}</div>{overlay}{GRAIN}<div class='vig'></div>{JS}</body></html>")
+            f"<div id='cam'{keys}>{inner}{FELT if os.environ.get('FELT') else ''}</div>{overlay}{GRAIN}<div class='vig'></div>{JS}</body></html>")
 
 def svg(inner, w=1920, h=1080):
     return f'<svg style="position:absolute;left:0;top:0" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{inner}</svg>'
@@ -146,6 +163,9 @@ def figure(x, y, s=1.0, robe=P["teal"], sash=None, head="cloth", headc=P["cream"
         g.append(D(f"M{hx-30},{hy-14} Q{hx},{hy-24} {hx+30},{hy-14}", "none", t, sw=6, stroke=P["terra"]))
         if beard is not False:
             g.append(D(f"M{hx-20},{hy+8} Q{hx-19},{hy+38} {hx},{hy+40} Q{hx+19},{hy+38} {hx+20},{hy+8} Q{hx+14},{hy+22} {hx+6},{hy+17} Q{hx},{hy+14} {hx-6},{hy+17} Q{hx-14},{hy+22} {hx-20},{hy+8} Z", beardc, t, sw=3.5))
+    elif head == "bare" and beard:   # bare-headed man: short hair and beard
+        g.append(D(f"M{hx-26},{hy-4} Q{hx-26},{hy-32} {hx},{hy-31} Q{hx+26},{hy-32} {hx+26},{hy-4} Q{hx+14},{hy-18} {hx},{hy-18} Q{hx-14},{hy-18} {hx-26},{hy-4} Z", beardc, t, sw=3.5))
+        g.append(D(f"M{hx-22},{hy+6} Q{hx-21},{hy+40} {hx},{hy+42} Q{hx+21},{hy+40} {hx+22},{hy+6} Q{hx+14},{hy+22} {hx+6},{hy+17} Q{hx},{hy+14} {hx-6},{hy+17} Q{hx-14},{hy+22} {hx-22},{hy+6} Z", beardc, t, sw=3.5))
     elif head == "veil":
         g.append(D(f"M{hx-34},{hy+60} Q{hx-40},{hy-38} {hx},{hy-38} Q{hx+40},{hy-38} {hx+34},{hy+60} L{hx+22},{hy+8} Q{hx},{hy-22} {hx-22},{hy+8} Z", headc, t))
         g.append(D(f"M{hx-21},{hy-2} Q{hx-4},{hy-26} {hx+21},{hy-2} Q{hx+6},{hy-14} {hx-21},{hy-2} Z", HAIR, t, sw=2.5))   # hair under the veil
@@ -302,8 +322,9 @@ def label(x, y, text, at=None, size=34, w=360, color=None, out=None):
     a = A(at, "fade", out) if at is not None else ""
     return f'<div class="cap" style="position:absolute;left:{x - w/2}px;top:{y}px;width:{w}px;text-align:center;font-size:{size}px;color:{color or INK}"{a}>{text}</div>'
 
-def pill(x, y, text, size=36, color=None, at=None):
-    a = A(at, "fade") if at is not None else ""
+def pill(x, y, text, size=36, color=None, at=None, out=None):
+    if at is None and out is not None: at = -10
+    a = A(at, "fade", out) if at is not None else ""
     return (f'<div style="position:absolute;left:{x}px;top:{y}px;transform:translate(-50%,-50%)"{a}><span class="cap" style="display:inline-block;white-space:nowrap;'
             f'font-size:{size}px;color:{color or INK};background:rgba(251,246,236,.92);border:3px solid {INK};border-radius:999px;padding:4px 20px">{text}</span></div>')
 
