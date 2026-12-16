@@ -1,0 +1,139 @@
+const GRK=(txt,css)=>el('div',`font-family:'Noto Sans','DejaVu Sans',sans-serif;font-weight:700;color:${C.teal};${css}`,0,txt);
+const GROUND=(y,col)=>`<path d="M0 ${y} Q360 ${y-20} 720 ${y} V1280 H0Z" fill="${col||'#D8B878'}" ${K}/>`;
+const GLW=(id,o)=>`<g id="${id}" opacity="${o==null?0:o}">${[64,44,28].map((r,i)=>`<circle r="${r}" fill="#F6C860" opacity="${[.22,.32,.6][i]}"/>`).join('')}</g>`;
+const JOSEPH=(o)=>FIG(Object.assign({robe:'#8A6A44',hood:'#D8C8A8',band:'#6A4A2A',fb:'#4A3020'},o||{}));
+const MARY=(o)=>FIG(Object.assign({robe:'#4A6A9A',hood:'#E8E0D0',band:'#E8E0D0'},o||{}));
+const HOSTM=(o)=>FIG(Object.assign({robe:'#7A4A3A',hood:'#E8E0D0',band:C.gold,fb:'#7A6050'},o||{}));
+const HOSTW=(o)=>FIG(Object.assign({robe:'#B0473A',hood:'#E8D8B8',band:'#E8D8B8'},o||{}));
+const MANGER=`<g><path d="M-44 -34 L44 -34 L32 0 L-32 0Z" fill="#9A7A54" ${K}/><path d="M-40 -34 Q0 -46 40 -34" fill="#E8C870" ${K}/></g>`;
+const BABY=`<g><ellipse cx="0" cy="-40" rx="24" ry="11" fill="#F6F2E8" ${K}/><circle cx="-20" cy="-44" r="9" fill="${SKIN}" ${K}/><path d="M-10 -46 L14 -34 M-6 -34 L10 -46" stroke="#D8CCB4" stroke-width="2"/></g>`;
+const OX=`<g><ellipse rx="40" ry="24" fill="#8A6A4A" ${K}/><path d="M-30 18 V36 M-12 20 V36 M14 20 V36 M30 18 V36" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><ellipse cx="44" cy="-12" rx="16" ry="13" fill="#8A6A4A" ${K}/><path d="M38 -24 q-4 -12 -12 -10 M50 -24 q4 -12 12 -10" stroke="#E8DCC8" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="48" cy="-14" r="2" fill="${INK}"/></g>`;
+const DONKEY=`<g><ellipse rx="34" ry="20" fill="#9A9AA0" ${K}/><path d="M-24 16 V32 M-8 18 V32 M10 18 V32 M24 16 V32" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><ellipse cx="40" cy="-14" rx="13" ry="11" fill="#9A9AA0" ${K}/><path d="M36 -24 l-4 -16 M44 -24 l2 -16" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="-16" r="2" fill="${INK}"/></g>`;
+const STARS=(n)=>Array.from({length:n},(_,i)=>`<circle class="st" cx="${(i*137)%700+10}" cy="${(i*89)%420+120}" r="${2+(i%3)}" fill="#FFF8DC"/>`).join('');
+const BARN=`<g><path d="M-120 0 V-150 L0 -230 L120 -150 V0Z" fill="#A0503A" ${K}/><path d="M-40 0 V-90 H40 V0" fill="#5A3020" ${K}/><path d="M-40 -90 L40 0 M40 -90 L-40 0" stroke="#E8DCC8" stroke-width="5"/><path d="M-130 -146 L0 -240 L130 -146" fill="none" stroke="${INK}" stroke-width="5"/></g>`;
+const HOUSE=(w,h)=>`<g><rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" fill="#E8D2A0" ${K}/><rect x="${-w/2-10}" y="${-h-16}" width="${w+20}" height="18" fill="#B89A68" ${K}/><rect x="-22" y="-74" width="44" height="74" rx="20" fill="#7A5434" ${K}/></g>`;
+const TABLE=`<g><rect x="-150" y="-10" width="300" height="20" rx="4" fill="#8A6A44" ${K}/><path d="M-130 10 V60 M130 10 V60" stroke="${INK}" stroke-width="8"/><ellipse cx="-40" cy="-18" rx="34" ry="10" fill="#E8C070" ${K}/><path d="M40 -40 h28 l-6 30 h-16Z" fill="#9A3A3A" ${K}/></g>`;
+/* ===== shared extras (Dec 19-21 batch) ===== */
+const fade=(n,t,a,d)=>n.setAttribute('opacity',eo(pr(t,a,d||.5)).toFixed(2));
+const HEBW=(txt,css)=>el('div',`font-family:Heb;color:${C.teal};${css}`,0,txt);
+const NIGHT='#24304E';
+const twinkle=(s,t)=>[...s.querySelectorAll('.st')].forEach((x,i)=>x.setAttribute('opacity',(.5+.5*Math.sin(t*3+i*1.3)).toFixed(2)));
+const ANGEL=()=>`<g><path d="M-14 -110 Q-90 -150 -70 -40 Q-40 -70 -14 -70Z" fill="#FFFFFF" ${K}/><path d="M-20 -104 Q-66 -124 -62 -64 M-18 -92 Q-50 -100 -50 -66" stroke="#D8D0C0" stroke-width="2" fill="none"/><path d="M14 -110 Q90 -150 70 -40 Q40 -70 14 -70Z" fill="#FFFFFF" ${K}/><path d="M20 -104 Q66 -124 62 -64 M18 -92 Q50 -100 50 -66" stroke="#D8D0C0" stroke-width="2" fill="none"/>${FIG({robe:'#FBF8F0',hair:'#C89A4A',look:0})}<ellipse cx="0" cy="-174" rx="18" ry="5" fill="none" stroke="${C.gold}" stroke-width="4"/></g>`;
+const CHIPX=(id,x,y,txt,col,w)=>`<g id="${id}" opacity="0" transform="translate(${x} ${y})"><rect x="${-(w||200)/2}" y="-26" width="${w||200}" height="52" rx="26" fill="${col||'#F6EFE2'}" ${K}/><text y="9" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="23" fill="${col?'#FFF':INK}">${txt}</text></g>`;
+const DOVE=(c)=>`<g><ellipse rx="24" ry="14" fill="${c||'#D8D0C8'}" ${K}/><circle cx="22" cy="-12" r="10" fill="${c||'#D8D0C8'}" ${K}/><path d="M31 -12 l8 3 l-8 2Z" fill="#C88A5A" ${K} stroke-width="1.5"/><circle cx="24" cy="-14" r="2" fill="${INK}"/><path d="M-10 -8 Q4 -26 16 -6" fill="${c?'#B8A898':'#C0B8B0'}" ${K} stroke-width="2"/><path d="M-6 -4 q6 -8 12 -2 M-2 -10 q6 -6 10 0" stroke="#8A8278" stroke-width="1.5" fill="none"/><path d="M-24 0 l-14 -6 l2 10Z" fill="${c||'#D8D0C8'}" ${K} stroke-width="2"/><path d="M18 -4 q4 2 2 6" stroke="#A89888" stroke-width="2" fill="none"/><path d="M-4 12 v8 M6 12 v8" stroke="#C88A5A" stroke-width="3"/></g>`;
+const CAGE=`<g><path d="M-60 0 V-80 Q0 -130 60 -80 V0Z" fill="none" stroke="#8A6A44" stroke-width="5"/>${[-40,-20,0,20,40].map(x=>`<path d="M${x} 0 V${-80-Math.round(30*Math.cos(x/60*1.5))}" stroke="#A88A5A" stroke-width="3"/>`).join('')}<rect x="-66" y="-6" width="132" height="12" rx="4" fill="#8A6A44" ${K} stroke-width="2"/><g transform="translate(-20 -26) scale(.8)">${DOVE()}</g><g transform="translate(24 -30) scale(-.8 .8)">${DOVE('#E0D6CA')}</g><circle cy="-118" r="8" fill="none" stroke="#8A6A44" stroke-width="4"/></g>`;
+const LAMBF=`<g>${[[-24,-6],[-12,-16],[4,-18],[18,-12],[26,0],[-26,6],[-10,8],[8,8],[22,8]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="#FBF8F0" ${K} stroke-width="2"/>`).join('')}<ellipse rx="30" ry="16" fill="#FBF8F0"/><path d="M-18 18 V36 M-6 20 V36 M8 20 V36 M20 18 V36" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><ellipse cx="38" cy="-14" rx="13" ry="11" fill="#E8DCC8" ${K}/><path d="M30 -22 q-10 -2 -14 6" fill="#D8C8B0" ${K} stroke-width="2"/><circle cx="42" cy="-16" r="2.2" fill="${INK}"/></g>`;
+const SCALE=`<g><rect x="-6" y="-200" width="12" height="200" fill="#8A6A44" ${K}/><rect x="-50" y="-8" width="100" height="16" rx="6" fill="#8A6A44" ${K}/><g id="beam"><rect x="-150" y="-206" width="300" height="12" rx="6" fill="#B89A68" ${K}/><path d="M-140 -200 L-170 -120 M-140 -200 L-110 -120 M140 -200 L110 -120 M140 -200 L170 -120" stroke="#8A6A44" stroke-width="3"/><path d="M-180 -120 Q-140 -96 -100 -120Z" fill="#C8A060" ${K}/><path d="M100 -120 Q140 -96 180 -120Z" fill="#C8A060" ${K}/></g></g>`;
+const POUCH=(n)=>`<g><path d="M-40 -20 Q-56 30 0 36 Q56 30 40 -20 Q20 -34 0 -30 Q-20 -34 -40 -20Z" fill="#8A6A44" ${K}/><path d="M-30 -24 Q0 -10 30 -24" stroke="#5A4030" stroke-width="4" fill="none"/><path d="M-6 -28 q-10 -14 -2 -20 M6 -28 q10 -14 2 -20" stroke="#5A4030" stroke-width="3" fill="none"/>${Array.from({length:n||0},(_,i)=>`<ellipse cx="${-50+i*24}" cy="${44+(i%2)*6}" rx="12" ry="5" fill="${C.gold}" ${K} stroke-width="2"/>`).join('')}</g>`;
+const GIFTS=`<g><g transform="translate(-70 0)"><rect x="-30" y="-40" width="60" height="40" fill="#B0473A" ${K}/><path d="M-34 -40 Q0 -64 34 -40Z" fill="#8A2A2A" ${K}/><rect x="-6" y="-48" width="12" height="10" fill="${C.gold}" ${K} stroke-width="2"/>${[-16,0,16].map(x=>`<circle cx="${x}" cy="-20" r="6" fill="${C.gold}" ${K} stroke-width="2"/>`).join('')}</g><g><path d="M-18 0 Q-26 -30 -14 -50 H14 Q26 -30 18 0Z" fill="#E8C870" ${K}/><path d="M-12 -50 Q0 -62 12 -50" fill="#C8A040" ${K} stroke-width="2"/><path d="M0 -66 q-8 -14 0 -28 q8 -14 0 -26" stroke="#D8D0C8" stroke-width="5" fill="none" opacity=".8"/></g><g transform="translate(70 0)"><path d="M-14 0 V-56 Q0 -66 14 -56 V0Z" fill="#7A4A6A" ${K}/><rect x="-8" y="-72" width="16" height="16" rx="3" fill="#5A3050" ${K} stroke-width="2"/><path d="M-14 -30 H14" stroke="${C.gold}" stroke-width="4"/></g></g>`;
+const PYRAMIDS=`<g><path d="M-160 0 L-80 -110 L0 0Z" fill="#C8A060" ${K}/><path d="M-80 -110 L-40 -55 L-60 0" stroke="#A88040" stroke-width="3" fill="none"/><path d="M-20 0 L40 -80 L100 0Z" fill="#D8B070" ${K}/><path d="M40 -80 L70 -40 L56 0" stroke="#A88040" stroke-width="3" fill="none"/></g>`;
+const PALM=`<g><path d="M0 0 Q-6 -60 4 -120" stroke="#8A6A44" stroke-width="12" fill="none" stroke-linecap="round"/>${[[-60,-110],[-50,-150],[10,-170],[60,-140],[56,-104]].map(([x,y])=>`<path d="M4 -120 Q${(x/2).toFixed(0)} ${y} ${x} ${y+30}" stroke="#4A7A4A" stroke-width="10" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
+const COLS=(n,x0,dx,y,h)=>Array.from({length:n},(_,i)=>`<g transform="translate(${x0+i*dx} ${y})"><rect x="-16" y="${-h}" width="32" height="${h}" fill="#F6EFE2" ${K}/><rect x="-24" y="${-h-14}" width="48" height="16" fill="#E8D8B8" ${K}/><rect x="-22" y="-10" width="44" height="10" fill="#E8D8B8" ${K} stroke-width="2"/>${[-8,0,8].map(o=>`<path d="M${o} ${-h+8} V-16" stroke="#DCCFB8" stroke-width="2"/>`).join('')}</g>`).join('');
+/* share + declaration builders */
+const SHARE=(z,cue,html,fs)=>{clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/><g id="pl" transform="translate(360 860)"><path d="M-70 10 L80 -60 L20 70 L4 26Z" fill="#FFFFFF" ${K}/><path d="M4 26 L80 -60" ${K}/><path d="M4 26 L-6 60 L20 40" fill="#E8DCC8" ${K}/></g>`;
+ LAB('SHARE THIS','left:0;width:720px;text-align:center;top:250px');
+ const a=HEAD(html,`left:110px;top:290px;width:500px;text-align:center;font-size:${fs||44}px`);
+ const pl=q(s,'pl');
+ return t=>{pop(a,t,cue-z-.2);pl.setAttribute('transform',`translate(${360+Math.sin(t*1.5)*20} ${860-Math.sin(t*2)*14}) rotate(${Math.sin(t*1.5)*6})`)}};
+const DECL=(z,lines,tops,cues,ref,refTop,refCue,fs)=>{clear(C.navy);const s=full();
+ s.innerHTML=`<path d="M60 1180 Q360 1120 660 1180" stroke="${C.gold}" stroke-width="8" fill="none" stroke-dasharray="2 22" stroke-linecap="round"/><path id="pt" opacity="0" d="M250 1280 L350 900 L370 900 L470 1280Z" fill="#F6C860"/>`;
+ const say=LAB('SAY IT WITH ME','left:110px;top:200px;color:'+C.gold);
+ const els=lines.map((l,i)=>el('div',`left:110px;top:${tops[i]}px;width:500px;font-family:Fraunces;font-weight:800;font-size:${fs||36}px;line-height:1.15;color:${i==lines.length-1?C.gold:C.cream}`,0,l));
+ const r=LAB(ref,`left:110px;top:${refTop}px;color:${C.cream}`);
+ const pt=q(s,'pt');
+ return t=>{rise(say,t,.1);els.forEach((x,i)=>rise(x,t,cues[i]-z-.1));rise(r,t,refCue-z);fade(pt,t,cues[cues.length-1]-z,1)}};
+const CAP=(c)=>`<path d="M-17 -150 Q-14 -178 0 -186 Q14 -178 17 -150 Q0 -156 -17 -150Z" fill="${c}" ${K}/>`;
+const MAGUS=(robe,cap,fb,look)=>`<g>${FIG({robe,hood:cap,band:C.gold,fb,look:look||0,sash:C.gold})}${CAP(cap)}</g>`;
+const KN=(r,c)=>KNEEL.replace(/#9A8A74/g,r).replace('#B8AA92',c).replace(/<circle cx="-?\d+" cy="-?\d+" r="4" fill="#E2D6B8"\/>/g,'');
+/* ===== Wake Him Up ===== */
+const T={aug:2.96,title:7.6,mt:8.56,save:17.15,augq:19.12,forgot:24.96,never:26.16,advice:29.6,awake:31.17,wasnt:34.16,why:40.0,harsh:43.04,grk:45.84,little:48.72,only:51.04,teacher:53.68,peter:56.0,reach:58.32,ofl:62.92,rescue:65.84,again:68.64,mustard:72.0,start:75.04,put:78.72,boat:79.84,rises:84.08,same:88.4,d:[93.36,95.04,96.52],dref:99.52,share:101.68};
+const B=[0,7.45,8.5,18.95,38.6,55.9,68.5,78.6,92.0,101.5,105.3];
+const HULL=`<path d="M-230 -40 H230 Q210 40 120 56 H-120 Q-210 40 -230 -40Z" fill="#8A5A30" ${K}/><path d="M-220 -26 H220" stroke="#6A4020" stroke-width="5"/>`;
+const MAST=`<path d="M40 -40 V-330" stroke="#6A4020" stroke-width="10"/><path d="M44 -320 L170 -90 H44Z" fill="#E8DCC0" ${K} stroke-width="3"/>`;
+const SLEEPER=`<g><ellipse cx="0" cy="-8" rx="16" ry="9" fill="#C8B8A0" ${K} stroke-width="2"/><path d="M8 -18 Q60 -34 110 -22 Q118 -14 110 -6 Q60 4 8 -2Z" fill="#F6F2E8" ${K} stroke-width="3"/><path d="M40 -26 L44 -4" stroke="#B0473A" stroke-width="4"/><circle cx="0" cy="-20" r="15" fill="${SKIN}" ${K} stroke-width="2.5"/><path d="M-14 -26 Q0 -40 14 -26 L14 -14 Q0 -6 -14 -14Z" fill="#4A3020"/><path d="M-6 -20 q3 2 6 0" stroke="${INK}" stroke-width="2" fill="none"/></g>`;
+const WAVES=(id,y,col,amp)=>`<g id="${id}"><path d="M-80 ${y} ${Array.from({length:12},()=>`q35 ${-amp} 70 0`).join(' ')} V1280 H-80Z" fill="${col}" ${K} stroke-width="3"/></g>`;
+const RAIN=`<g opacity=".5">${Array.from({length:26},(_,i)=>`<path class="rn" d="M${(i*53)%720} ${(i*97)%700+100} l-14 36" stroke="#C8D8E8" stroke-width="3"/>`).join('')}</g>`;
+const DISC=(x,c,look,fb)=>`<g transform="translate(${x} -10) scale(.9)">${FIG({robe:c,hood:'#C8B8A0',band:'#6A5A4A',fb:fb||null,look:look})}</g>`;
+const AUG=`<g>${FIG({robe:'#3A3A4A',hood:'#3A3A4A',band:C.gold,fb:'#9A9A9A',look:2})}<g transform="translate(22 -70)"><rect x="-16" y="-20" width="32" height="40" rx="3" fill="#7A3A2A" ${K} stroke-width="2.5"/><path d="M-10 -20 V20" stroke="${C.gold}" stroke-width="3"/></g></g>`;
+const SEED=`<g><ellipse rx="9" ry="7" fill="#C89A40" ${K} stroke-width="2"/></g>`;
+const MTN=`<g><path d="M-240 0 L-60 -260 L20 -170 L110 -300 L260 0Z" fill="#8A9A7A" ${K}/><path d="M-60 -260 L-30 -218 L-80 -230Z M110 -300 L140 -258 L90 -262Z" fill="#F4F4F4"/></g>`;
+const wv=(e,t,ph,amp)=>e.setAttribute('transform',`translate(${(Math.sin(t*1.3+ph)*30).toFixed(1)} ${(Math.sin(t*2+ph)*(amp||8)).toFixed(1)})`);
+const rock=(e,t,x,y,s,a)=>e.setAttribute('transform',`translate(${x} ${(y+Math.sin(t*1.8)*8).toFixed(1)}) rotate(${(Math.sin(t*1.4)*(a||5)).toFixed(2)}) scale(${s})`);
+const stormBG=(wv1,wv2)=>`<rect width="720" height="1280" fill="#3A4A5E"/>${RAIN}${WAVES(wv1,1020,'#2E5A7A',40)}`;
+
+/* 0 hook */
+SC.push({build(){const z=this.start;clear('#3A4A5E');const s=full();
+ s.innerHTML=`${stormBG('w1')}<g id="bt">${MAST}${DISC(-120,'#6A5A4A',2,'#3A2A20')}${DISC(-30,'#5A6A7A',2)}${HULL}<g transform="translate(110 -40) scale(1.3)">${SLEEPER}</g></g>${WAVES('w2',1110,'#3A6A8A',30)}`;
+ const h=HEAD('Jesus fell asleep in a boat <span style="color:#F6C860">that was sinking.</span>','left:110px;top:210px;width:500px;font-size:48px;color:'+C.cream);
+ const b=BODY('Sixteen hundred years ago, Augustine said <b style="color:#F6C860">that boat is your heart.</b>','left:110px;top:410px;width:500px;font-size:34px;color:'+C.cream);
+ const bt=q(s,'bt'),w1=q(s,'w1'),w2=q(s,'w2'),rn=[...s.querySelectorAll('.rn')];
+ return t=>{rise(h,t,0,.25);rise(b,t,T.aug-z-.2);rock(bt,t,360,1040,1,6);wv(w1,t,0,10);wv(w2,t,1.5,12);rn.forEach((r,i)=>r.setAttribute('transform',`translate(0 ${((t*400+i*40)%200).toFixed(0)})`))}}});
+/* 1 title */
+SC.push({build(){clear(C.paper);const s=full();
+ s.innerHTML=`${WAVES('w',1060,'#7AA6C2',14)}<g transform="translate(360 1020) scale(.8)">${MAST}${HULL}<g transform="translate(110 -40) scale(1.3)">${SLEEPER}</g></g>`;
+ LAB('MATTHEW 8:23-27','left:0;width:720px;text-align:center;top:236px');
+ const h=HEAD('Wake Him Up','left:0;width:720px;text-align:center;top:276px;font-size:66px;white-space:nowrap');
+ const sub=BODY('Christ asleep in the boat','left:0;width:720px;text-align:center;top:370px;font-size:30px');
+ return t=>{pop(h,t,0,0,.3);pop(sub,t,.2,0,.3)}}});
+/* 2 the storm */
+SC.push({build(){const z=this.start;clear('#3A4A5E');const s=full();
+ s.innerHTML=`${stormBG('w1')}<g id="bt">${MAST}${DISC(-150,'#6A5A4A',3,'#3A2A20')}${DISC(-70,'#5A6A7A',3)}${DISC(10,'#7A5A3A',3,'#3A2A20')}${HULL}<g transform="translate(110 -40) scale(1.3)">${SLEEPER}</g></g>${WAVES('w2',1110,'#3A6A8A',30)}`;
+ LAB('MATTHEW 8:24-25 · ESV','left:110px;top:196px;color:#F6C860');
+ const a=HEAD('"And behold, there arose a great storm on the sea, so that the boat was being swamped by the waves; <span style="color:#F6C860">but he was asleep."</span>','left:110px;top:230px;width:500px;font-size:34px;color:'+C.cream);
+ const b=HEAD('"Save us, Lord; <span style="color:#F6C860">we are perishing."</span>','left:110px;top:500px;width:500px;font-size:40px;color:'+C.cream);
+ const bt=q(s,'bt'),w1=q(s,'w1'),w2=q(s,'w2'),rn=[...s.querySelectorAll('.rn')];
+ return t=>{rise(a,t,0,.3);rise(b,t,T.save-z-.2);rock(bt,t,360,1040,1,7);wv(w1,t,0,10);wv(w2,t,1.5,12);rn.forEach((r,i)=>r.setAttribute('transform',`translate(0 ${((t*400+i*40)%200).toFixed(0)})`))}}});
+/* 3 Augustine */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`${GROUND(1110,'#C8B080')}<g transform="translate(230 1110) scale(1.45)">${AUG}</g><g id="hb" transform="translate(470 1000)"><path d="M0 70 C-90 10 -110 -60 -55 -80 C-25 -90 -5 -70 0 -50 C5 -70 25 -90 55 -80 C110 -60 90 10 0 70Z" fill="#E8C8B8" ${K}/><g transform="translate(0 0) scale(.28)">${HULL}<g transform="translate(110 -40) scale(1.3)">${SLEEPER}</g></g></g>`;
+ LAB('AUGUSTINE · SERMON 63','left:110px;top:196px');
+ const a=HEAD('What does it mean that <span style="color:'+C.or+'">Christ is asleep in you?</span>','left:110px;top:230px;width:500px;font-size:40px');
+ const b=BODY('You\'ve forgotten Him. <b>He never left the boat.</b>','left:110px;top:350px;width:500px;font-size:32px');
+ const c=HEAD('"Awake Him up then, <span style="color:'+C.or+'">call Him to remembrance."</span>','left:110px;top:450px;width:500px;font-size:38px');
+ const d=BODY('Not that Jesus stops caring. <b>We stop remembering.</b>','left:110px;top:580px;width:500px;font-size:30px');
+ return t=>{rise(a,t,.1);rise(b,t,T.forgot-z-.2);rise(c,t,T.awake-z-.2);rise(d,t,T.wasnt-z-.2)}}});
+/* 4 little faith */
+SC.push({build(){const z=this.start;clear('#DCEAF0');const s=full();
+ s.innerHTML=`${WAVES('w1',1060,'#7AA6C2',10)}<g transform="translate(360 1040)">${DISC(-150,'#6A5A4A',3,'#3A2A20')}${DISC(-70,'#5A6A7A',3)}<g transform="translate(90 -40) scale(1.25)">${JESUS('j4')}</g>${HULL}</g>`+CHIPX('c1',360,640,'Said only to His own followers','#7A5A7A',400);
+ LAB('MATTHEW 8:26 · ESV','left:110px;top:196px');
+ const a=HEAD('"Why are you afraid, <span style="color:'+C.or+'">O you of little faith?"</span>','left:110px;top:230px;width:500px;font-size:40px');
+ const l2=LAB('LITTLE FAITH · GREEK','left:110px;top:350px');
+ const g=GRK('ὀλιγόπιστος','left:110px;top:376px;font-size:54px');
+ const tr=LAB('OLIGOPISTOS (oh-lee-GOP-iss-toss)','left:110px;top:452px;color:'+INK+';letter-spacing:3px');
+ const b=HEAD('Little faith, <span style="color:'+C.or+'">not no faith.</span>','left:110px;top:490px;width:500px;font-size:40px');
+ const c=BODY('A teacher <b>talking to His students.</b>','left:110px;top:700px;width:500px;font-size:30px');
+ const c1=q(s,'c1');
+ return t=>{rise(a,t,T.why-z-.3);rise(l2,t,T.grk-z-.4);rise(g,t,T.grk-z-.2);rise(tr,t,T.grk-z+1.2);rise(b,t,T.little-z-.2);fade(c1,t,T.only-z);rise(c,t,T.teacher-z-.2);wv(q(s,'w1'),t,0,4)}}});
+/* 5 Peter */
+SC.push({build(){const z=this.start;clear('#B8C8D8');const s=full();
+ s.innerHTML=`${RAIN}<g transform="translate(430 1060) scale(1.4)">${JESUS('j5')}</g><g id="pt" transform="translate(250 1140) scale(1.3)">${FIG({robe:'#5A6A7A',hood:'#C8B8A0',band:'#6A5A4A',fb:'#8A8A8A',look:3})}</g><g id="hd" opacity="0"><path d="M330 900 Q300 910 280 930" stroke="#F6F2E8" stroke-width="22" stroke-linecap="round"/><path d="M330 900 Q300 910 280 930" stroke="${INK}" stroke-width="3" fill="none"/><circle cx="276" cy="934" r="12" fill="${SKIN}" ${K} stroke-width="2.5"/></g>${WAVES('w1',1000,'#3A6A8A',28)}`;
+ LAB('MATTHEW 14:31 · ESV','left:110px;top:196px');
+ const a=HEAD('"Jesus immediately reached out his hand <span style="color:'+C.or+'">and took hold of him."</span>','left:110px;top:230px;width:500px;font-size:38px');
+ const b=HEAD('Only then: "O you of little faith, <span style="color:'+C.or+'">why did you doubt?"</span>','left:110px;top:390px;width:500px;font-size:34px');
+ const c=HEAD('The rescue came first. <span style="color:'+C.or+'">Then the lesson.</span>','left:110px;top:540px;width:500px;font-size:40px');
+ const pt=q(s,'pt'),hd=q(s,'hd');
+ return t=>{rise(a,t,T.reach-z-.3);rise(b,t,T.ofl-z-.6);rise(c,t,T.rescue-z-.2);const k=eo(pr(t,T.reach-z+.6,1.2));fade(hd,t,T.reach-z+.4,.4);pt.setAttribute('transform',`translate(250 ${(1150-k*60+Math.sin(t*2)*5).toFixed(1)}) scale(1.3)`);wv(q(s,'w1'),t,0,10)}}});
+/* 6 mustard seed */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g id="mt" opacity="0" transform="translate(360 1110) scale(1.1)">${MTN}</g><g id="sd" transform="translate(200 1080) scale(2.2)">${SEED}</g><g id="ar" opacity="0"><path d="M240 1070 Q300 990 360 960" stroke="${C.or}" stroke-width="6" fill="none" stroke-dasharray="12 10"/></g>`;
+ LAB('MATTHEW 17:20 · ESV','left:110px;top:196px');
+ const a=BODY('When Jesus talks about little faith again, He says even faith','left:110px;top:230px;width:500px;font-size:30px');
+ const b=HEAD('"like a grain of mustard seed"','left:110px;top:320px;width:500px;font-size:42px;color:'+C.or);
+ const b2=BODY('can move a mountain.','left:110px;top:430px;width:500px;font-size:32px');
+ const c=HEAD('Little faith isn\'t a disqualification. <span style="color:'+C.or+'">It\'s a starting point.</span>','left:110px;top:520px;width:500px;font-size:38px');
+ const mt=q(s,'mt'),ar=q(s,'ar');
+ return t=>{rise(a,t,.1);rise(b,t,T.mustard-z-.2);rise(b2,t,T.mustard-z+1.4);fade(mt,t,T.mustard-z+1.4,.8);fade(ar,t,T.mustard-z+1.6,.6);rise(c,t,T.start-z-.2)}}});
+/* 7 put it together */
+SC.push({build(){const z=this.start;clear('#DCEAF0');const s=full();
+ s.innerHTML=`${WAVES('w1',1040,'#5A86A6',14)}<g id="bt">${MAST}${DISC(-130,'#6A5A4A',3,'#3A2A20')}<g transform="translate(60 -40) scale(1.2)">${JESUS('j7')}</g>${HULL}</g>${WAVES('w2',1120,'#7AA6C2',10)}`;
+ LAB('PUT IT TOGETHER','left:110px;top:196px');
+ const a=HEAD('He\'s in your boat. <span style="color:'+C.or+'">Not gone, not angry, not disappointed.</span>','left:110px;top:230px;width:500px;font-size:40px');
+ const b=BODY('When the storm rises, wake Him up: <b>remember Him, call on Him.</b>','left:110px;top:400px;width:500px;font-size:32px');
+ const c=HEAD('The voice that calms the sea is <span style="color:'+C.or+'">already in the boat with you.</span>','left:110px;top:545px;width:500px;font-size:36px');
+ const bt=q(s,'bt'),w1=q(s,'w1'),w2=q(s,'w2');
+ return t=>{rise(a,t,T.boat-z-.2);rise(b,t,T.rises-z-.2);rise(c,t,T.same-z-.2);rock(bt,t,360,1030,1,2);wv(w1,t,0,4);wv(w2,t,1.5,4)}}});
+/* 8 declaration */
+SC.push({build(){return DECL(this.start,['"So we can confidently say,','\'The Lord is my helper;','I will not fear; what can man do to me?\'"'],[260,330,410],T.d,'HEBREWS 13:6 · ESV',540,T.dref,36)}});
+/* 9 share */
+SC.push({build(){return SHARE(this.start,T.share,'Send this to someone <span style="color:'+C.or+'">in the middle of a storm.</span>',42)}});
