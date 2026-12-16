@@ -1,9 +1,89 @@
-{"name":"wake_him_up_c","slides":[
-{"label":"Matthew 8:23-27","head":"Jesus fell asleep in a boat *that was sinking.*","body":"Sixteen hundred years ago, Augustine said that boat is your heart. Swipe.","art":{"src":"/tmp/whs/v_00.png","y0":1150,"y1":1800}},
-{"label":"Matthew 8:24-25","head":"\"But he was asleep.\" *\"Save us, Lord; we are perishing.\"*","body":"\"There arose a great storm on the sea, so that the boat was being swamped by the waves.\"","art":{"src":"/tmp/whs/v_02.png","y0":1150,"y1":1800}},
-{"label":"Augustine, Sermon 63","head":"\"Awake Him up then, *call Him to remembrance.\"*","body":"Christ asleep in you means you've forgotten Him. He never left the boat. Jesus doesn't stop caring. We stop remembering.","art":{"src":"/tmp/whs/v_03.png","y0":1250,"y1":1720}},
-{"label":"Little faith (Greek)","head":"Oligopistos: *little faith, not no faith.*","body":"\"Why are you afraid, O you of little faith?\" Jesus only ever says it to His own followers. A teacher talking to His students.","art":{"src":"/tmp/whs/v_04.png","y0":1250,"y1":1720}},
-{"label":"Matthew 14:31","head":"The rescue came first. *Then the lesson.*","body":"\"Jesus immediately reached out his hand and took hold of him.\" Only then: \"O you of little faith, why did you doubt?\"","art":{"src":"/tmp/whs/v_05.png","y0":1200,"y1":1720}},
-{"label":"Matthew 17:20","head":"Little faith is *a starting point.*","body":"Even faith \"like a grain of mustard seed\" can move a mountain.","art":{"src":"/tmp/whs/v_06.png","y0":1250,"y1":1720}},
-{"label":"Put it together","head":"He's in your boat. *Not gone, not angry.*","body":"When the storm rises, wake Him up: remember Him, call on Him. The voice that calms the sea is already in the boat with you.","art":{"src":"/tmp/whs/v_07.png","y0":1250,"y1":1800}},
-{"dark":true,"label":"Hebrews 13:6","head":"\"So we can confidently say, *'The Lord is my helper; I will not fear; what can man do to me?'\"*","body":"Save this for later.\nSend it to someone *in the middle of a storm.*","footer":true,"art":{"src":"/tmp/whs/v_08.png","y0":1300,"y1":1840}}]}
+{
+ "name": "wake_him_up_c",
+ "slides": [
+  {
+   "label": "Matthew 8:23-27",
+   "head": "Jesus fell asleep in a boat *that was sinking.*",
+   "body": "Sixteen hundred years ago, Augustine said that boat is your heart. Swipe.",
+   "art": {
+    "src": "/tmp/whs/v_00.png",
+    "y0": 1150,
+    "y1": 1800
+   },
+   "dark": true
+  },
+  {
+   "label": "Matthew 8:24-25",
+   "head": "\"But he was asleep.\" *\"Save us, Lord; we are perishing.\"*",
+   "body": "\"There arose a great storm on the sea, so that the boat was being swamped by the waves.\"",
+   "art": {
+    "src": "/tmp/whs/v_02.png",
+    "y0": 1150,
+    "y1": 1800
+   },
+   "dark": true
+  },
+  {
+   "label": "Augustine, Sermon 63",
+   "head": "\"Awake Him up then, *call Him to remembrance.\"*",
+   "body": "Christ asleep in you means you've forgotten Him. He never left the boat. Jesus doesn't stop caring. We stop remembering.",
+   "art": {
+    "src": "/tmp/whs/v_03.png",
+    "y0": 1250,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "Little faith (Greek)",
+   "head": "Oligopistos: *little faith, not no faith.*",
+   "body": "\"Why are you afraid, O you of little faith?\" Jesus only ever says it to His own followers. A teacher talking to His students.",
+   "art": {
+    "src": "/tmp/whs/v_04.png",
+    "y0": 1100,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "Matthew 14:31",
+   "head": "The rescue came first. *Then the lesson.*",
+   "body": "\"Jesus immediately reached out his hand and took hold of him.\" Only then: \"O you of little faith, why did you doubt?\"",
+   "art": {
+    "src": "/tmp/whs/v_05.png",
+    "y0": 1200,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "Matthew 17:20",
+   "head": "Little faith is *a starting point.*",
+   "body": "Even faith \"like a grain of mustard seed\" can move a mountain.",
+   "art": {
+    "src": "/tmp/whs/v_06.png",
+    "y0": 1250,
+    "y1": 1720
+   }
+  },
+  {
+   "label": "Put it together",
+   "head": "He's in your boat. *Not gone, not angry.*",
+   "body": "When the storm rises, wake Him up: remember Him, call on Him. The voice that calms the sea is already in the boat with you.",
+   "art": {
+    "src": "/tmp/whs/v_07.png",
+    "y0": 1100,
+    "y1": 1800
+   }
+  },
+  {
+   "dark": true,
+   "label": "Hebrews 13:6",
+   "head": "\"So we can confidently say, *'The Lord is my helper; I will not fear; what can man do to me?'\"*",
+   "body": "Save this for later.\nSend it to someone *in the middle of a storm.*",
+   "footer": true,
+   "art": {
+    "src": "/tmp/whs/v_08.png",
+    "y0": 1300,
+    "y1": 1840
+   }
+  }
+ ]
+}
