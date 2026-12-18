@@ -108,7 +108,7 @@ def A(t, k="rise", out=None):
 
 # ---------------- figures ----------------
 def figure(x, y, s=1.0, robe=P["teal"], sash=None, head="cloth", headc=P["cream"], skin="#C98F6B", pose="stand",
-           facing=1, t=None, prop=None, beard=None, beardc="#4A3426"):
+           facing=1, t=None, prop=None, beard=None, beardc="#4A3426", crown=None):
     """Robed figure, (x,y) = feet. head: 'cloth' (man, bearded unless beard=False), 'veil' (woman), 'bare' (youth), 'jesus'."""
     g = []
     f = facing
@@ -169,6 +169,12 @@ def figure(x, y, s=1.0, robe=P["teal"], sash=None, head="cloth", headc=P["cream"
     elif head == "veil":
         g.append(D(f"M{hx-34},{hy+60} Q{hx-40},{hy-38} {hx},{hy-38} Q{hx+40},{hy-38} {hx+34},{hy+60} L{hx+22},{hy+8} Q{hx},{hy-22} {hx-22},{hy+8} Z", headc, t))
         g.append(D(f"M{hx-21},{hy-2} Q{hx-4},{hy-26} {hx+21},{hy-2} Q{hx+6},{hy-14} {hx-21},{hy-2} Z", HAIR, t, sw=2.5))   # hair under the veil
+    if crown:   # gold band crown with points and jewels, sitting on the headcloth
+        c = crown if isinstance(crown, str) else "#E3B341"
+        g.append(D(f"M{hx-28},{hy-22} L{hx-30},{hy-58} L{hx-16},{hy-42} L{hx-6},{hy-66} L{hx+6},{hy-42} L{hx+18},{hy-62} L{hx+30},{hy-56} L{hx+28},{hy-22} Q{hx},{hy-30} {hx-28},{hy-22} Z", c, t, sw=3.5))
+        g.append(D(f"M{hx-28},{hy-30} Q{hx},{hy-38} {hx+28},{hy-30}", "none", t, sw=3, stroke="#B5862A"))
+        for jx, jc in ((-14, P["terra"]), (0, P["teal"]), (14, P["terra"])):
+            g.append(f'<circle cx="{hx+jx}" cy="{hy-28}" r="4" fill="{jc}" stroke="{INK}" stroke-width="2"/>')
     if prop == "staff":
         g.append(D(f"M{44*f},0 L{58*f},-230", "none", t, sw=7))
     oy = 34 if pose == "sit" else 0   # a seated torso is shorter, so the shoulder sits lower
@@ -247,20 +253,25 @@ def rock(x, y, s=1.0):
     return f'<g transform="translate({x},{y}) scale({s})">' + D("M-30,0 Q-34,-24 -6,-28 Q26,-30 32,0 Z", P["stone"], sw=3.5) + D("M-10,-18 q8,-4 16,0", "none", sw=2, stroke=P["stone2"]) + "</g>"
 
 def cloud(x, y, s=1.0):
-    return (f'<g transform="translate({x},{y}) scale({s})" opacity=".9">' +
-            D("M-80,0 Q-90,-30 -50,-34 Q-36,-64 0,-56 Q30,-76 56,-46 Q96,-44 86,0 Z", "#FBF6EC", sw=3) + "</g>")
+    # drifts gently (data-sway); harmless in stills
+    return (f'<g data-sway="36,3,0,{11 + (x * 7 + y) % 6},{(x % 97) / 97:.2f}"><g transform="translate({x},{y}) scale({s})" opacity=".9">' +
+            D("M-80,0 Q-90,-30 -50,-34 Q-36,-64 0,-56 Q30,-76 56,-46 Q96,-44 86,0 Z", "#FBF6EC", sw=3) + "</g></g>")
 
 def birds(x, y, n=3, seed=1):
     R = random.Random(seed)
-    return "".join(D(f"M{x + i * 46 + R.randint(-8, 8)},{y + R.randint(-14, 14)} q10,-10 20,0 q10,-10 20,0", "none", sw=3, stroke=P["ink"]) for i in range(n))
+    return "".join(f'<g data-sway="26,10,0,{5 + i},{i * .23:.2f}">' + D(f"M{x + i * 46 + R.randint(-8, 8)},{y + R.randint(-14, 14)} q10,-10 20,0 q10,-10 20,0", "none", sw=3, stroke=P["ink"]) + "</g>" for i in range(n))
 
 def tent(x, y, s=1.0, c=None):
     c = c or P["terra"]
     return f'<g transform="translate({x},{y}) scale({s})">' + D("M-160,0 L-110,-120 L0,-150 L110,-120 L160,0 Z", c) + D("M-30,0 L0,-110 L30,0 Z", P["ink"], sw=3) + D("M-110,-120 L-100,0 M110,-120 L100,0", "none", sw=3) + "</g>"
 
-def palm(x, y, s=1.0):
+def _palm(x, y, s=1.0):
     return (f'<g transform="translate({x},{y}) scale({s})">' + D("M0,0 Q-10,-120 14,-230", "none", sw=10) +
             "".join(D(f"M14,-230 q{dx},{dy-20} {dx*2},{dy+40}", "none", sw=14, stroke=P["olive"]) for dx, dy in [(60,-30),(-60,-30),(55,8),(-55,8)]) + "</g>")
+
+def palm(x, y, s=1.0, *a, **k):
+    # fronds sway a little in the wind
+    return f'<g data-rock="1.6,{4.2 + (x % 5) * .3:.1f},{(x % 53) / 53:.2f}" style="transform-origin:50% 100%">' + _palm(x, y, s, *a, **k) + "</g>"
 
 def jar(x, y, s=1.0, c=None, tilt=0):
     c = c or P["ochre"]
