@@ -143,7 +143,7 @@ def figure(x, y, s=1.0, robe=P["teal"], sash=None, head="cloth", headc=P["cream"
         g.append(f'<ellipse cx="{fx_*f}" cy="{fy_}" rx="13" ry="6" fill="{skin}" stroke="{INK}" stroke-width="3"/>'
                  f'<path d="M{fx_*f-8},{fy_-2} L{fx_*f+8},{fy_-2}" stroke="#6B4E36" stroke-width="3"/>')
     if head == "cloth":     # headcloth tail over the shoulder (behind the face)
-        g.append(D(f"M{hx+20*f},{hy+20} Q{hx+40*f},{hy+40} {hx+36*f},{hy+76} L{hx+20*f},{hy+70} Q{hx+22*f},{hy+44} {hx+10*f},{hy+28} Z", headc, t, sw=3.5))
+        g.append(D(f"M{hx-20*f},{hy+20} Q{hx-40*f},{hy+40} {hx-36*f},{hy+76} L{hx-20*f},{hy+70} Q{hx-22*f},{hy+44} {hx-10*f},{hy+28} Z", headc, t, sw=3.5))
     if head == "jesus":   # red mantle over one shoulder, long hair behind the face
         top = -130 if pose == "sit" else -150
         g.append(D(f"M{-24*f},{top+2} L{4*f},{top-8} L{30*f},{top+64} L{26*f},{top+104} Q{2*f},{top+60} {-26*f},{top+26} Z", P["terra"], t, sw=4))
@@ -176,7 +176,7 @@ def figure(x, y, s=1.0, robe=P["teal"], sash=None, head="cloth", headc=P["cream"
         for jx, jc in ((-14, P["terra"]), (0, P["teal"]), (14, P["terra"])):
             g.append(f'<circle cx="{hx+jx}" cy="{hy-28}" r="4" fill="{jc}" stroke="{INK}" stroke-width="2"/>')
     if prop == "staff":
-        g.append(D(f"M{44*f},0 L{58*f},-230", "none", t, sw=7))
+        g.append(D(f"M{-44*f},0 L{-58*f},-230", "none", t, sw=7))
     oy = 34 if pose == "sit" else 0   # a seated torso is shorter, so the shoulder sits lower
     def arm(path, hx_, hy_):   # outlined sleeve (ink edge, robe fill) ending in a hand
         g.append(f'<g transform="translate(0,{oy})">' + D(path, "none", t, sw=22) + D(path, "none", t, sw=14, stroke=robe) +
@@ -185,11 +185,11 @@ def figure(x, y, s=1.0, robe=P["teal"], sash=None, head="cloth", headc=P["cream"
         for sgn in (-1, 1):
             arm(f"M{16*sgn},-134 Q{44*sgn},-104 {40*sgn},-150", 40*sgn, -158)
     elif prop == "reach":
-        arm(f"M{16*f},-134 Q{40*f},-108 {70*f},-112", 78*f, -112)
+        arm(f"M{-14*f},-134 Q{18*f},-96 {70*f},-112", 78*f, -112)
     elif pose != "sit":
-        arm(f"M{18*f},-136 Q{34*f},-104 {28*f},-80", 28*f, -72)
+        arm(f"M{-18*f},-136 Q{-34*f},-104 {-28*f},-80", -28*f, -72)
     if prop == "jar":
-        jx = 44*f
+        jx = -44*f
         g.append(D(f"M{jx-24},-40 Q{jx-34},-80 {jx-16},-100 L{jx-12},-116 L{jx+12},-116 L{jx+16},-100 Q{jx+34},-80 {jx+24},-40 Z", P["ochre"], t))
         g.append(D(f"M{jx-20},-70 Q{jx},-62 {jx+20},-70", "none", t, sw=3))
     g.append(f'<circle cx="{hx-9+4*f}" cy="{hy+2}" r="3.2" fill="{INK}"/><circle cx="{hx+9+4*f}" cy="{hy+2}" r="3.2" fill="{INK}"/>')
