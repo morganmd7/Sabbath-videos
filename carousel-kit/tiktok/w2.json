@@ -1,0 +1,88 @@
+{
+"name": "wedding_2_c",
+"slides": [
+{
+"dark": true,
+"label": "The Wedding · Part 2",
+"head": "Every bride in Israel came with a price. *Paul says you did too.*",
+"body": "Swipe. (The Wedding, Part 2 of 6)",
+"art": {
+"src": "/tmp/w2v/v_00.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"label": "Bride price (Hebrew)",
+"head": "Mohar: the payment a groom gave *to the bride's family.*",
+"body": "It appears only three times in the Hebrew Bible: Genesis 34:12, Exodus 22:17 and 1 Samuel 18:25.",
+"art": {
+"src": "/tmp/w2v/v_02.png",
+"y0": 1265,
+"y1": 1720
+}
+},
+{
+"label": "Genesis 29:20 · ESV",
+"head": "Jacob had nothing to pay with. *So he worked seven years.*",
+"body": "\"And they seemed to him but a few days because of the love he had for her.\"",
+"art": {
+"src": "/tmp/w2v/v_03.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"label": "1 Samuel 18:25-27",
+"head": "Saul asked for a hundred Philistines. *David came back with two hundred.*",
+"body": "Saul \"thought to make David fall by the hand of the Philistines.\"",
+"art": {
+"src": "/tmp/w2v/v_04.png",
+"y0": 1228,
+"y1": 1720
+}
+},
+{
+"label": "1 Corinthians 6:19-20 · 1 Peter 1:18-19",
+"head": "\"You were bought *with a price.\"*",
+"body": "Ransomed \"not with perishable things such as silver or gold, but with the precious blood of Christ.\"",
+"art": {
+"src": "/tmp/w2v/v_05.png",
+"y0": 1010,
+"y1": 1720
+}
+},
+{
+"label": "2 Corinthians 11:2 · ESV",
+"head": "Paul even calls it *a betrothal.*",
+"body": "\"I betrothed you to one husband, to present you as a pure virgin to Christ.\"",
+"art": {
+"src": "/tmp/w2v/v_06.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"dark": true,
+"label": "Put it together",
+"head": "You weren't a bargain. *You were worth everything to Him.*",
+"body": "Jacob paid with years. David put his life on the line. Jesus paid with His blood.",
+"art": {
+"src": "/tmp/w2v/v_07.png",
+"y0": 1010,
+"y1": 1720
+}
+},
+{
+"footer": true,
+"label": "Share this",
+"head": "Send this to someone who *doesn't feel valued.*",
+"body": "Tomorrow, Part 3: The First Miracle. (Hosea 2:19: \"I will betroth you to me forever.\")",
+"art": {
+"src": "/tmp/w2v/v_09.png",
+"y0": 1250,
+"y1": 1720
+}
+}
+]
+}

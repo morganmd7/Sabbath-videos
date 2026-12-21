@@ -1,0 +1,83 @@
+/* ===== Wedding 2: The Price of a Bride ===== */
+const T={pay:2.72,title:4.48,part:6.04,heb:8.96,three:15.44,jac:21.36,seem:25.31,dav:29.04,saul:30.80,thought:33.60,two:36.88,paul:39.04,own:40.40,pet:43.76,notw:45.60,betr:50.84,ib:52.80,put:57.56,pj:58.64,pd:60.40,pje:62.40,barg:64.32,worth:65.64,d:[68.72,71.08,74.32],dref:76.76,share:78.72,tom:81.28};
+const B=[0,4.35,8.80,21.20,28.90,38.90,50.70,57.40,67.50,78.60,85.90];
+const BRIDE=(o)=>MARY(Object.assign({robe:'#F4EEE0',hood:'#F4EEE0',band:C.gold},o||{}));
+const GROOM=(o)=>JOSEPH(Object.assign({},o||{}));
+const CRN=`<path d="M-20 -176 L-20 -198 L-10 -188 L0 -202 L10 -188 L20 -198 L20 -176Z" fill="${C.gold}" ${K} stroke-width="2"/>`;
+const XCROSS=`<g><rect x="-12" y="-300" width="24" height="300" fill="#7A5232" ${K}/><rect x="-90" y="-236" width="180" height="22" fill="#7A5232" ${K}/></g>`;
+const COIN=(x,y,c)=>`<g transform="translate(${x} ${y})"><ellipse rx="22" ry="9" fill="${c}" ${K} stroke-width="2"/></g>`;
+const HILL=`<path d="M0 1110 Q360 900 720 1110Z" fill="#C8B080" ${K}/>`;
+/* 0 hook */
+SC.push({build(){const z=this.start;clear('#3A2E2A');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#3A2E2A"/><g transform="translate(360 960)">${GLW('g0',.5)}</g>${GROUND(1110,'#2A201C')}<g transform="translate(220 1110) scale(1.4)">${FIG({robe:'#7A6A5A',hood:'#C8B8A0',band:'#5A4A3A',fb:'#D8D0C0',look:2})}</g><g transform="translate(360 1100) scale(.9)">${POUCH(4)}</g><g transform="translate(500 1110) scale(1.4)">${GROOM({look:-2})}</g><g transform="translate(610 1110) scale(1.2)">${BRIDE({look:-2})}</g>`;
+ const h=HEAD('Every bride in Israel <span style="color:#F6C860">came with a price.</span>','left:110px;top:220px;width:500px;font-size:48px;color:'+C.cream);
+ const b=HEAD('Paul says <span style="color:#F6C860">you did too.</span>','left:110px;top:400px;width:500px;font-size:40px;color:'+C.cream);
+ return t=>{rise(h,t,0,.25);rise(b,t,T.pay-z-.2)}}});
+/* 1 title */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<g transform="translate(360 990)">${GLW('g1',.5)}</g><g transform="translate(270 1110) scale(1.4)">${GROOM({look:3})}</g><g transform="translate(360 1100) scale(.7)">${POUCH(0)}</g><g transform="translate(450 1110) scale(1.4)">${BRIDE({look:-3})}</g>`;
+ LAB('1 CORINTHIANS 6:20','left:0;width:720px;text-align:center;top:236px');
+ const h=HEAD('The Price of a Bride','left:0;width:720px;text-align:center;top:280px;font-size:44px;white-space:nowrap');
+ const sub=BODY('Part 2 of 6','left:0;width:720px;text-align:center;top:350px;font-size:30px');
+ return t=>{pop(h,t,0,0,.3);pop(sub,t,T.part-z-.3,0,.3)}}});
+/* 2 mohar */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`${GROUND(1110,'#C8B080')}<g transform="translate(200 1110) scale(1.35)">${FIG({robe:'#7A6A5A',hood:'#C8B8A0',band:'#5A4A3A',fb:'#D8D0C0',look:2})}</g><g transform="translate(330 1090) scale(.9)">${POUCH(5)}</g><g transform="translate(480 1110) scale(1.35)">${GROOM({look:-2})}</g><g id="cd" opacity="0" transform="translate(360 350)"><rect x="-250" y="-60" width="500" height="120" rx="16" fill="${C.teal}" ${K}/><text x="10" y="-8" font-family="Fraunces" font-weight="800" font-size="18" fill="#FFF">MOHAR (MO-har)</text><text x="10" y="24" font-family="Fraunces" font-weight="700" font-size="16" fill="#FFF">Hebrew: bride price</text></g>`;
+ LAB('BRIDE PRICE · HEBREW','left:110px;top:196px');
+ const hw=HEBW('מֹהַר','left:140px;top:300px;width:200px;font-size:60px;color:#FFF;text-align:left');
+ const a=BODY('The payment a groom gave <b>to the bride\'s family.</b>','left:110px;top:450px;width:500px;font-size:32px');
+ const b=HEAD('Only <span style="color:'+C.or+'">three times</span> in the Hebrew Bible.','left:110px;top:560px;width:500px;font-size:38px');
+ const ch=CHIPX('c1',360,690,'Genesis 34:12','#8A6A44',260)+CHIPX('c2',360,752,'Exodus 22:17','#8A6A44',260)+CHIPX('c3',360,814,'1 Samuel 18:25','#8A6A44',260);
+ s.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 720 1280" style="position:absolute;inset:0;width:720px;height:1280px">${ch}</svg>`);
+ const cd=q(s,'cd');
+ return t=>{fade(cd,t,.2);fade(hw,t,.2);rise(a,t,T.heb-z+3.6);rise(b,t,T.three-z-.2);fade(q(document,'c1'),t,T.three-z+2.6);fade(q(document,'c2'),t,T.three-z+3.5);fade(q(document,'c3'),t,T.three-z+4.3)}}});
+/* 3 Jacob */
+SC.push({build(){const z=this.start;clear('#EAF0D8');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#EAF0D8"/>${GROUND(1110,'#A8B878')}${[[120,1090],[200,1100],[560,1095]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.9)">${LAMBF}</g>`).join('')}<g transform="translate(320 1110) scale(1.4)">${FIG({robe:'#8A6A44',hood:'#D8C8A8',band:'#5A4030',fb:'#3A2A20',look:3})}</g><g transform="translate(450 1110) scale(1.3)">${MARY({robe:'#B06A5A',hood:'#E8D8B8',band:'#C8A040',look:-3})}</g>`;
+ LAB('GENESIS 29:20 · ESV','left:110px;top:196px');
+ const a=HEAD('Jacob had nothing to pay with. <span style="color:'+C.or+'">So he worked seven years for Rachel.</span>','left:110px;top:230px;width:500px;font-size:38px');
+ const b=BODY('"And they seemed to him but a few days <b>because of the love he had for her."</b>','left:110px;top:440px;width:500px;font-size:32px');
+ const ch=Array.from({length:7},(_,i)=>CHIPX('y'+i,150+i*70,640,String(i+1),'#8A6A44',56)).join('');
+ s.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 720 1280" style="position:absolute;inset:0;width:720px;height:1280px">${ch}</svg>`);
+ return t=>{rise(a,t,0,.25);for(let i=0;i<7;i++)fade(q(document,'y'+i),t,2.6+i*.22,.3);rise(b,t,T.seem-z-.2)}}});
+/* 4 David */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(220 1110) scale(1.45)">${FIG({robe:'#6A3A5A',hood:'#8A5A7A',band:C.gold,fb:'#3A2A20',look:2})}${CRN}</g><g transform="translate(500 1110) scale(1.35)">${FIG({robe:'#A87A4A',hood:'#D8C8A8',band:'#6A4A2A',fb:'#8A4A2A',look:-2})}</g>`;
+ LAB('1 SAMUEL 18:25-27','left:110px;top:196px');
+ const a=HEAD('David\'s price was worse. Saul asked for <span style="color:'+C.or+'">a hundred Philistines.</span>','left:110px;top:230px;width:500px;font-size:38px');
+ const l2=LAB('1 SAMUEL 18:25 · ESV','left:110px;top:420px');
+ const b=BODY('Saul <b>"thought to make David fall by the hand of the Philistines."</b>','left:110px;top:450px;width:500px;font-size:32px');
+ const c=el('div','left:0;width:720px;text-align:center;top:600px;font-family:Fraunces;font-weight:800;font-size:110px;color:'+C.or,0,'100');
+ const d=el('div','left:0;width:720px;text-align:center;top:600px;font-family:Fraunces;font-weight:800;font-size:110px;color:'+C.teal,0,'200');
+ const e=BODY('David came back <b>with two hundred.</b>','left:110px;width:500px;text-align:center;top:740px;font-size:30px');
+ return t=>{rise(a,t,0,.25);pop(c,t,T.saul-z+.8,0,.3);if(t>T.two-z)c.style.opacity=0;rise(l2,t,T.thought-z-.4);rise(b,t,T.thought-z-.2);pop(d,t,T.two-z+.9,0,.3);rise(e,t,T.two-z+.6)}}});
+/* 5 Paul and Peter */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/><g transform="translate(360 900)">${GLW('g5',.7)}</g>${HILL}<g transform="translate(360 1000)">${XCROSS}</g><g id="cn" opacity="1">${COIN(150,1130,'#C8C8C8')}${COIN(200,1140,'#E0B040')}${COIN(560,1135,'#C8C8C8')}${COIN(610,1128,'#E0B040')}</g>${GROUND(1150,'#C8B080')}`;
+ LAB('1 CORINTHIANS 6:19-20 · ESV','left:110px;top:196px');
+ const a=HEAD('"You are not your own, <span style="color:'+C.or+'">for you were bought with a price."</span>','left:110px;top:230px;width:500px;font-size:38px');
+ const l2=LAB('1 PETER 1:18-19 · ESV','left:110px;top:420px');
+ const b=BODY('Ransomed <b>"not with perishable things such as silver or gold, but with the precious blood of Christ."</b>','left:110px;top:450px;width:500px;font-size:32px');
+ const cn=q(s,'cn');
+ return t=>{rise(a,t,T.own-z-.2);rise(l2,t,T.pet-z-.3);rise(b,t,T.notw-z-.2);cn.setAttribute('opacity',Math.max(0,1-Math.max(0,t-(T.notw-z+3))/1.2))}}});
+/* 6 betrothed to Christ */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 980)">${GLW('g6',.6)}</g><g transform="translate(290 1110) scale(1.45)">${JESUS('j6')}</g><g transform="translate(440 1110) scale(1.35)">${BRIDE({look:-3})}</g><g id="rg" opacity="0" transform="translate(365 880) scale(.9)"><circle r="20" fill="none" stroke="${C.gold}" stroke-width="7"/><circle cy="-22" r="6" fill="#DCEAF0" ${K} stroke-width="2"/></g>`;
+ LAB('2 CORINTHIANS 11:2 · ESV','left:110px;top:196px');
+ const a=HEAD('Paul even calls it <span style="color:'+C.or+'">a betrothal.</span>','left:110px;top:230px;width:500px;font-size:42px');
+ const b=BODY('"I betrothed you to one husband, <b>to present you as a pure virgin to Christ."</b>','left:110px;top:350px;width:500px;font-size:34px');
+ const rg=q(s,'rg');
+ return t=>{rise(a,t,0,.25);rise(b,t,T.ib-z-.2);fade(rg,t,T.ib-z+1,.8)}}});
+/* 7 put it together */
+SC.push({build(){const z=this.start;clear(NIGHT);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${NIGHT}"/>${STARS(30)}<path d="M0 1110 Q360 900 720 1110Z" fill="#3A3A4A" ${K}/><g transform="translate(360 900)">${GLW('g7',.6)}</g><g transform="translate(360 1000)">${XCROSS}</g>${GROUND(1110,'#4A4A5A')}`;
+ LAB('PUT IT TOGETHER','left:110px;top:196px;color:#F6C860');
+ const rows=[['Jacob','paid with years.',T.pj],['David','put his life on the line.',T.pd],['Jesus','paid with His blood.',T.pje]].map(([n,v,c],i)=>[BODY('<b style="color:#F6C860">'+n+'</b> '+v,'left:110px;top:'+(240+i*60)+'px;width:500px;font-size:31px;color:'+C.cream),c]);
+ const a=HEAD('You weren\'t a bargain. <span style="color:#F6C860">You were worth everything to Him.</span>','left:110px;top:450px;width:500px;font-size:40px;color:'+C.cream);
+ return t=>{rows.forEach(([e,c])=>rise(e,t,c-z-.2));rise(a,t,T.barg-z-.2);twinkle(s,t)}}});
+/* 8 declaration */
+SC.push({build(){return DECL(this.start,['"And I will betroth you to me forever.','I will betroth you to me in righteousness and in justice,','in steadfast love and in mercy."'],[250,360,500],T.d,'HOSEA 2:19 · ESV',590,T.dref,34)}});
+/* 9 share + teaser */
+SC.push({build(){const z=this.start;const u=SHARE(z,T.share,'Send this to someone who <span style="color:'+C.or+'">doesn\'t feel valued.</span>',40);
+ const tz=LAB('TOMORROW · PART 3: THE FIRST MIRACLE','left:0;width:720px;text-align:center;top:520px;letter-spacing:3px');
+ return t=>{u(t);rise(tz,t,T.tom-z-.2)}}});
