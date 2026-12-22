@@ -1,0 +1,90 @@
+/* ===== Wedding 3: The First Miracle (Cana) ===== */
+const T={inst:4.64,title:7.84,sub:9.28,cana:12.84,ran:16.20,emb:19.88,mary:22.60,nowine:24.20,wom:25.72,hour:28.76,doo:30.56,six:34.04,jar0:34.56,why:40.52,belv:41.88,arch:45.48,brim:48.68,pat:52.68,mos:53.96,jes:57.40,law:60.52,joy:62.20,mast:64.04,ev:66.41,kept:71.00,last:73.52,iwill:75.64,groom:81.80,whole:83.48,put:87.80,jars:88.84,best:91.88,d:[95.48,97.40,99.32,101.12],dref:103.40,share:105.16,tom:107.84};
+const B=[0,7.7,12.70,25.60,33.90,52.50,63.90,73.40,87.70,94.10,105.00,112.50];
+const BRIDE=(o)=>MARY(Object.assign({robe:'#F4EEE0',hood:'#F4EEE0',band:C.gold},o||{}));
+const GROOM=(o)=>JOSEPH(Object.assign({},o||{}));
+const TABLE2=`<g><rect x="-260" y="-80" width="520" height="18" rx="4" fill="#8A5A30" ${K}/><path d="M-230 -62 V0 M230 -62 V0" stroke="#6A4020" stroke-width="10"/><ellipse cx="-80" cy="-88" rx="30" ry="9" fill="#D8A050" ${K} stroke-width="2"/><path d="M60 -80 v-24 h20 v24" fill="#7A2A3A" ${K} stroke-width="2"/></g>`;
+const SJAR=(id,fill)=>`<g id="${id}"><path d="M-30 -96 h60 v8 q-4 4 -4 12 l6 66 q0 10 -10 10 h-44 q-10 0 -10 -10 l6 -66 q0 -8 -4 -12Z" fill="#E6DDC8" ${K}/><path d="M-22 -80 h44" stroke="#C8BCA4" stroke-width="3"/><path d="M-24 -40 h48 M-26 -20 h52" stroke="#D2C7B0" stroke-width="2"/><ellipse id="${id}f" cy="-92" rx="24" ry="5" fill="${fill||'#7FB4D0'}" opacity=".95"/></g>`;
+const SERV=(o)=>FIG(Object.assign({robe:'#9A8A74',hood:'#B8AA92',band:'#6A5A44',fb:'#6A4A2A'},o||{}));
+const CANOPY=`<g><path d="M-170 -280 V0 M170 -280 V0" stroke="#7A5232" stroke-width="10"/><path d="M-190 -290 Q0 -250 190 -290 L190 -270 Q0 -230 -190 -270Z" fill="#F4EEE0" ${K}/></g>`;
+const WCUP=(x,y)=>`<path transform="translate(${x} ${y})" d="M-10 -24 h20 l-4 16 h-12Z M-2 -8 v8 h4 v-8" fill="#C8A060" ${K} stroke-width="2"/>`;
+/* 0 hook */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8B080')}<g transform="translate(360 1110)">${CANOPY}</g><g transform="translate(310 1110) scale(1.3)">${GROOM({look:3})}</g><g transform="translate(410 1110) scale(1.25)">${BRIDE({look:-3})}</g><g transform="translate(120 1110) scale(1.1)">${SERV({look:2})}</g><g transform="translate(600 1110) scale(1.1)">${FIG({robe:'#5A7A6A',hood:'#C8D0B8',band:'#3A5A4A',fb:'#3A2A20',look:-2})}</g>`;
+ const h=HEAD('Jesus could have started with <span style="color:'+C.or+'">anything.</span>','left:110px;top:220px;width:500px;font-size:46px');
+ const b=HEAD('Instead, His first miracle <span style="color:'+C.or+'">saved a wedding.</span>','left:110px;top:400px;width:500px;font-size:42px');
+ return t=>{rise(h,t,0,.25);rise(b,t,T.inst-z-.2)}}});
+/* 1 title */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<g transform="translate(360 990)">${GLW('g1',.5)}</g><g transform="translate(250 1110) scale(1.1)">${SJAR('t1','#8A2A3A')}</g><g transform="translate(360 1110) scale(1.25)">${SJAR('t2','#8A2A3A')}</g><g transform="translate(470 1110) scale(1.1)">${SJAR('t3','#8A2A3A')}</g>`;
+ LAB('JOHN 2:1-11','left:0;width:720px;text-align:center;top:236px');
+ const h=HEAD('The First Miracle','left:0;width:720px;text-align:center;top:280px;font-size:48px;white-space:nowrap');
+ const sub=BODY('The Wedding · Part 3 of 6','left:0;width:720px;text-align:center;top:356px;font-size:30px');
+ return t=>{pop(h,t,0,0,.3);pop(sub,t,T.sub-z-.2,0,.3)}}});
+/* 2 Cana, wine ran out */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8B080')}<g transform="translate(220 1110) scale(1.3)">${MARY({look:2})}</g><g transform="translate(500 1110) scale(1.4)">${JESUS('j2')}</g><g transform="translate(360 1110)">${TABLE2}</g>${WCUP(300,1030)}${WCUP(420,1030)}`;
+ LAB('JOHN 2:1-3 · ESV','left:110px;top:196px');
+ const a=HEAD('"On the third day there was a wedding <span style="color:'+C.or+'">at Cana in Galilee."</span>','left:110px;top:230px;width:500px;font-size:38px');
+ const b=HEAD('And the wine <span style="color:'+C.or+'">ran out.</span>','left:110px;top:400px;width:500px;font-size:40px');
+ const c=BODY('A real embarrassment <b>for the groom\'s family.</b>','left:110px;top:470px;width:500px;font-size:32px');
+ const d=BODY('Mary: <b>"They have no wine."</b>','left:110px;top:560px;width:500px;font-size:34px');
+ return t=>{rise(a,t,T.cana-z-.2);rise(b,t,T.ran-z-.2);rise(c,t,T.emb-z-.2);rise(d,t,T.nowine-z-.3)}}});
+/* 3 Woman... do whatever */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(180 1110) scale(1.4)">${JESUS('j3')}</g><g transform="translate(330 1110) scale(1.3)">${MARY({look:3})}</g><g transform="translate(470 1110) scale(1.15)">${SERV({look:-2})}</g><g transform="translate(580 1110) scale(1.15)">${SERV({look:-2,robe:'#8A7A64'})}</g>`;
+ LAB('JOHN 2:4-5 · ESV','left:110px;top:196px');
+ const a=HEAD('"Woman, what does this have to do with me? <span style="color:'+C.or+'">My hour has not yet come."</span>','left:110px;top:230px;width:500px;font-size:38px');
+ const b=BODY('Mary to the servants:','left:110px;top:440px;width:500px;font-size:30px');
+ const c=HEAD('"Do whatever <span style="color:'+C.or+'">he tells you."</span>','left:110px;top:485px;width:500px;font-size:42px');
+ return t=>{rise(a,t,T.wom-z-.2);rise(b,t,T.doo-z-.2);rise(c,t,T.doo-z+1.3)}}});
+/* 4 stone jars */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ const xs=[150,234,318,402,486,570];
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8B080')}${xs.map((x,i)=>`<g id="jw${i}" opacity="0" transform="translate(${x} 1110) scale(.85)">${SJAR('sj'+i)}</g>`).join('')}`;
+ LAB('JOHN 2:6 · ESV','left:110px;top:196px');
+ const a=BODY('"Now there were six stone water jars there for the Jewish rites of purification, <b>each holding twenty or thirty gallons."</b>','left:110px;top:230px;width:500px;font-size:29px');
+ const b=HEAD('Why <span style="color:'+C.or+'">stone?</span>','left:110px;top:420px;width:500px;font-size:42px');
+ const c=BODY('Stone was believed to be <b>impervious to impurity.</b>','left:110px;top:485px;width:500px;font-size:32px');
+ const d=BODY('Archaeologists have found jars like these <b>all over Galilee.</b>','left:110px;top:570px;width:500px;font-size:30px');
+ const e=CHIPX('gal',360,730,'120 to 180 gallons','#8A6A44',320);
+ s.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 720 1280" style="position:absolute;inset:0;width:720px;height:1280px">${e}</svg>`);
+ return t=>{rise(a,t,0,.25);xs.forEach((x,i)=>fade(q(s,'jw'+i),t,T.jar0-z+i*.25,.3));rise(b,t,T.why-z-.2);rise(c,t,T.belv-z-.2);rise(d,t,T.arch-z-.2);fade(q(s,'gal'),t,T.brim-z+.5,.4)}}});
+/* 5 Moses vs Jesus */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g id="pm" opacity="0"><rect x="20" y="1092" width="180" height="26" rx="10" fill="#8A1A1A" ${K}/><g transform="translate(230 1110) scale(1.15)">${FIG({robe:'#7A5A3A',hood:'#D8C8A8',band:'#4A3A2A',fb:'#DDD6C8',look:1})}<path d="M28 -120 L56 20" stroke="#6A4020" stroke-width="7" stroke-linecap="round"/></g></g><g id="pj" opacity="0"><g transform="translate(470 1110) scale(1.25)">${JESUS('j5')}</g><g transform="translate(580 1110) scale(.85)">${SJAR('wj','#8A2A3A')}</g></g>`;
+ LAB('EXODUS 7:20 · JOHN 2:9','left:110px;top:196px');
+ const a=BODY('Moses\'s first sign: <b>water into blood.</b>','left:110px;top:240px;width:500px;font-size:32px');
+ const b=BODY('Jesus\'s first sign: <b>water into wine.</b>','left:110px;top:340px;width:500px;font-size:32px');
+ const c=HEAD('The law brought judgment. <span style="color:'+C.or+'">Jesus brings joy.</span>','left:110px;top:470px;width:480px;font-size:38px');
+ return t=>{rise(a,t,T.mos-z-.2);fade(q(s,'pm'),t,T.mos-z,.4);rise(b,t,T.jes-z-.2);fade(q(s,'pj'),t,T.jes-z,.4);rise(c,t,T.law-z-.2)}}});
+/* 6 master of the feast */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8B080')}<g transform="translate(260 1110) scale(1.4)">${FIG({robe:'#6A4A7A',hood:'#C8B8D8',band:C.gold,fb:'#5A4030',look:2})}</g>${WCUP(318,930)}<g transform="translate(470 1110) scale(1.3)">${GROOM({look:-2})}</g><g transform="translate(600 1110) scale(.8)">${SJAR('mj','#8A2A3A')}</g>`;
+ LAB('JOHN 2:10 · ESV','left:110px;top:196px');
+ const a=BODY('"Everyone serves the good wine first, and when people have drunk freely, then the poor wine.','left:110px;top:230px;width:500px;font-size:32px');
+ const b=HEAD('<span style="color:'+C.or+'">But you have kept the good wine until now."</span>','left:110px;top:400px;width:500px;font-size:40px');
+ return t=>{rise(a,t,T.ev-z-.2);rise(b,t,T.kept-z-.2)}}});
+/* 7 last supper */
+SC.push({build(){const z=this.start;clear(NIGHT);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${NIGHT}"/><g transform="translate(360 980)">${GLW('g7',.6)}</g>${GROUND(1110,'#4A4A5A')}<g transform="translate(360 1110) scale(1.4)">${JESUS('j7')}</g><g transform="translate(360 1110)">${TABLE2}</g>${WCUP(430,1030)}`;
+ LAB('MATTHEW 26:29 · ESV','left:110px;top:196px;color:#F6C860');
+ const a=BODY('"I will not drink again of this fruit of the vine until that day <b style="color:#F6C860">when I drink it new with you in my Father\'s kingdom."</b>','left:110px;top:230px;width:500px;font-size:32px;color:'+C.cream);
+ const b=HEAD('That\'s a <span style="color:#F6C860">groom\'s promise.</span>','left:110px;top:440px;width:500px;font-size:40px;color:'+C.cream);
+ const c=BODY('His whole mission <b style="color:#F6C860">is a wedding.</b>','left:110px;top:570px;width:500px;font-size:34px;color:'+C.cream);
+ return t=>{rise(a,t,T.iwill-z-.2);rise(b,t,T.groom-z-.2);rise(c,t,T.whole-z+1.8)}}});
+/* 8 put it together */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ const xs=[150,234,318,402,486,570];
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 1000)">${GLW('g8',.7)}</g>${xs.map((x,i)=>`<g transform="translate(${x} 1110) scale(.85)">${SJAR('pj'+i,'#7FB4D0')}</g>`).join('')}`;
+ LAB('PUT IT TOGETHER','left:110px;top:196px');
+ const a=HEAD('The jars for washing became <span style="color:'+C.or+'">wine for celebrating.</span>','left:110px;top:230px;width:500px;font-size:42px');
+ const b=HEAD('And God saves <span style="color:'+C.or+'">the best for last.</span>','left:110px;top:420px;width:500px;font-size:42px');
+ const fs=xs.map((x,i)=>q(s,'pj'+i+'f'));
+ return t=>{rise(a,t,T.jars-z-.2);const k=Math.min(1,Math.max(0,(t-(T.jars-z+1))/1.2));fs.forEach(f=>f.setAttribute('fill',k>.5?'#8A2A3A':'#7FB4D0'));rise(b,t,T.best-z-.2)}}});
+/* 9 declaration */
+SC.push({build(){return DECL(this.start,['"This, the first of his signs,','Jesus did at Cana in Galilee,','and manifested his glory.','And his disciples believed in him."'],[250,320,390,460],T.d,'JOHN 2:11 · ESV',560,T.dref,32)}});
+/* 10 share + teaser */
+SC.push({build(){const z=this.start;const u=SHARE(z,T.share,'Send this to someone who feels like <span style="color:'+C.or+'">they\'ve run out.</span>',40);
+ const tz=LAB('TOMORROW · PART 4: THE FRIEND OF THE BRIDEGROOM','left:110px;width:500px;text-align:center;top:520px;letter-spacing:2px');
+ return t=>{u(t);rise(tz,t,T.tom-z-.2)}}});
