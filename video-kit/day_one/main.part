@@ -1,0 +1,94 @@
+/* ===== Day One (Daniel 10) ===== */
+const T={title:4.56,ctx:6.72,old:11.28,before:16.92,three:20.32,heavy:24.32,mourn:26.56,nothing:37.36,ang:40.24,fear:42.40,first:52.00,set:53.68,heb1:55.04,hand:59.60,hum:63.20,atone:65.68,bow:70.00,heard:72.56,shama:74.64,shema:78.72,day1:79.84,why:82.24,prince:85.44,mich:89.04,tw:92.08,left:95.88,kept:100.12,put:103.56,moves:104.64,atm:107.68,sil:111.84,way:114.48,jes:118.72,jas:122.96,d:[128.44,131.55,132.96,134.93],dref:137.12,share:139.76};
+const B=[0,4.4,6.60,26.40,40.10,51.80,72.40,82.10,103.40,118.60,127.20,139.60,143.10];
+const WINDOW=`<g><rect x="-90" y="-160" width="180" height="200" rx="90" fill="#F6A860" ${K}/><path d="M-90 -60 H90 M0 -160 V40" stroke="#8A6A44" stroke-width="8"/><circle cx="40" cy="-100" r="18" fill="#F6D8A0"/><path d="M-70 20 L-30 -20 L10 10 L60 -30 L90 0 V40 H-90 V20Z" fill="#C8784A" opacity=".7"/></g>`;
+const NWIN=`<g><rect x="-90" y="-160" width="180" height="200" rx="90" fill="#3A4A7A" ${K}/><path d="M-90 -60 H90 M0 -160 V40" stroke="#5A4A5A" stroke-width="8"/><circle cx="-40" cy="-110" r="14" fill="#F6E8C0"/></g>`;
+const ROOM=(bg,wall)=>`<rect width="720" height="1280" fill="${bg}"/><rect x="0" y="680" width="720" height="430" fill="${wall}" ${K}/>`;
+const DAN=()=>`<g><path d="M-36 0 Q-38 -40 -20 -72 Q0 -80 20 -72 Q38 -40 36 0Z" fill="#4A3A6A" ${K}/><path d="M-18 -64 Q-24 -40 -5 -44" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M-18 -64 Q-24 -40 -5 -44" fill="none" stroke="#4A3A6A" stroke-width="7" stroke-linecap="round"/><path d="M18 -64 Q24 -40 5 -44" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M18 -64 Q24 -40 5 -44" fill="none" stroke="#4A3A6A" stroke-width="7" stroke-linecap="round"/><ellipse cx="0" cy="-46" rx="7" ry="9" fill="${SKIN}" ${K} stroke-width="2"/><path d="M-21 -72 Q-25 -116 0 -118 Q25 -116 21 -72 Q11 -76 0 -76 Q-11 -76 -21 -72Z" fill="#E8E0D0" ${K}/><circle cy="-95" r="14" fill="${SKIN}" ${K}/><path d="M-13 -96 Q-16 -72 0 -62 Q16 -72 13 -96 Q9 -86 0 -87 Q-9 -86 -13 -96Z" fill="#E4E0D8" ${K} stroke-width="2"/><path d="M-4 -85 Q0 -83 4 -85" stroke="#B8A898" stroke-width="1.5" fill="none"/><path d="M-16 -106 Q0 -112 16 -106" stroke="${C.gold}" stroke-width="4" fill="none"/><path d="M-8 -98 q3 2 6 0 M2 -98 q3 2 6 0" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/></g>`;
+const OLDD=(o)=>FIG(Object.assign({robe:'#4A3A6A',hood:'#E8E0D0',band:C.gold,fb:'#ECE8E0'},o||{}));
+const DARKP=`<g><path d="M-40 0 Q-50 -120 0 -170 Q50 -120 40 0Z" fill="#2A2030" ${K}/><circle cy="-185" r="26" fill="#2A2030" ${K}/><circle cx="-9" cy="-188" r="4" fill="#C84030"/><circle cx="9" cy="-188" r="4" fill="#C84030"/></g>`;
+const CARD=(id,y,tr,gl)=>`<g id="${id}" opacity="0" transform="translate(360 ${y})"><rect x="-250" y="-70" width="500" height="140" rx="16" fill="${C.teal}" ${K}/><text x="-226" y="22" font-family="Fraunces" font-weight="800" font-size="16" fill="#FFF">${tr}</text><text x="-226" y="50" font-family="Fraunces" font-weight="700" font-size="16" fill="#E8F4F0">${gl}</text></g>`;
+/* 0 hook */
+SC.push({build(){const z=this.start;clear('#24304E');const s=full();
+ s.innerHTML=`${ROOM(NIGHT,'#3A4060')}${STARS(14)}<g transform="translate(220 950) scale(1.2)">${NWIN}</g>${GROUND(1110,'#2A2E44')}<g transform="translate(250 1110) scale(1.3)">${DAN()}</g>`;
+ const h=HEAD('What if God answered your prayer <span style="color:#F6C860">on day one,</span>','left:110px;top:220px;width:500px;font-size:44px;color:'+C.cream);
+ const b=HEAD('and you just <span style="color:#F6C860">haven\'t seen it yet?</span>','left:110px;top:400px;width:500px;font-size:40px;color:'+C.cream);
+ return t=>{rise(h,t,0,.25);rise(b,t,2.5);twinkle(s,t)}}});
+/* 1 title */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 990)">${GLW('g1',.6)}</g><g transform="translate(360 1110) scale(1.4)">${DAN()}</g>`;
+ LAB('DANIEL 10','left:0;width:720px;text-align:center;top:236px');
+ const h=HEAD('Day One','left:0;width:720px;text-align:center;top:280px;font-size:56px;white-space:nowrap');
+ return t=>{pop(h,t,0,0,.3)}}});
+/* 2 context */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`${ROOM('#F4E2BE','#E2C898')}<g transform="translate(470 950) scale(1.2)">${WINDOW}</g>${GROUND(1110,'#B89868')}<g id="st" transform="translate(250 1110) scale(1.4)">${OLDD({look:2})}</g><g id="kn" opacity="0" transform="translate(440 1110) scale(1.35)">${DAN()}</g>`;
+ LAB('DANIEL 10:1 · ESV','left:110px;top:196px');
+ const a=BODY('"In the third year of Cyrus king of Persia <b>a word was revealed to Daniel."</b>','left:110px;top:230px;width:500px;font-size:32px');
+ const b=HEAD('Probably in his eighties. Still in exile. <span style="color:'+C.or+'">Still praying.</span>','left:110px;top:350px;width:500px;font-size:36px');
+ const l2=LAB('DANIEL 6:10','left:110px;top:500px');
+ const c=BODY('Even when it was against the law: <b>three times a day, windows open toward Jerusalem.</b>','left:110px;top:530px;width:500px;font-size:30px');
+ const st=q(s,'st'),kn=q(s,'kn');
+ return t=>{rise(a,t,0,.25);rise(b,t,T.old-z-.2);rise(l2,t,T.before-z-.2);rise(c,t,T.before-z);const k=t>T.three-z?1:0;st.setAttribute('opacity',1-k);kn.setAttribute('opacity',k)}}});
+/* 3 three weeks */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 1110) scale(1.4)">${DAN()}</g>`;
+ LAB('DANIEL 10:2-3 · ESV','left:110px;top:196px');
+ const a=BODY('"I, Daniel, was mourning for three weeks. I ate no delicacies, no meat or wine entered my mouth, <b>nor did I anoint myself at all, for the full three weeks."</b>','left:110px;top:230px;width:500px;font-size:30px');
+ const ch=Array.from({length:21},(_,i)=>`<rect id="dd${i}" opacity="0" x="${130+(i%7)*68}" y="${580+Math.floor(i/7)*62}" width="52" height="46" rx="8" fill="#FFF" ${K} stroke-width="2"/><text id="dt${i}" opacity="0" x="${156+(i%7)*68}" y="${611+Math.floor(i/7)*62}" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="18" fill="${INK}">${i+1}</text>`).join('');
+ s.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 720 1280" style="position:absolute;inset:0;width:720px;height:1280px">${ch}</svg>`);
+ const b=HEAD('Three weeks of praying, <span style="color:'+C.or+'">and nothing happens.</span>','left:110px;top:800px;width:500px;font-size:36px');
+ return t=>{rise(a,t,0,.25);for(let i=0;i<21;i++){const o=Math.min(1,Math.max(0,(t-(T.mourn-z+2+i*.4))/.3));q(document,'dd'+i).setAttribute('opacity',o);q(document,'dt'+i).setAttribute('opacity',o)}rise(b,t,T.nothing-z-.2)}}});
+/* 4 angel */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`${ROOM('#F4E2BE','#E2C898')}${GROUND(1110,'#B89868')}<g transform="translate(220 1110) scale(1.35)">${DAN()}</g><g id="an" opacity="0" transform="translate(480 1090) scale(1.3)"><g transform="translate(0 -80)">${GLW('ga',.8)}</g>${ANGEL()}</g>`;
+ LAB('DANIEL 10:12 · ESV','left:110px;top:196px');
+ const a=BODY('"Fear not, Daniel, for from the first day that you set your heart to understand and humbled yourself before your God, <b>your words have been heard, and I have come because of your words."</b>','left:110px;top:230px;width:500px;font-size:30px');
+ return t=>{fade(q(s,'an'),t,T.ang-z+.3,.6);rise(a,t,T.fear-z-.2)}}});
+/* 5 Hebrew: set heart, humbled */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 1110) scale(1.3)">${DAN()}</g>${CARD('c1',320,'NATATTA LIBBEKHA (nah-TAHT-tah lib-BEH-khah)','Hebrew: you gave your heart')}${CARD('c2',620,'HIT\'ANNOT (heet-ah-NOTE)','Hebrew: to humble yourself, bow low, fast')}`;
+ LAB('"FROM THE FIRST DAY"','left:110px;top:196px');
+ const h1=HEBW('נָתַתָּ אֶת־לִבְּךָ','left:134px;top:252px;width:460px;font-size:38px;color:#FFF;text-align:left');
+ const a=BODY('Daniel didn\'t just say a prayer. <b>He handed his heart over.</b>','left:110px;top:400px;width:500px;font-size:30px');
+ const h2=HEBW('לְהִתְעַנּוֹת','left:134px;top:552px;width:460px;font-size:38px;color:#FFF;text-align:left');
+ const l=LAB('LEVITICUS 16:29 · DAY OF ATONEMENT','left:110px;top:730px');
+ const b=BODY('Same root: <b>"you shall afflict yourselves."</b>','left:110px;top:760px;width:500px;font-size:30px');
+ return t=>{fade(q(s,'c1'),t,T.heb1-z,.4);fade(h1,t,T.heb1-z,.4);rise(a,t,T.hand-z-.2);fade(q(s,'c2'),t,T.hum-z,.4);fade(h2,t,T.hum-z,.4);rise(l,t,T.atone-z-.2);rise(b,t,T.atone-z)}}});
+/* 6 heard */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 990)">${GLW('g6',.6)}</g><g transform="translate(360 1110) scale(1.3)">${DAN()}</g>${CARD('c3',320,'NISHME\'U (nish-meh-OO)','Hebrew: were heard')}`;
+ LAB('"YOUR WORDS HAVE BEEN HEARD"','left:110px;top:196px');
+ const h=HEBW('נִשְׁמְעוּ','left:134px;top:252px;width:460px;font-size:38px;color:#FFF;text-align:left');
+ const a=BODY('From <b>shama</b> (shah-MAH), to hear. The word behind Israel\'s great prayer, <b>the Shema.</b>','left:110px;top:420px;width:500px;font-size:30px');
+ const b=HEAD('Heaven heard him <span style="color:'+C.or+'">on day one.</span>','left:110px;top:540px;width:500px;font-size:40px');
+ return t=>{fade(q(s,'c3'),t,0,.4);fade(h,t,0,.4);rise(a,t,T.shama-z-.2);rise(b,t,T.day1-z-.2)}}});
+/* 7 the battle */
+SC.push({build(){const z=this.start;clear(NIGHT);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${NIGHT}"/>${STARS(20)}<path d="M0 900 H720" stroke="#5A6A9A" stroke-width="2" stroke-dasharray="10 10"/><g id="an" transform="translate(290 880) scale(1.1)"><g transform="translate(0 -80)">${GLW('gb',.8)}</g>${ANGEL()}</g><g id="pr" opacity="0" transform="translate(520 858) scale(1.15)">${DARKP}</g><g id="mi" opacity="0" transform="translate(130 870) scale(.95)"><g transform="translate(0 -80)">${GLW('gm',.8)}</g>${ANGEL()}</g>${GROUND(1110,'#2A2E44')}<g transform="translate(360 1110) scale(1)">${DAN()}</g><text x="610" y="888" text-anchor="end" font-family="Fraunces" font-weight="800" font-size="15" letter-spacing="2" fill="#F6C860">THE KINGDOM YOU CAN'T SEE</text><text x="610" y="924" text-anchor="end" font-family="Fraunces" font-weight="800" font-size="15" letter-spacing="2" fill="#A8B4D8">WHAT DANIEL COULD SEE</text>`;
+ LAB('DANIEL 10:13 · ESV','left:110px;top:196px;color:#F6C860');
+ const a=BODY('"The prince of the kingdom of Persia withstood me twenty-one days, <b style="color:#F6C860">but Michael, one of the chief princes, came to help me."</b>','left:110px;top:230px;width:500px;font-size:30px;color:'+C.cream);
+ const b=HEAD('21 days = <span style="color:#F6C860">Daniel\'s three weeks.</span>','left:110px;top:420px;width:500px;font-size:38px;color:'+C.cream);
+ const c=BODY('The answer left heaven on day one. <b style="color:#F6C860">There was a battle Daniel couldn\'t see.</b>','left:110px;top:540px;width:500px;font-size:30px;color:'+C.cream);
+ return t=>{fade(q(s,'pr'),t,T.prince-z,.5);fade(q(s,'mi'),t,T.mich-z,.5);rise(a,t,T.prince-z-.2);rise(b,t,T.tw-z-.2);rise(c,t,T.left-z-.2);twinkle(s,t)}}});
+/* 8 put it together */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${ROOM(C.paper,'#E8D8B8')}<g transform="translate(220 950) scale(1.2)">${WINDOW}</g>${GROUND(1110)}<g transform="translate(250 1110) scale(1.3)">${DAN()}</g>`;
+ LAB('PUT IT TOGETHER','left:110px;top:196px');
+ const a=HEAD('When you set your heart before God, <span style="color:'+C.or+'">heaven moves.</span>','left:110px;top:230px;width:500px;font-size:38px');
+ const b=BODY('Even when your circumstances <b>haven\'t caught up yet.</b>','left:110px;top:380px;width:500px;font-size:30px');
+ const c=HEAD('Silence doesn\'t mean God didn\'t hear. <span style="color:'+C.or+'">Keep praying.</span>','left:110px;top:480px;width:500px;font-size:36px');
+ const d=BODY('Trust His word <b>over what your eyes see.</b>','left:110px;top:600px;width:500px;font-size:32px');
+ return t=>{rise(a,t,T.moves-z-.2);rise(b,t,T.atm-z-.2);rise(c,t,T.sil-z-.2);rise(d,t,T.way-z+.4)}}});
+/* 9 Jesus + James */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`${GROUND(1110,'#C8B080')}<g transform="translate(360 1110) scale(1.4)">${JESUS('j9')}</g>`;
+ LAB('LUKE 18:1 · ESV','left:110px;top:196px');
+ const a=BODY('Jesus told his disciples <b>"that they ought always to pray and not lose heart."</b>','left:110px;top:230px;width:500px;font-size:32px');
+ const l=LAB('JAMES 5:16 · ESV','left:110px;top:400px');
+ const b=BODY('"The prayer of a righteous person <b>has great power as it is working."</b>','left:110px;top:430px;width:500px;font-size:32px');
+ return t=>{rise(a,t,0,.25);rise(l,t,T.jas-z-.3);rise(b,t,T.jas-z)}}});
+/* 10 declaration */
+SC.push({build(){return DECL(this.start,['"Then you will call upon me and come and pray to me,','and I will hear you.','You will seek me and find me,','when you seek me with all your heart."'],[250,370,440,510],T.d,'JEREMIAH 29:12-13 · ESV',620,T.dref,32)}});
+/* 11 share */
+SC.push({build(){const z=this.start;const u=SHARE(z,T.share,'Send this to someone who needs to <span style="color:'+C.or+'">keep praying.</span>',40);return t=>u(t)}});

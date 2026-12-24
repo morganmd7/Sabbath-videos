@@ -1,0 +1,88 @@
+{
+"name": "day_one_c",
+"slides": [
+{
+"dark": true,
+"label": "Daniel 10",
+"head": "What if God answered your prayer on day one, *and you just haven't seen it yet?*",
+"body": "Swipe.",
+"art": {
+"src": "/tmp/d1s/v_00.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"label": "Daniel 10:1 · 6:10",
+"head": "Probably in his eighties. Still in exile. *Still praying.*",
+"body": "Even when it was against the law: three times a day, windows open toward Jerusalem.",
+"art": {
+"src": "/tmp/d1s/v_02.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"label": "Daniel 10:2-3 · ESV",
+"head": "Three weeks of praying, *and nothing happens.*",
+"body": "\"I, Daniel, was mourning for three weeks.\"",
+"art": {
+"src": "/tmp/d1s/v_03.png",
+"y0": 1320,
+"y1": 1720
+}
+},
+{
+"label": "Daniel 10:12 · ESV",
+"head": "\"From the first day... *your words have been heard.\"*",
+"body": "\"Fear not, Daniel, for from the first day that you set your heart to understand and humbled yourself before your God, your words have been heard, and I have come because of your words.\"",
+"art": {
+"src": "/tmp/d1s/v_04.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"label": "Hebrew",
+"head": "Natatta libbekha: *you gave your heart.*",
+"body": "Daniel didn't just say a prayer. He handed his heart over. And nishme'u, \"were heard,\" comes from shama, the root of the Shema.",
+"art": {
+"src": "/tmp/d1s/v_06.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"dark": true,
+"label": "Daniel 10:13",
+"head": "The answer left heaven on day one. *There was a battle Daniel couldn't see.*",
+"body": "The prince of Persia withstood the angel for 21 days, until Michael came to help.",
+"art": {
+"src": "/tmp/d1s/v_07.png",
+"y0": 1000,
+"y1": 1720
+}
+},
+{
+"label": "Put it together",
+"head": "Trust His word *over what your eyes see.*",
+"body": "Silence doesn't mean God didn't hear. Keep praying.",
+"art": {
+"src": "/tmp/d1s/v_08.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"footer": true,
+"label": "Share this",
+"head": "Send this to someone who needs to *keep praying.*",
+"body": "Jeremiah 29:12-13: \"You will seek me and find me, when you seek me with all your heart.\"",
+"art": {
+"src": "/tmp/d1s/v_11.png",
+"y0": 1300,
+"y1": 1720
+}
+}
+]
+}
