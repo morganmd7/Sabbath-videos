@@ -1,0 +1,85 @@
+/* ===== Wedding 5: At Midnight There Was a Cry ===== */
+const T={prob:4.0,title:5.52,sub:7.6,then:11.24,five:16.64,tor:19.28,grk:21.36,burn:26.76,extra:29.20,asthe:30.92,all:34.72,cry:37.44,here:39.24,meet:41.76,esc:45.72,paul:49.84,caught:52.68,borrow:56.28,ans:59.21,ready:62.52,door:65.52,put:66.72,sleep:67.88,many:71.32,cant:74.44,fost:79.56,d:[84.44,86.63],dref:89.16,share:91.24,tom:94.36};
+const B=[0,5.4,11.10,19.10,30.80,37.30,41.60,56.10,66.60,83.30,91.10,98.90];
+const GROOM=(o)=>JOSEPH(Object.assign({},o||{}));
+const ROBES=['#C8A8B8','#A8B8C8','#C8B898','#B8C8A8','#D8B8A0','#B0A0C8','#C8A890','#A0C0B8','#D0B0B0','#B8B0A0'];
+const MAID=(i,o)=>MARY(Object.assign({robe:ROBES[i%10],hood:'#F4EEE0',band:C.gold},o||{}));
+const TORCH=(lit)=>`<g><path d="M0 0 L6 -70" stroke="#7A5232" stroke-width="6" stroke-linecap="round"/><ellipse cx="6" cy="-74" rx="7" ry="5" fill="#5A4030" ${K} stroke-width="2"/>${lit?`<path d="M6 -78 Q-4 -92 6 -110 Q16 -92 6 -78Z" fill="#F6A030" ${K} stroke-width="2"/><path d="M6 -82 Q1 -92 6 -100 Q11 -92 6 -82Z" fill="#FFE080"/>`:''}</g>`;
+const SLEEPER=(i)=>`<g><path d="M-30 0 Q-32 -36 -16 -60 Q0 -66 16 -60 Q32 -36 30 0Z" fill="${ROBES[i%10]}" ${K}/><g transform="rotate(${i%2?14:-14} 0 -60)"><path d="M-18 -60 Q-22 -98 0 -100 Q22 -98 18 -60 Q9 -64 0 -64 Q-9 -64 -18 -60Z" fill="#F4EEE0" ${K}/><circle cy="-80" r="12" fill="${SKIN}" ${K}/><path d="M-7 -81 q3 2 6 0 M2 -81 q3 2 6 0" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/></g></g>`;
+const ZZ=(x,y)=>`<text x="${x}" y="${y}" font-family="Fraunces" font-weight="800" font-size="22" fill="#A8B4D8">z z</text>`;
+const NIGHTSKY=`<rect width="720" height="1280" fill="${NIGHT}"/>${STARS(26)}<circle cx="500" cy="660" r="36" fill="#F6E8C0" opacity=".9"/>`;
+const DOOR=(open)=>`<g><rect x="-70" y="-200" width="140" height="200" fill="#C8A878" ${K}/><rect x="-54" y="-184" width="108" height="184" fill="${open?'#F6C860':'#7A5232'}" ${K}/>${open?'':'<circle cx="38" cy="-92" r="5" fill="#E8C060"/><path d="M-54 -120 H54 M-54 -60 H54" stroke="#5A3A22" stroke-width="3"/>'}</g>`;
+/* 0 hook */
+SC.push({build(){const z=this.start;clear(NIGHT);const s=full();
+ s.innerHTML=`${NIGHTSKY}${GROUND(1110,'#2A2E44')}${[0,1,2,3,4].map(i=>`<g transform="translate(${150+i*105} 1110) scale(1.05)">${SLEEPER(i)}</g>`).join('')}${ZZ(200,960)}${ZZ(460,950)}`;
+ const h=HEAD('In Jesus\'s wedding story, <span style="color:#F6C860">all ten bridesmaids fell asleep.</span>','left:110px;top:220px;width:500px;font-size:44px;color:'+C.cream);
+ const b=HEAD('That wasn\'t <span style="color:#F6C860">the problem.</span>','left:110px;top:440px;width:500px;font-size:40px;color:'+C.cream);
+ return t=>{rise(h,t,0,.25);rise(b,t,T.prob-z-.2);twinkle(s,t)}}});
+/* 1 title */
+SC.push({build(){const z=this.start;clear(NIGHT);const s=full();
+ s.innerHTML=`${NIGHTSKY}${GROUND(1110,'#2A2E44')}<g transform="translate(360 990)">${GLW('g1',.7)}</g>${[0,1,2].map(i=>`<g transform="translate(${260+i*100} 1110) scale(1.2)">${MAID(i,{look:0})}<g transform="translate(22 -40)">${TORCH(1)}</g></g>`).join('')}`;
+ LAB('MATTHEW 25:1-13','left:0;width:720px;text-align:center;top:236px;color:#F6C860');
+ const h=HEAD('At Midnight There Was a Cry','left:110px;width:500px;text-align:center;top:280px;font-size:44px;color:'+C.cream);
+ const sub=BODY('The Wedding · Part 5 of 6','left:0;width:720px;text-align:center;top:410px;font-size:30px;color:'+C.cream);
+ return t=>{pop(h,t,0,0,.3);pop(sub,t,T.sub-z-.2,0,.3);twinkle(s,t)}}});
+/* 2 setup */
+SC.push({build(){const z=this.start;clear('#24304E');const s=full();
+ s.innerHTML=`${NIGHTSKY}${GROUND(1110,'#2A2E44')}${[0,1,2,3,4].map(i=>`<g transform="translate(${120+i*60} 1110) scale(.85)">${MAID(i)}<g transform="translate(22 -40)">${TORCH(1)}</g></g>`).join('')}${[5,6,7,8,9].map((i,k)=>`<g transform="translate(${420+k*60} 1110) scale(.85)">${MAID(i)}<g transform="translate(22 -40)">${TORCH(1)}</g></g>`).join('')}<text x="240" y="870" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="20" fill="#F6C860" id="lw" opacity="0">FIVE WISE</text><text x="520" y="870" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="20" fill="#A8B4D8" id="lf" opacity="0">FIVE FOOLISH</text>`;
+ LAB('MATTHEW 25:1-2 · ESV','left:110px;top:196px;color:#F6C860');
+ const a=BODY('"Then the kingdom of heaven will be like ten virgins who took their lamps <b style="color:#F6C860">and went to meet the bridegroom."</b>','left:110px;top:230px;width:500px;font-size:32px;color:'+C.cream);
+ return t=>{rise(a,t,0,.25);fade(q(s,'lw'),t,T.five-z+1.5,.4);fade(q(s,'lf'),t,T.five-z,.4);twinkle(s,t)}}});
+/* 3 torches */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 1110) scale(1.4)">${MAID(1,{look:2})}<g transform="translate(22 -40)">${TORCH(1)}</g></g><g transform="translate(520 1110) scale(.8)"><path d="M-22 0 Q-30 -40 -14 -60 H14 Q30 -40 22 0Z" fill="#B87A4A" ${K}/><path d="M-10 -60 V-74 H10 V-60" fill="#B87A4A" ${K}/></g>`;
+ LAB('LAMPS (GREEK)','left:110px;top:196px');
+ const a=HEAD('Probably <span style="color:'+C.or+'">torches.</span>','left:110px;top:230px;width:500px;font-size:44px');
+ const g=GRK('λαμπάς','left:110px;top:300px;font-size:44px;color:'+C.teal);
+ const g2=BODY('<b>lampas</b> (LAHM-pahs): an outdoor torch dipped in oil','left:110px;top:370px;width:500px;font-size:30px');
+ const b=BODY('It burns bright, but runs dry fast. <b>You have to bring extra oil.</b>','left:110px;top:470px;width:500px;font-size:32px');
+ return t=>{rise(a,t,0,.25);fade(g,t,T.grk-z,.4);rise(g2,t,T.grk-z+.3);rise(b,t,T.burn-z-.2)}}});
+/* 4 all slept */
+SC.push({build(){const z=this.start;clear(NIGHT);const s=full();
+ s.innerHTML=`${NIGHTSKY}${GROUND(1110,'#2A2E44')}${[0,1,2,3,4,5,6,7,8,9].map(i=>`<g transform="translate(${90+i*60} 1110) scale(.8)">${SLEEPER(i)}</g>`).join('')}${ZZ(150,990)}${ZZ(400,980)}${ZZ(560,990)}`;
+ LAB('MATTHEW 25:5 · ESV','left:110px;top:196px;color:#F6C860');
+ const a=BODY('"As the bridegroom was delayed, <b style="color:#F6C860">they all became drowsy and slept."</b>','left:110px;top:230px;width:500px;font-size:34px;color:'+C.cream);
+ const b=HEAD('All ten. <span style="color:#F6C860">Wise and foolish.</span>','left:110px;top:400px;width:500px;font-size:40px;color:'+C.cream);
+ return t=>{rise(a,t,0,.25);rise(b,t,T.all-z-.2);twinkle(s,t)}}});
+/* 5 the cry */
+SC.push({build(){const z=this.start;clear(NIGHT);const s=full();
+ s.innerHTML=`${NIGHTSKY}<g id="pr" opacity="0">${[0,1,2,3].map(i=>`<g transform="translate(${430+i*55} 1040) scale(.6)">${FIG({robe:'#8A7A64',hood:'#C8B898',band:C.gold,fb:'#3A2A20'})}<g transform="translate(22 -40)">${TORCH(1)}</g></g>`).join('')}<g transform="translate(400 1040) scale(.75)">${GROOM({look:-2})}</g></g>${GROUND(1110,'#2A2E44')}${[0,1,2,3,4].map(i=>`<g transform="translate(${100+i*62} 1110) scale(.85)">${MAID(i,{look:3})}</g>`).join('')}`;
+ LAB('MATTHEW 25:6 · ESV','left:110px;top:196px;color:#F6C860');
+ const a=HEAD('"But at midnight there was a cry,','left:110px;top:230px;width:500px;font-size:40px;color:'+C.cream);
+ const b=HEAD('<span style="color:#F6C860">\'Here is the bridegroom! Come out to meet him.\'"</span>','left:110px;top:330px;width:500px;font-size:40px;color:'+C.cream);
+ return t=>{rise(a,t,0,.2);rise(b,t,T.here-z-.2);fade(q(s,'pr'),t,T.here-z,.6);twinkle(s,t)}}});
+/* 6 meet */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(470 990)">${GLW('g6',.6)}</g><g transform="translate(470 1110) scale(1.35)">${GROOM({look:-2})}</g>${[0,1,2].map(i=>`<g transform="translate(${170+i*75} 1110) scale(1.05)">${MAID(i,{look:3})}<g transform="translate(22 -40)">${TORCH(1)}</g></g>`).join('')}`;
+ LAB('MEET (GREEK)','left:110px;top:196px');
+ const g=GRK('ἀπάντησις','left:110px;top:226px;font-size:44px;color:'+C.teal);
+ const g2=BODY('<b>apantesis</b> (ah-PAHN-tay-sis)','left:110px;top:296px;width:500px;font-size:30px');
+ const a=BODY('Going out to welcome someone important, <b>and escorting him back in.</b>','left:110px;top:360px;width:500px;font-size:32px');
+ const l=LAB('1 THESSALONIANS 4:17 · ESV','left:110px;top:515px');
+ const b=BODY('"caught up together with them in the clouds <b>to meet the Lord in the air."</b>','left:110px;top:545px;width:500px;font-size:32px');
+ return t=>{fade(g,t,0,.4);rise(g2,t,.3);rise(a,t,T.esc-z-.2);rise(l,t,T.paul-z-.2);rise(b,t,T.caught-z-.2)}}});
+/* 7 borrow + door */
+SC.push({build(){const z=this.start;clear(NIGHT);const s=full();
+ s.innerHTML=`${NIGHTSKY}${GROUND(1110,'#2A2E44')}<g transform="translate(470 1110)"><g id="dop" opacity="1">${DOOR(1)}</g><g id="dsh" opacity="0">${DOOR(0)}</g></g>${[0,1].map(i=>`<g transform="translate(${160+i*80} 1110) scale(1.05)">${MAID(5+i,{look:3,sad:1})}<g transform="translate(22 -40)">${TORCH(0)}</g></g>`).join('')}`;
+ LAB('MATTHEW 25:9-10 · ESV','left:110px;top:196px;color:#F6C860');
+ const a=BODY('The foolish asked to borrow oil: <b style="color:#F6C860">"there will not be enough for us and for you."</b>','left:110px;top:230px;width:500px;font-size:32px;color:'+C.cream);
+ const b=BODY('"Those who were ready went in with him to the marriage feast, <b style="color:#F6C860">and the door was shut."</b>','left:110px;top:400px;width:500px;font-size:32px;color:'+C.cream);
+ return t=>{rise(a,t,0,.25);rise(b,t,T.ready-z-.2);const k=t>T.door-z?1:0;q(s,'dop').setAttribute('opacity',1-k);q(s,'dsh').setAttribute('opacity',k);twinkle(s,t)}}});
+/* 8 put it together */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 990)">${GLW('g8',.7)}</g><g transform="translate(360 1110) scale(1.4)">${MAID(2,{look:0})}<g transform="translate(22 -40)">${TORCH(1)}</g></g>`;
+ LAB('PUT IT TOGETHER','left:110px;top:196px');
+ const a=HEAD('Sleeping wasn\'t the problem. <span style="color:'+C.or+'">Being unready was.</span>','left:110px;top:230px;width:500px;font-size:38px');
+ const b=BODY('Many see the oil as <b>the Holy Spirit.</b>','left:110px;top:370px;width:500px;font-size:30px');
+ const c=HEAD('You can\'t borrow <span style="color:'+C.or+'">a relationship.</span>','left:110px;top:460px;width:500px;font-size:38px');
+ const d=BODY('It\'s fostered over time, <b>day by day, in His presence.</b>','left:110px;top:570px;width:500px;font-size:32px');
+ return t=>{rise(a,t,T.sleep-z-.2);rise(b,t,T.many-z-.2);rise(c,t,T.cant-z-.2);rise(d,t,T.fost-z-.2)}}});
+/* 9 declaration */
+SC.push({build(){return DECL(this.start,['Jesus said, "Watch therefore,','for you know neither the day nor the hour."'],[300,380],T.d,'MATTHEW 25:13 · ESV',500,T.dref,36)}});
+/* 10 share */
+SC.push({build(){const z=this.start;const u=SHARE(z,T.share,'Send this to someone who\'s been <span style="color:'+C.or+'">waiting a long time.</span>',40);
+ const tz=LAB('TOMORROW · THE FINALE: THE MARRIAGE SUPPER OF THE LAMB','left:110px;width:500px;text-align:center;top:520px;letter-spacing:2px');
+ return t=>{u(t);rise(tz,t,T.tom-z-.2)}}});
