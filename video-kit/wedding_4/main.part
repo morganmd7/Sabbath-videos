@@ -1,0 +1,76 @@
+/* ===== Wedding 4: The Friend of the Bridegroom ===== */
+const T={but:4.32,best:6.32,title:8.56,sub:10.4,upset:14.04,crowd:16.60,all:19.00,ans:21.32,fr:25.00,there:30.12,bm:33.24,heb:35.48,closest:39.08,bigger:43.48,job:45.80,get:47.24,life:50.52,beh:52.52,jes:56.68,can:62.28,put:65.56,joy:66.68,role:71.56,bestm:72.92,point:74.28,d:[78.36,81.08,83.72,86.68],dref:89.96,share:92.76,tom:95.48};
+const B=[0,8.4,13.90,21.20,33.10,45.70,56.50,65.40,77.10,92.60,99.90];
+const JB=(o)=>FIG(Object.assign({robe:'#A0784A',hood:'#6A4A2A',band:'#4A2A10',fb:'#2A1E16'},o||{}));
+const DISC=(o)=>FIG(Object.assign({robe:'#7A8A6A',hood:'#C8C0A8',band:'#5A6A4A',fb:'#3A2A20'},o||{}));
+const JORDAN=`<path d="M0 1060 Q180 1040 360 1066 T720 1056 V1110 H0Z" fill="#6AA4C0" ${K}/><path d="M60 1080 q20 -6 40 0 M300 1088 q20 -6 40 0 M520 1078 q20 -6 40 0" stroke="#DCEFF6" stroke-width="3" fill="none"/>`;
+const BRIDE=(o)=>MARY(Object.assign({robe:'#F4EEE0',hood:'#F4EEE0',band:C.gold},o||{}));
+const GROOM=(o)=>JOSEPH(Object.assign({},o||{}));
+const CANOPY=`<g><path d="M-170 -280 V0 M170 -280 V0" stroke="#7A5232" stroke-width="10"/><path d="M-190 -290 Q0 -250 190 -290 L190 -270 Q0 -230 -190 -270Z" fill="#F4EEE0" ${K}/></g>`;
+/* 0 hook */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8B080')}${JORDAN}<g transform="translate(360 1110) scale(1.5)">${JB({look:0})}</g>`;
+ const h=HEAD('"He must increase, <span style="color:'+C.or+'">but I must decrease."</span>','left:110px;top:220px;width:500px;font-size:46px');
+ const b=BODY('You may not know who was talking.','left:110px;top:390px;width:500px;font-size:32px');
+ const c=HEAD('It was <span style="color:'+C.or+'">a best man,</span> at a wedding.','left:110px;top:490px;width:500px;font-size:40px');
+ return t=>{rise(h,t,0,.25);rise(b,t,T.but-z-.2);rise(c,t,T.best-z-.2)}}});
+/* 1 title */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=GROUND(1110)+`<g transform="translate(360 1110)">${CANOPY}</g><g transform="translate(320 1110) scale(1.3)">${GROOM({look:3})}</g><g transform="translate(410 1110) scale(1.25)">${BRIDE({look:-3})}</g><g transform="translate(180 1110) scale(1.3)">${JB({look:2})}</g>`;
+ LAB('JOHN 3:29','left:0;width:720px;text-align:center;top:236px');
+ const h=HEAD('The Friend of the Bridegroom','left:110px;width:500px;text-align:center;top:280px;font-size:44px');
+ const sub=BODY('The Wedding · Part 4 of 6','left:0;width:720px;text-align:center;top:410px;font-size:30px');
+ return t=>{pop(h,t,0,0,.3);pop(sub,t,T.sub-z-.2,0,.3)}}});
+/* 2 disciples upset */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8B080')}${JORDAN}<g id="cr" opacity="0">${[470,520,570,620].map((x,i)=>`<g transform="translate(${x} 1000) scale(.7)">${DISC({robe:['#8A6A5A','#6A7A8A','#9A8A5A','#7A5A6A'][i],look:2})}</g>`).join('')}<g transform="translate(560 990) scale(.85)">${JESUS('j2')}</g></g><g transform="translate(150 1110) scale(1.35)">${JB({look:2})}</g><g transform="translate(260 1110) scale(1.25)">${DISC({look:-2})}</g><g transform="translate(340 1110) scale(1.2)">${DISC({look:-2,robe:'#8A7A64'})}</g>`;
+ LAB('JOHN 3:26','left:110px;top:196px');
+ const a=HEAD('John\'s disciples <span style="color:'+C.or+'">were upset.</span>','left:110px;top:230px;width:500px;font-size:38px');
+ const b=BODY('The crowds were leaving John <b>for Jesus.</b>','left:110px;top:350px;width:500px;font-size:32px');
+ const c=HEAD('"All are going <span style="color:'+C.or+'">to him."</span>','left:110px;top:440px;width:500px;font-size:40px');
+ return t=>{rise(a,t,0,.25);rise(b,t,T.crowd-z-.2);fade(q(s,'cr'),t,T.crowd-z,.5);rise(c,t,T.all-z-.2)}}});
+/* 3 John's answer */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 990)">${GLW('g3',.5)}</g><g transform="translate(360 1110) scale(1.45)">${JB({look:0})}</g>`;
+ LAB('JOHN 3:29 · ESV','left:110px;top:196px');
+ const a=BODY('"The one who has the bride is the bridegroom. The friend of the bridegroom, who stands and hears him, <b>rejoices greatly at the bridegroom\'s voice.</b>','left:110px;top:230px;width:480px;font-size:30px');
+ const b=HEAD('Therefore this joy of mine <span style="color:'+C.or+'">is now complete."</span>','left:110px;top:470px;width:500px;font-size:38px');
+ return t=>{rise(a,t,T.ans-z,.25);rise(b,t,T.there-z-.2)}}});
+/* 4 shoshbin */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8B080')}<g transform="translate(400 1110)">${CANOPY}</g><g transform="translate(360 1110) scale(1.3)">${GROOM({look:3})}</g><g transform="translate(450 1110) scale(1.25)">${BRIDE({look:-3})}</g><g transform="translate(220 1110) scale(1.3)">${JB({look:2})}</g><g id="cd" opacity="0" transform="translate(360 370)"><rect x="-250" y="-70" width="500" height="140" rx="16" fill="${C.teal}" ${K}/><text x="-226" y="22" font-family="Fraunces" font-weight="800" font-size="17" fill="#FFF">SHOSHBIN (shosh-BEEN)</text><text x="-226" y="50" font-family="Fraunces" font-weight="700" font-size="16" fill="#E8F4F0">Hebrew and Aramaic: the groom's closest friend</text></g>`;
+ LAB('FRIEND OF THE BRIDEGROOM','left:110px;top:196px');
+ const a=HEAD('The <span style="color:'+C.or+'">best man.</span>','left:110px;top:230px;width:500px;font-size:44px');
+ const hw=HEBW('שׁוֹשְׁבִין','left:134px;top:302px;width:460px;font-size:38px;color:#FFF;text-align:left');
+ const b=BODY('He helped arrange the wedding <b>and stood beside the groom.</b>','left:110px;top:470px;width:500px;font-size:30px');
+ const c=BODY('A much bigger role <b>than a best man today.</b>','left:110px;top:560px;width:500px;font-size:30px');
+ return t=>{rise(a,t,0,.25);fade(q(s,'cd'),t,T.heb-z,.4);fade(hw,t,T.heb-z,.4);rise(b,t,T.closest-z-.2);rise(c,t,T.bigger-z-.2)}}});
+/* 5 his job */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8B080')}${JORDAN}<g transform="translate(200 1110) scale(1.35)">${JB({look:3})}</g><g id="jj" opacity="0" transform="translate(500 1110) scale(1.4)">${JESUS('j5')}</g>`;
+ LAB('HIS JOB','left:110px;top:196px');
+ const a=HEAD('Get everything ready. <span style="color:'+C.or+'">Then step aside when the groom arrives.</span>','left:110px;top:230px;width:500px;font-size:38px');
+ const l=LAB('JOHN 1:29 · ESV','left:110px;top:430px');
+ const b=BODY('"Behold, the Lamb of God, <b>who takes away the sin of the world!"</b>','left:110px;top:460px;width:500px;font-size:32px');
+ return t=>{rise(a,t,T.get-z-.2);fade(q(s,'jj'),t,T.life-z,.5);rise(l,t,T.beh-z-.3);rise(b,t,T.beh-z-.1)}}});
+/* 6 Jesus */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(250 1110) scale(1.4)">${JESUS('j6')}</g><g transform="translate(420 1110) scale(1.2)">${JB({look:-2,robe:'#8A6A44'})}</g><g transform="translate(520 1110) scale(1.15)">${DISC({look:-2})}</g>`;
+ LAB('MATTHEW 9:14-15 · ESV','left:110px;top:196px');
+ const a=BODY('John\'s disciples asked why His disciples <b>didn\'t fast.</b>','left:110px;top:230px;width:500px;font-size:32px');
+ const b=HEAD('"Can the wedding guests mourn <span style="color:'+C.or+'">as long as the bridegroom is with them?"</span>','left:110px;top:350px;width:500px;font-size:38px');
+ return t=>{rise(a,t,T.jes-z+1.5);rise(b,t,T.can-z-.2)}}});
+/* 7 put it together */
+SC.push({build(){const z=this.start;clear(NIGHT);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${NIGHT}"/>${STARS(24)}<g transform="translate(470 990)">${GLW('g7',.6)}</g>${GROUND(1110,'#4A4A5A')}<g transform="translate(250 1110) scale(1.3)">${JB({look:3})}</g><g transform="translate(470 1110) scale(1.4)">${JESUS('j7')}</g>`;
+ LAB('PUT IT TOGETHER','left:110px;top:196px;color:#F6C860');
+ const a=HEAD('John\'s joy didn\'t come from being the center. <span style="color:#F6C860">It came from hearing the Groom\'s voice.</span>','left:110px;top:230px;width:500px;font-size:36px;color:'+C.cream);
+ const b=BODY('That\'s our role too. <b style="color:#F6C860">We\'re the best man.</b>','left:110px;top:450px;width:500px;font-size:32px;color:'+C.cream);
+ const c=BODY('Point people to Him, <b style="color:#F6C860">and rejoice when they go.</b>','left:110px;top:570px;width:500px;font-size:32px;color:'+C.cream);
+ return t=>{rise(a,t,T.joy-z-.2);rise(b,t,T.role-z-.2);rise(c,t,T.point-z-.2);twinkle(s,t)}}});
+/* 8 declaration */
+SC.push({build(){return DECL(this.start,['"The friend of the bridegroom, who stands and hears him,','rejoices greatly at the bridegroom\'s voice.','Therefore this joy of mine is now complete.','He must increase, but I must decrease."'],[250,370,460,550],T.d,'JOHN 3:29-30 · ESV',650,T.dref,32)}});
+/* 9 share */
+SC.push({build(){const z=this.start;const u=SHARE(z,T.share,'Send this to someone who <span style="color:'+C.or+'">points people to Jesus.</span>',40);
+ const tz=LAB('TOMORROW · PART 5: AT MIDNIGHT THERE WAS A CRY','left:110px;width:500px;text-align:center;top:520px;letter-spacing:2px');
+ return t=>{u(t);rise(tz,t,T.tom-z-.2)}}});
