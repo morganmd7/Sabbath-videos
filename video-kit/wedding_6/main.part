@@ -1,0 +1,82 @@
+/* ===== Wedding 6: The Marriage Supper of the Lamb ===== */
+const T={ends:1.72,title:3.36,sub:5.44,eden:8.92,brought:12.41,there:14.12,paul:20.56,myst:24.28,aug:29.04,adam:31.16,sold:34.88,wrote:38.12,think:44.76,r:[46.48,47.45,48.24,48.95,49.85],here:51.32,rev:52.89,bless:60.76,john:64.36,city:66.20,put:73.00,from:74.04,inv:77.16,come:78.92,d:[82.60,85.00],dref:87.40,share:89.48};
+const B=[0,3.2,8.80,20.40,28.90,44.60,52.70,64.20,72.90,81.50,89.30,94.30];
+const BRIDE=(o)=>MARY(Object.assign({robe:'#F4EEE0',hood:'#F4EEE0',band:C.gold},o||{}));
+const ADAM=(o)=>FIG(Object.assign({robe:'#C8B088',hood:'#8A6A44',band:'#6A8A4A',fb:'#5A3A22'},o||{}));
+const EVE=(o)=>MARY(Object.assign({robe:'#D8C098',hood:'#7A4A2A',band:'#6A8A4A'},o||{}));
+const TREE=(c)=>`<g><path d="M-10 0 Q-6 -80 -12 -140 H12 Q6 -80 10 0Z" fill="#7A5232" ${K}/><circle cy="-190" r="80" fill="${c||'#6A9A4A'}" ${K}/><circle cx="-50" cy="-150" r="44" fill="${c||'#6A9A4A'}" ${K}/><circle cx="52" cy="-156" r="46" fill="${c||'#6A9A4A'}" ${K}/>${[[-30,-200],[20,-170],[40,-215],[-55,-160]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#D84A3A"/>`).join('')}</g>`;
+const XCROSS=`<g><rect x="-12" y="-300" width="24" height="300" fill="#7A5232" ${K}/><rect x="-90" y="-236" width="180" height="22" fill="#7A5232" ${K}/></g>`;
+const HILL=`<path d="M0 1110 Q360 900 720 1110Z" fill="#C8B080" ${K}/>`;
+const CLOUD=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><path d="M-80 0 Q-80 -40 -40 -40 Q-30 -70 0 -66 Q30 -80 50 -46 Q90 -44 86 0Z" fill="#FFFFFF" ${K} stroke-width="2"/></g>`;
+const CITY=`<g><rect x="-200" y="-150" width="400" height="150" fill="#F2C860" ${K}/>${[-200,-100,0,100,200].map(x=>`<rect x="${x-26}" y="-210" width="52" height="210" fill="#F6D880" ${K}/><path d="M${x-26} -210 h12 v-14 h10 v14 h8 v-14 h10 v14 h12" fill="none" stroke="${INK}" stroke-width="3"/>`).join('')}${[-150,-50,50,150].map(x=>`<path d="M${x-18} 0 V-56 Q${x} -80 ${x+18} -56 V0Z" fill="#FFF6D8" ${K} stroke-width="2"/>`).join('')}${[[-120,-120],[-20,-130],[80,-118]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#6AC0D8" ${K} stroke-width="2"/>`).join('')}</g>`;
+const FTABLE=`<g><rect x="-300" y="-80" width="600" height="18" rx="4" fill="#F4EEE0" ${K}/><path d="M-270 -62 V0 M270 -62 V0" stroke="#8A6A44" stroke-width="10"/>${[-220,-120,-20,80,180].map(x=>`<path transform="translate(${x} -80)" d="M-10 -24 h20 l-4 16 h-12Z M-2 -8 v8 h4 v-8" fill="#C8A060" ${K} stroke-width="2"/>`).join('')}<ellipse cx="-70" cy="-88" rx="34" ry="10" fill="#D8A050" ${K} stroke-width="2"/><ellipse cx="130" cy="-88" rx="30" ry="9" fill="#9A3A4A" ${K} stroke-width="2"/></g>`;
+/* 0 hook */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#EAF0D8"/><rect x="360" width="360" height="1280" fill="#F8EAC0"/>${GROUND(1110,'#A8B878')}<g transform="translate(180 1110) scale(.9)">${TREE()}</g><g transform="translate(540 1000) scale(.7)">${CITY}</g>${CLOUD(560,1040,.9)}`;
+ const h=HEAD('The Bible starts <span style="color:'+C.or+'">with a wedding,</span>','left:110px;top:220px;width:500px;font-size:46px');
+ const b=HEAD('and it ends <span style="color:'+C.or+'">with a wedding.</span>','left:110px;top:380px;width:500px;font-size:46px');
+ return t=>{rise(h,t,0,.2);rise(b,t,T.ends-z-.2)}}});
+/* 1 title */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 990)">${GLW('g1',.8)}</g><g transform="translate(360 1110)">${FTABLE}</g>`;
+ LAB('REVELATION 19:9','left:0;width:720px;text-align:center;top:236px');
+ const h=HEAD('The Marriage Supper of the Lamb','left:110px;width:500px;text-align:center;top:280px;font-size:44px');
+ const sub=BODY('The Wedding · Part 6 of 6','left:0;width:720px;text-align:center;top:410px;font-size:30px');
+ return t=>{pop(h,t,0,0,.3);pop(sub,t,T.sub-z-.2,0,.3)}}});
+/* 2 Eden */
+SC.push({build(){const z=this.start;clear('#EAF0D8');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#EAF0D8"/>${GROUND(1110,'#A8B878')}<g transform="translate(560 1110) scale(.9)">${TREE()}</g><g transform="translate(260 1110) scale(1.35)">${ADAM({look:3})}</g><g id="ev" opacity="0" transform="translate(380 1110) scale(1.25)">${EVE({look:-3})}</g>`;
+ LAB('GENESIS 2:22, 24 · ESV','left:110px;top:196px');
+ const a=BODY('God made the woman from Adam\'s side while he slept, <b>"and brought her to the man."</b>','left:110px;top:230px;width:500px;font-size:32px');
+ const b=BODY('"Therefore a man shall leave his father and his mother and hold fast to his wife, <b>and they shall become one flesh."</b>','left:110px;top:380px;width:500px;font-size:30px');
+ return t=>{rise(a,t,0,.25);fade(q(s,'ev'),t,T.brought-z,.6);rise(b,t,T.there-z-.2)}}});
+/* 3 Paul */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 1110) scale(1.45)">${FIG({robe:'#7A4A3A',hood:'#C8B898',band:'#4A2A1A',fb:'#4A3428',look:2})}</g><g transform="translate(450 960)"><rect x="-30" y="-40" width="60" height="80" rx="6" fill="#F4E8C8" ${K}/><path d="M-18 -20 h36 M-18 -6 h36 M-18 8 h28" stroke="#8A6A44" stroke-width="3"/></g>`;
+ LAB('EPHESIANS 5:31-32 · ESV','left:110px;top:196px');
+ const a=BODY('Paul quotes that verse, then says:','left:110px;top:230px;width:500px;font-size:32px');
+ const b=HEAD('"This mystery is profound, <span style="color:'+C.or+'">and I am saying that it refers to Christ and the church."</span>','left:110px;top:330px;width:500px;font-size:38px');
+ return t=>{rise(a,t,T.paul-z-.2);rise(b,t,T.myst-z-.2)}}});
+/* 4 Augustine & the cross */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/><g transform="translate(360 900)">${GLW('g4',.7)}</g>${HILL}<g transform="translate(360 1000)">${XCROSS}</g>${GROUND(1150,'#C8B080')}`;
+ LAB('AUGUSTINE · TRACTATE 120 ON JOHN','left:110px;top:196px');
+ const a=BODY('Adam\'s side was opened while he slept, and a bride came from it. <b>At the cross, a soldier pierced the side of Jesus.</b>','left:110px;top:230px;width:480px;font-size:30px');
+ const b=HEAD('"This second Adam bowed His head and fell asleep on the cross, <span style="color:'+C.or+'">that a spouse might be formed for Him."</span>','left:110px;top:400px;width:500px;font-size:34px');
+ return t=>{rise(a,t,T.adam-z-.2);rise(b,t,T.wrote-z-.2)}}});
+/* 5 recap */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ const nm=['The betrothal','The price','The wine','The best man','The cry at midnight'];
+ const ch=nm.map((n,i)=>CHIPX('rc'+i,360,410+i*74,n,['#8A6A44','#6A7A8A','#8A2A3A','#A0784A','#2A3A5A'][i],340)).join('');
+ s.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 720 1280" style="position:absolute;inset:0;width:720px;height:1280px">${ch}</svg>`);
+ LAB('THE WHOLE SERIES','left:110px;top:196px');
+ const a=HEAD('Think about this <span style="color:'+C.or+'">whole series.</span>','left:110px;top:230px;width:500px;font-size:38px');
+ const b=HEAD('It all leads <span style="color:'+C.or+'">here.</span>','left:110px;top:800px;width:500px;text-align:center;font-size:44px');
+ return t=>{rise(a,t,0,.2);nm.forEach((n,i)=>fade(q(document,'rc'+i),t,T.r[i]-z,.3));rise(b,t,T.here-z-.2)}}});
+/* 6 Revelation 19 */
+SC.push({build(){const z=this.start;clear('#F8EAC0');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F8EAC0"/><g transform="translate(360 950)">${GLW('g6',.9)}</g>${GROUND(1110,'#D8C090')}<g transform="translate(300 1110) scale(1.35)">${JESUS('j6')}</g><g transform="translate(420 1110) scale(1.25)">${BRIDE({look:-3})}</g><g transform="translate(360 1110)">${FTABLE}</g>`;
+ LAB('REVELATION 19:7, 9 · ESV','left:110px;top:196px');
+ const a=BODY('"Let us rejoice and exult and give him the glory, for the marriage of the Lamb has come, <b>and his Bride has made herself ready."</b>','left:110px;top:230px;width:500px;font-size:30px');
+ const b=HEAD('"Blessed are those who are invited <span style="color:'+C.or+'">to the marriage supper of the Lamb."</span>','left:110px;top:430px;width:500px;font-size:36px');
+ return t=>{rise(a,t,0,.25);rise(b,t,T.bless-z-.2)}}});
+/* 7 new Jerusalem */
+SC.push({build(){const z=this.start;clear('#BFE0F0');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#BFE0F0"/><g id="ct" transform="translate(360 900)"><g transform="translate(0 -100)">${GLW('g7',.9)}</g>${CITY}${CLOUD(-200,20,1)}${CLOUD(0,30,1.2)}${CLOUD(210,18,1)}</g>${GROUND(1150,'#C8B080')}`;
+ LAB('REVELATION 21:2 · ESV','left:110px;top:196px');
+ const a=BODY('John sees the end of the story.','left:110px;top:230px;width:500px;font-size:32px');
+ const b=HEAD('"The holy city, new Jerusalem, coming down out of heaven from God, <span style="color:'+C.or+'">prepared as a bride adorned for her husband."</span>','left:110px;top:290px;width:480px;font-size:32px');
+ const ct=q(s,'ct');
+ return t=>{rise(a,t,0,.2);rise(b,t,T.city-z-.2);ct.setAttribute('transform',`translate(360 ${860+Math.min(1,t/8)*60})`)}}});
+/* 8 put it together */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#EAF0D8"/><rect x="360" width="360" height="1280" fill="#F8EAC0"/>${GROUND(1110,'#A8B878')}<g transform="translate(180 1110) scale(.85)">${TREE()}</g><g transform="translate(540 1000) scale(.7)">${CITY}</g>${CLOUD(560,1040,.9)}<path d="M200 1080 Q360 1000 520 1060" fill="none" stroke="${C.or}" stroke-width="4" stroke-dasharray="10 10"/>`;
+ LAB('PUT IT TOGETHER','left:110px;top:196px');
+ const a=HEAD('From the garden to the city, <span style="color:'+C.or+'">it\'s one love story.</span>','left:110px;top:230px;width:500px;font-size:40px');
+ const l=LAB('REVELATION 22:17 · ESV','left:110px;top:400px');
+ const b=HEAD('"The Spirit and the Bride say, <span style="color:'+C.or+'">\'Come.\'"</span>','left:110px;top:430px;width:500px;font-size:40px');
+ return t=>{rise(a,t,T.from-z-.2);rise(l,t,T.come-z-.4);rise(b,t,T.come-z-.2)}}});
+/* 9 declaration */
+SC.push({build(){return DECL(this.start,['"As the bridegroom rejoices over the bride,','so shall your God rejoice over you."'],[300,420],T.d,'ISAIAH 62:5 · ESV',540,T.dref,36)}});
+/* 10 share */
+SC.push({build(){const z=this.start;const u=SHARE(z,T.share,'Send this to someone who needs to know <span style="color:'+C.or+'">they\'re wanted.</span>',40);return t=>u(t)}});
