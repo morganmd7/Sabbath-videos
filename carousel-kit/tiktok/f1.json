@@ -1,0 +1,86 @@
+{
+"name": "two_trees_c",
+"slides": [
+{
+"label": "Faith · Part 1",
+"head": "The first sin didn't start with something Eve heard. *It started with something she saw.*",
+"body": "Swipe. (Faith, Part 1 of 6)",
+"art": {
+"src": "/tmp/f1s/v_00.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"label": "Genesis 2:9 · ESV",
+"head": "Two trees. *Only one was off limits.*",
+"body": "\"The tree of life was in the midst of the garden, and the tree of the knowledge of good and evil.\"",
+"art": {
+"src": "/tmp/f1s/v_02.png",
+"y0": 1250,
+"y1": 1740
+}
+},
+{
+"label": "Genesis 3:5-7 · ESV",
+"head": "\"Your eyes will be opened.\" *The first thing they saw was their own shame.*",
+"body": "\"The woman saw that the tree was good for food, and that it was a delight to the eyes.\"",
+"art": {
+"src": "/tmp/f1s/v_04.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"label": "Saw (Hebrew)",
+"head": "Ra'ah: *to see.*",
+"body": "From that day on, people have trusted their eyes over God's word. E.W. Kenyon called it \"sense knowledge.\" Your senses aren't the enemy. They just aren't meant to have the last word.",
+"art": {
+"src": "/tmp/f1s/v_05.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"label": "1 Peter 2:24 · ESV",
+"head": "The fall came through one tree. *The cure came through another.*",
+"body": "Jesus \"bore our sins in his body on the tree.\"",
+"art": {
+"src": "/tmp/f1s/v_06.png",
+"y0": 1000,
+"y1": 1720
+}
+},
+{
+"label": "Revelation 22:2 · ESV",
+"head": "\"The leaves of the tree were *for the healing of the nations.\"*",
+"body": "The last chapter of the Bible plants the tree of life again.",
+"art": {
+"src": "/tmp/f1s/v_07.png",
+"y0": 1150,
+"y1": 1720
+}
+},
+{
+"label": "2 Corinthians 5:7 · John 20:29",
+"head": "Eden taught us to trust our eyes. *Faith teaches us to trust His word.*",
+"body": "\"Blessed are those who have not seen and yet have believed.\"",
+"art": {
+"src": "/tmp/f1s/v_08.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"footer": true,
+"label": "2 Corinthians 4:18 · ESV",
+"head": "\"The things that are unseen *are eternal.\"*",
+"body": "Send this to someone who's only looking at what they can see. Tomorrow, Part 2: The Army You Can't See.",
+"art": {
+"src": "/tmp/f1s/v_01.png",
+"y0": 1250,
+"y1": 1720
+}
+}
+]
+}

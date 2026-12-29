@@ -1,0 +1,77 @@
+/* ===== Faith 2: The Army You Can't See ===== */
+const T={prayed:3.6,title:8.0,sub:9.92,king:13.32,words:18.52,sent:21.60,serv:26.68,alas:29.16,eli:31.72,then:37.72,olord:39.08,saw:42.52,mount:44.96,heb:49.80,god:53.80,already:55.80,diff:59.56,moses:61.40,jes:65.00,paul:68.36,put:72.92,what:74.12,faith:76.76,d:[80.92,82.20],dref:85.72,share:88.28,tom:90.84};
+const B=[0,7.9,13.20,26.60,37.60,49.70,59.40,72.80,79.60,88.20,95.50];
+const CRN=`<path d="M-20 -176 L-20 -198 L-10 -188 L0 -202 L10 -188 L20 -198 L20 -176Z" fill="${C.gold}" ${K} stroke-width="2"/>`;
+const ELISHA=(o)=>FIG(Object.assign({robe:'#6A5A3A',hood:'#C8B898',band:'#4A3A2A',fb:'#E4E0D8'},o||{}));
+const SERVT=(o)=>FIG(Object.assign({robe:'#8A7A64',hood:'#D8C8A8',band:'#5A4A3A',fb:'#3A2A20'},o||{}));
+const SOLD=(x,s)=>`<g transform="translate(${x} 1040) scale(${s||.55})">${FIG({robe:'#4A2A2A',hood:'#6A6A70',band:'#2A1A1A',fb:'#2A1E16'})}<path d="M26 -190 V0" stroke="#5A4030" stroke-width="5"/><path d="M26 -200 l-6 14 h12Z" fill="#9A9AA0" ${K} stroke-width="2"/></g>`;
+const CHAR=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><path d="M-40 -10 Q-46 -50 -20 -70 Q-10 -96 6 -80 Q20 -104 30 -76 Q50 -66 44 -10Z" fill="#F6A030" ${K} stroke-width="2"/><path d="M-26 -14 Q-28 -40 -10 -54 Q0 -70 10 -56 Q24 -48 28 -14Z" fill="#FFE080"/><circle cx="-14" cy="-6" r="16" fill="none" stroke="${INK}" stroke-width="4"/><circle cx="-14" cy="-6" r="16" fill="none" stroke="#F6C860" stroke-width="2"/><path d="M-14 -22 V10 M-30 -6 H2" stroke="#F6C860" stroke-width="2"/></g>`;
+const HILLN=`<path d="M0 1080 Q200 760 420 860 Q600 760 720 900 V1110 H0Z" fill="#3A3A55" ${K}/>`;
+const HILLD=`<path d="M0 1080 Q200 760 420 860 Q600 760 720 900 V1110 H0Z" fill="#C8B080" ${K}/>`;
+const CARD=(id,y,tr,gl)=>`<g id="${id}" opacity="0" transform="translate(360 ${y})"><rect x="-250" y="-70" width="500" height="140" rx="16" fill="${C.teal}" ${K}/><text x="-226" y="22" font-family="Fraunces" font-weight="800" font-size="17" fill="#FFF">${tr}</text><text x="-226" y="50" font-family="Fraunces" font-weight="700" font-size="16" fill="#E8F4F0">${gl}</text></g>`;
+/* 0 hook */
+SC.push({build(){const z=this.start;clear(NIGHT);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${NIGHT}"/>${STARS(24)}${HILLN}${[60,110,560,620,665].map(x=>SOLD(x)).join('')}${GROUND(1110,'#2A2E44')}<g transform="translate(300 1110) scale(1.3)">${ELISHA({look:2})}</g><g transform="translate(420 1110) scale(1.2)">${SERVT({look:-2,sad:1})}</g>`;
+ const h=HEAD('Elisha\'s servant woke up <span style="color:#F6C860">surrounded by an enemy army.</span>','left:110px;top:220px;width:500px;font-size:42px;color:'+C.cream);
+ const b=HEAD('Elisha prayed one sentence, and the servant saw <span style="color:#F6C860">a second army.</span>','left:110px;top:420px;width:500px;font-size:36px;color:'+C.cream);
+ return t=>{rise(h,t,0,.2);rise(b,t,T.prayed-z-.2);twinkle(s,t)}}});
+/* 1 title */
+SC.push({build(){const z=this.start;clear(NIGHT);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${NIGHT}"/>${STARS(24)}${HILLN}${CHAR(170,900,.9)}${CHAR(330,870,1)}${CHAR(520,880,.9)}${GROUND(1110,'#2A2E44')}`;
+ LAB('2 KINGS 6','left:0;width:720px;text-align:center;top:236px;color:#F6C860');
+ const h=HEAD('The Army You Can\'t See','left:110px;width:500px;text-align:center;top:280px;font-size:46px;color:'+C.cream);
+ const sub=BODY('Faith · Part 2 of 6','left:0;width:720px;text-align:center;top:420px;font-size:30px;color:'+C.cream);
+ return t=>{pop(h,t,0,0,.3);pop(sub,t,T.sub-z-.2,0,.3);twinkle(s,t)}}});
+/* 2 setup */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8B080')}<g transform="translate(240 1110) scale(1.4)">${FIG({robe:'#5A3A2A',hood:'#8A6A4A',band:C.gold,fb:'#1E1612',look:2})}${CRN}</g>${[400,460,520,580].map(x=>SOLD(x,.8).replace('1040','1110')).join('')}`;
+ LAB('2 KINGS 6:8-14','left:110px;top:196px');
+ const a=HEAD('The king of Syria <span style="color:'+C.or+'">kept losing battles.</span>','left:110px;top:230px;width:500px;font-size:40px');
+ const b=BODY('Elisha kept telling Israel\'s king his plans, even <b>"the words that you speak in your bedroom."</b>','left:110px;top:330px;width:500px;font-size:30px');
+ const c=BODY('So he sent horses, chariots and a great army <b>by night, and surrounded the city.</b>','left:110px;top:470px;width:500px;font-size:30px');
+ return t=>{rise(a,t,0,.2);rise(b,t,T.words-z-1.5);rise(c,t,T.sent-z-.2)}}});
+/* 3 servant */
+SC.push({build(){const z=this.start;clear('#F6E2C0');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F6E2C0"/>${HILLD}${[70,120,600,650].map(x=>SOLD(x,.5)).join('')}${GROUND(1110,'#C8B080')}<g transform="translate(290 1110) scale(1.35)">${ELISHA({look:2})}</g><g transform="translate(420 1110) scale(1.25)">${SERVT({look:-2,sad:1})}</g>`;
+ LAB('2 KINGS 6:15-16 · ESV','left:110px;top:196px');
+ const a=HEAD('"Alas, my master! <span style="color:'+C.or+'">What shall we do?"</span>','left:110px;top:230px;width:500px;font-size:40px');
+ const b=BODY('Elisha: <b>"Do not be afraid, for those who are with us are more than those who are with them."</b>','left:110px;top:350px;width:500px;font-size:32px');
+ return t=>{rise(a,t,T.alas-z-.2);rise(b,t,T.eli-z-.2)}}});
+/* 4 eyes opened */
+SC.push({build(){const z=this.start;clear('#F6E2C0');const s=full();
+ const ch=[[90,870,.8],[200,800,.85],[320,850,.9],[470,830,.85],[600,870,.8],[150,960,.9],[560,960,.9],[380,930,.8]];
+ s.innerHTML=`<rect width="720" height="1280" fill="#F6E2C0"/>${HILLD}<g id="ar" opacity="0">${ch.map(c=>CHAR(...c)).join('')}</g>${GROUND(1110,'#C8B080')}<g transform="translate(290 1110) scale(1.35)">${ELISHA({look:2})}</g><g transform="translate(420 1110) scale(1.25)">${SERVT({look:-2})}</g>`;
+ LAB('2 KINGS 6:17 · ESV','left:110px;top:196px');
+ const a=BODY('"O LORD, please open his eyes <b>that he may see."</b>','left:110px;top:230px;width:500px;font-size:34px');
+ const b=HEAD('"He saw, and behold, the mountain was full <span style="color:'+C.or+'">of horses and chariots of fire all around Elisha."</span>','left:110px;top:340px;width:500px;font-size:34px');
+ return t=>{rise(a,t,T.olord-z-.2);rise(b,t,T.saw-z-.2);fade(q(s,'ar'),t,T.mount-z,.8)}}});
+/* 5 paqach */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 990)">${GLW('g5',.6)}</g><g transform="translate(360 1110) scale(1.4)">${SERVT({look:0})}</g>${CARD('cd',300,'PAQACH (pah-KAKH)','Hebrew: to open (the eyes)')}`;
+ LAB('OPEN (HEBREW)','left:110px;top:196px');
+ const hw=HEBW('פָּקַח','left:134px;top:232px;width:460px;font-size:40px;color:#FFF;text-align:left');
+ const a=BODY('God didn\'t send an army that morning.','left:110px;top:410px;width:500px;font-size:32px');
+ const b=HEAD('It was already there. <span style="color:'+C.or+'">He opened the servant\'s eyes.</span>','left:110px;top:500px;width:500px;font-size:40px');
+ return t=>{fade(q(s,'cd'),t,0,.4);fade(hw,t,0,.4);rise(a,t,T.god-z-.2);rise(b,t,T.already-z-.2)}}});
+/* 6 a different kingdom */
+SC.push({build(){const z=this.start;clear(NIGHT);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${NIGHT}"/>${STARS(28)}<g transform="translate(360 940)">${GLW('g6',.8)}</g>${GROUND(1110,'#2A2E44')}<g transform="translate(360 1110) scale(1.35)">${FIG({robe:'#7A5A3A',hood:'#D8C8A8',band:'#4A3A2A',fb:'#DDD6C8',look:0})}<path d="M28 -120 L56 20" stroke="#6A4020" stroke-width="7" stroke-linecap="round"/></g><g id="pk" opacity="0" transform="translate(360 650)"><rect x="-250" y="-44" width="500" height="88" rx="14" fill="#1E2A3E" stroke="#F6C860" stroke-width="2"/><text x="-226" y="-10" font-family="Fraunces" font-weight="800" font-size="17" fill="#F6C860">WHAT YOU SEE IS πρόσκαιρος (PROSKAIROS)</text><text x="-226" y="22" font-family="Fraunces" font-weight="700" font-size="16" fill="#FFF">Greek: "for a season." The unseen is eternal. (2 Cor 4:18)</text></g>`;
+ LAB('A DIFFERENT KINGDOM','left:110px;top:196px;color:#F6C860');
+ const a=BODY('Moses <b style="color:#F6C860">"endured as seeing him who is invisible."</b> <span style="font-size:22px">HEBREWS 11:27</span>','left:110px;top:230px;width:500px;font-size:32px;color:'+C.cream);
+ const b=BODY('Jesus: <b style="color:#F6C860">"My kingdom is not of this world."</b> <span style="font-size:22px">JOHN 18:36</span>','left:110px;top:350px;width:500px;font-size:32px;color:'+C.cream);
+ const c=BODY('God <b style="color:#F6C860">"transferred us to the kingdom of his beloved Son."</b> <span style="font-size:22px">COLOSSIANS 1:13</span>','left:110px;top:460px;width:500px;font-size:32px;color:'+C.cream);
+ return t=>{rise(a,t,T.moses-z-.2);rise(b,t,T.jes-z-.2);rise(c,t,T.paul-z-.2);fade(q(s,'pk'),t,T.paul-z+1.5,.6);twinkle(s,t)}}});
+/* 7 put it together */
+SC.push({build(){const z=this.start;clear('#F6E2C0');const s=full();
+ const ch=[[90,870,.8],[200,800,.85],[320,850,.9],[470,830,.85],[600,870,.8]];
+ s.innerHTML=`<rect width="720" height="1280" fill="#F6E2C0"/>${HILLD}${ch.map(c=>CHAR(...c)).join('')}${GROUND(1110,'#C8B080')}<g transform="translate(360 1110) scale(1.35)">${SERVT({look:0})}</g>`;
+ LAB('PUT IT TOGETHER','left:110px;top:196px');
+ const a=HEAD('What you see <span style="color:'+C.or+'">isn\'t everything that\'s there.</span>','left:110px;top:230px;width:500px;font-size:40px');
+ const b=BODY('Faith lives from the kingdom <b>you can\'t see yet.</b>','left:110px;top:380px;width:500px;font-size:34px');
+ return t=>{rise(a,t,T.what-z-.2);rise(b,t,T.faith-z-.2)}}});
+/* 8 declaration */
+SC.push({build(){return DECL(this.start,['"Do not be afraid,','for those who are with us are more than those who are with them."'],[280,370],T.d,'2 KINGS 6:16 · ESV',520,T.dref,36)}});
+/* 9 share */
+SC.push({build(){const z=this.start;const u=SHARE(z,T.share,'Send this to someone who <span style="color:'+C.or+'">feels surrounded.</span>',40);
+ const tz=LAB('TOMORROW · PART 3: FAITH IS A TITLE DEED','left:110px;width:500px;text-align:center;top:520px;letter-spacing:2px');
+ return t=>{u(t);rise(tz,t,T.tom-z-.2)}}});

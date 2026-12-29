@@ -1,0 +1,74 @@
+/* ===== Faith 3: Faith Is a Title Deed ===== */
+const T={word:3.76,title:7.04,sub:9.52,now:13.00,kjv:18.12,grk:20.44,lit:24.76,pap:28.36,two:33.72,ftd:38.36,you:41.40,but:43.32,conv:45.96,proof:49.72,faith:52.76,then:55.64,abel:58.92,noah:60.92,abr:67.96,red:72.92,every:75.24,put:77.80,wish:78.92,walk:82.76,d:[85.96,88.72],dref:91.16,share:93.00,tom:95.72};
+const B=[0,6.9,12.90,20.30,33.60,45.80,55.50,77.70,84.70,92.80,99.60];
+const DEED=`<g><rect x="-80" y="-56" width="160" height="112" rx="8" fill="#F4E8C8" ${K}/><path d="M-60 -30 h120 M-60 -12 h120 M-60 6 h90" stroke="#8A6A44" stroke-width="4"/><circle cx="46" cy="30" r="16" fill="#B8384A" ${K} stroke-width="2"/><path d="M40 44 l-6 16 l12 -6 l12 6 l-6 -16" fill="#B8384A" ${K} stroke-width="2"/></g>`;
+const FIELD=`<path d="M300 1110 Q500 1040 720 1060 V1110Z" fill="#8AB060" ${K}/><path d="M330 1080 V1040 M390 1070 V1030 M450 1064 V1024 M510 1060 V1020 M570 1058 V1018 M630 1060 V1020 M690 1062 V1022 M330 1050 H690" stroke="#7A5232" stroke-width="5" fill="none"/>`;
+const OWNER=(o)=>FIG(Object.assign({robe:'#6A7A5A',hood:'#C8C0A8',band:'#4A5A3A',fb:'#3A2A20'},o||{}));
+const ARK=`<g><path d="M-170 -40 H170 L140 20 H-140Z" fill="#8A5A30" ${K}/><rect x="-110" y="-110" width="220" height="70" fill="#A06A3A" ${K}/><path d="M-130 -110 L0 -160 L130 -110Z" fill="#7A4A2A" ${K}/><rect x="-20" y="-90" width="40" height="40" fill="#5A3A1A" ${K} stroke-width="2"/></g>`;
+const CARD=(id,y,tr,gl)=>`<g id="${id}" opacity="0" transform="translate(360 ${y})"><rect x="-250" y="-70" width="500" height="140" rx="16" fill="${C.teal}" ${K}/><text x="-226" y="22" font-family="Fraunces" font-weight="800" font-size="17" fill="#FFF">${tr}</text><text x="-226" y="50" font-family="Fraunces" font-weight="700" font-size="16" fill="#E8F4F0">${gl}</text></g>`;
+/* 0 hook */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8B080')}${FIELD}<g transform="translate(200 1110) scale(1.35)">${OWNER({look:2})}</g><g transform="translate(250 930) scale(.6) rotate(-8)">${DEED}</g>`;
+ const h=HEAD('Hebrews 11:1 is the Bible\'s <span style="color:'+C.or+'">definition of faith.</span>','left:110px;top:220px;width:500px;font-size:44px');
+ const b=HEAD('One word in it shows up in <span style="color:'+C.or+'">ancient property records.</span>','left:110px;top:420px;width:500px;font-size:38px');
+ return t=>{rise(h,t,0,.2);rise(b,t,T.word-z-.2)}}});
+/* 1 title */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 990)">${GLW('g1',.6)}</g><g transform="translate(360 960) scale(1.1)">${DEED}</g>`;
+ LAB('HEBREWS 11','left:0;width:720px;text-align:center;top:236px');
+ const h=HEAD('Faith Is a Title Deed','left:110px;width:500px;text-align:center;top:280px;font-size:48px');
+ const sub=BODY('Faith · Part 3 of 6','left:0;width:720px;text-align:center;top:420px;font-size:30px');
+ return t=>{pop(h,t,0,0,.3);pop(sub,t,T.sub-z-.2,0,.3)}}});
+/* 2 Hebrews 11:1 */
+SC.push({build(){const z=this.start;clear('#F8EAC0');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F8EAC0"/>${GROUND(1110,'#D8C090')}<g transform="translate(360 990)">${GLW('g2',.6)}</g><g transform="translate(360 1110) scale(1.35)">${OWNER({look:0})}</g>`;
+ LAB('HEBREWS 11:1 · ESV','left:110px;top:196px');
+ const a=HEAD('"Now faith is the assurance of things hoped for, <span style="color:'+C.or+'">the conviction of things not seen."</span>','left:110px;top:230px;width:500px;font-size:38px');
+ const b=BODY('The King James says <b>"substance."</b>','left:110px;top:460px;width:500px;font-size:32px');
+ return t=>{rise(a,t,0,.2);rise(b,t,T.kjv-z-.2)}}});
+/* 3 hypostasis */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 1050)"><rect x="-160" y="-30" width="320" height="60" fill="#B8A890" ${K}/><path d="M-160 0 H160 M-80 -30 V0 M0 0 V30 M80 -30 V0" stroke="${INK}" stroke-width="2"/></g><g transform="translate(360 1020) scale(1.1)">${OWNER({look:0})}</g>${CARD('cd',300,'HYPOSTASIS (hoo-POSS-tah-sis)','Greek: what stands underneath, a foundation')}`;
+ LAB('ASSURANCE (GREEK)','left:110px;top:196px');
+ const g=GRK('ὑπόστασις','left:134px;top:240px;font-size:38px;color:#FFF');
+ const a=BODY('Literally, <b>what stands underneath.</b> A foundation.','left:110px;top:410px;width:500px;font-size:32px');
+ const b=BODY('In the papyri it shows up in property records, <b>the documents that proved what someone owned.</b>','left:110px;top:500px;width:500px;font-size:30px');
+ return t=>{fade(q(s,'cd'),t,0,.4);fade(g,t,0,.4);rise(a,t,T.lit-z-.2);rise(b,t,T.pap-z-.2)}}});
+/* 4 the deed */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8B080')}${FIELD}<g transform="translate(200 1110) scale(1.35)">${OWNER({look:2})}</g><g transform="translate(250 930) scale(.6) rotate(-8)">${DEED}</g>`;
+ LAB('MOULTON & MILLIGAN','left:110px;top:196px');
+ const a=HEAD('"Faith is the title-deed <span style="color:'+C.or+'">of things hoped for."</span>','left:110px;top:230px;width:500px;font-size:42px');
+ const b=BODY('You may not be standing on the land yet.','left:110px;top:400px;width:500px;font-size:32px');
+ const c=HEAD('But the deed in your hand <span style="color:'+C.or+'">says it\'s yours.</span>','left:110px;top:500px;width:500px;font-size:38px');
+ return t=>{rise(a,t,T.ftd-z-.2);rise(b,t,T.you-z-.2);rise(c,t,T.but-z-.2)}}});
+/* 5 elenchos */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 960) scale(1.1)">${DEED}</g>${CARD('cd',300,'ELENCHOS (EL-eng-khos)','Greek: proof, the evidence that settles the case')}`;
+ LAB('CONVICTION (GREEK)','left:110px;top:196px');
+ const g=GRK('ἔλεγχος','left:134px;top:240px;font-size:38px;color:#FFF');
+ const a=HEAD('Faith is the evidence <span style="color:'+C.or+'">of things not seen.</span>','left:110px;top:420px;width:500px;font-size:40px');
+ return t=>{fade(q(s,'cd'),t,0,.4);fade(g,t,0,.4);rise(a,t,T.faith-z-.2)}}});
+/* 6 faith moves */
+SC.push({build(){const z=this.start;clear('#DCEAF0');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#DCEAF0"/>${GROUND(1110,'#C8B080')}<g transform="translate(380 1100) scale(1.1)">${ARK}</g><g transform="translate(150 1110) scale(1.25)">${FIG({robe:'#7A6A4A',hood:'#E8E0D0',band:'#5A4A2A',fb:'#E4E0D8',look:2})}</g>`;
+ const nm=[['By faith Abel offered.',T.abel],['By faith Noah built an ark.',T.noah],['By faith Abraham went out.',T.abr],['By faith they crossed the Red Sea.',T.red]];
+ LAB('HEBREWS 11','left:110px;top:196px');
+ const a=BODY('Then Hebrews 11 shows what <b>holding the deed looks like.</b>','left:110px;top:230px;width:500px;font-size:32px');
+ const rows=nm.map(([n,c],i)=>[BODY('<b>'+n+'</b>','left:110px;top:'+(340+i*60)+'px;width:500px;font-size:30px'),c]);
+ const b=HEAD('Every time, <span style="color:'+C.or+'">faith did something.</span>','left:110px;top:630px;width:500px;font-size:40px');
+ return t=>{rise(a,t,0,.2);rows.forEach(([e,c])=>rise(e,t,c-z-.2));rise(b,t,T.every-z-.2)}}});
+/* 7 put it together */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8B080')}${FIELD}<g id="wk" transform="translate(200 1110) scale(1.35)">${OWNER({look:2})}</g>`;
+ LAB('PUT IT TOGETHER','left:110px;top:196px');
+ const a=HEAD('Faith isn\'t wishing.','left:110px;top:230px;width:500px;font-size:42px');
+ const b=BODY('It\'s holding the deed before you see the property, <b>and then walking onto the land.</b>','left:110px;top:310px;width:500px;font-size:32px');
+ const wk=q(s,'wk');
+ return t=>{rise(a,t,T.wish-z-.2);rise(b,t,T.walk-z-2.6);wk.setAttribute('transform',`translate(${200+Math.min(1,Math.max(0,(t-(T.walk-z))/2.5))*260} 1110) scale(1.35)`)}}});
+/* 8 declaration */
+SC.push({build(){return DECL(this.start,['"Now faith is the assurance of things hoped for,','the conviction of things not seen."'],[280,410],T.d,'HEBREWS 11:1 · ESV',520,T.dref,36)}});
+/* 9 share */
+SC.push({build(){const z=this.start;const u=SHARE(z,T.share,'Send this to someone who\'s still <span style="color:'+C.or+'">waiting on a promise.</span>',40);
+ const tz=LAB('TOMORROW · PART 4: HOW GOD MADE THE WORLD','left:110px;width:500px;text-align:center;top:520px;letter-spacing:2px');
+ return t=>{u(t);rise(tz,t,T.tom-z-.2)}}});

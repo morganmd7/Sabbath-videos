@@ -1,0 +1,86 @@
+/* ===== Faith 1: Two Trees ===== */
+const T={saw:3.2,title:5.52,sub:6.72,tree:9.96,god:15.00,serp:17.56,eyes:20.00,then:21.88,ate:27.08,both:28.04,shame:31.08,heb:33.72,day:37.24,ken:40.92,sens:43.80,story:48.60,pet:50.76,fall:54.92,last:58.52,leaves:61.64,put:64.84,eden:65.96,faith:68.12,paul:70.36,thom:73.96,d:[79.88,82.12,84.04,86.28],dref:88.84,share:91.16,tom:94.12};
+const B=[0,5.4,9.80,17.40,21.80,33.60,48.50,58.40,64.70,78.70,91.00,98.60];
+const TREE=(c,fr)=>`<g><path d="M-10 0 Q-6 -80 -12 -140 H12 Q6 -80 10 0Z" fill="#7A5232" ${K}/><circle cy="-190" r="80" fill="${c}" ${K}/><circle cx="-50" cy="-150" r="44" fill="${c}" ${K}/><circle cx="52" cy="-156" r="46" fill="${c}" ${K}/>${[[-30,-200],[20,-170],[40,-215],[-55,-160]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="${fr}" ${K} stroke-width="1.5"/>`).join('')}</g>`;
+const LIFE=TREE('#5AA05A','#F6C860'), KNOW=TREE('#6A8A4A','#D84A3A');
+const SNAKE=`<path d="M-60 -170 Q-30 -190 0 -170 Q30 -150 50 -175 Q60 -185 72 -180" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M-60 -170 Q-30 -190 0 -170 Q30 -150 50 -175 Q60 -185 72 -180" fill="none" stroke="#5A8A3A" stroke-width="8" stroke-linecap="round"/><circle cx="74" cy="-181" r="2.5" fill="${INK}"/>`;
+const ADAM=(o)=>FIG(Object.assign({robe:'#C8B088',hood:'#8A6A44',band:'#6A8A4A',fb:'#5A3A22'},o||{}));
+const EVE=(o)=>MARY(Object.assign({robe:'#D8C098',hood:'#7A4A2A',band:'#6A8A4A'},o||{}));
+const EDEN='#EAF0D8';
+const XCROSS=`<g><rect x="-12" y="-300" width="24" height="300" fill="#7A5232" ${K}/><rect x="-90" y="-236" width="180" height="22" fill="#7A5232" ${K}/></g>`;
+const HILL=`<path d="M0 1110 Q360 900 720 1110Z" fill="#C8B080" ${K}/>`;
+const EYE=`<g><path d="M-60 0 Q0 -44 60 0 Q0 44 -60 0Z" fill="#FFF" ${K}/><circle r="18" fill="#5A7A9A" ${K} stroke-width="2"/><circle r="8" fill="${INK}"/></g>`;
+/* 0 hook */
+SC.push({build(){const z=this.start;clear(EDEN);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${EDEN}"/>${GROUND(1110,'#A8B878')}<g transform="translate(470 1110) scale(1)">${KNOW}</g><g transform="translate(280 1110) scale(1.35)">${EVE({look:3})}</g>`;
+ const h=HEAD('The first sin didn\'t start with something <span style="color:'+C.or+'">Eve heard.</span>','left:110px;top:220px;width:500px;font-size:44px');
+ const b=HEAD('It started with something <span style="color:'+C.or+'">she saw.</span>','left:110px;top:420px;width:500px;font-size:40px');
+ return t=>{rise(h,t,0,.2);rise(b,t,T.saw-z-.2)}}});
+/* 1 title */
+SC.push({build(){const z=this.start;clear(EDEN);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${EDEN}"/>${GROUND(1110,'#A8B878')}<g transform="translate(220 1110) scale(.95)"><g transform="translate(0 -190)">${GLW('gl',.8)}</g>${LIFE}</g><g transform="translate(500 1110) scale(.95)">${KNOW}</g>`;
+ LAB('GENESIS 2-3','left:0;width:720px;text-align:center;top:236px');
+ const h=HEAD('Two Trees','left:0;width:720px;text-align:center;top:280px;font-size:56px;white-space:nowrap');
+ const sub=BODY('Faith · Part 1 of 6','left:0;width:720px;text-align:center;top:360px;font-size:30px');
+ return t=>{pop(h,t,0,0,.3);pop(sub,t,T.sub-z-.2,0,.3)}}});
+/* 2 the trees */
+SC.push({build(){const z=this.start;clear(EDEN);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${EDEN}"/>${GROUND(1110,'#A8B878')}<g transform="translate(210 1110) scale(.95)"><g transform="translate(0 -190)">${GLW('g2',.8)}</g>${LIFE}</g><g transform="translate(510 1110) scale(.95)">${KNOW}</g><text x="210" y="1150" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="16" fill="#3A5A2A">TREE OF LIFE</text><text x="510" y="1150" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="15" fill="#7A2A1A">GOOD AND EVIL</text>`;
+ LAB('GENESIS 2:9 · ESV','left:110px;top:196px');
+ const a=BODY('"The tree of life was in the midst of the garden, <b>and the tree of the knowledge of good and evil."</b>','left:110px;top:230px;width:500px;font-size:32px');
+ const b=HEAD('God said only one of them <span style="color:'+C.or+'">was off limits.</span>','left:110px;top:400px;width:500px;font-size:38px');
+ return t=>{rise(a,t,0,.25);rise(b,t,T.god-z-.2)}}});
+/* 3 serpent */
+SC.push({build(){const z=this.start;clear(EDEN);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${EDEN}"/>${GROUND(1110,'#A8B878')}<g transform="translate(470 1110) scale(1)">${KNOW}${SNAKE}</g><g transform="translate(260 1110) scale(1.35)">${EVE({look:3})}</g>`;
+ LAB('GENESIS 3:5 · ESV','left:110px;top:196px');
+ const a=BODY('The serpent\'s promise was about eyes:','left:110px;top:230px;width:500px;font-size:32px');
+ const b=HEAD('"your eyes <span style="color:'+C.or+'">will be opened."</span>','left:110px;top:320px;width:500px;font-size:46px');
+ return t=>{rise(a,t,0,.2);rise(b,t,T.eyes-z-.2)}}});
+/* 4 she saw */
+SC.push({build(){const z=this.start;clear(EDEN);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${EDEN}"/>${GROUND(1110,'#A8B878')}<g transform="translate(500 1110) scale(1)">${KNOW}</g><g transform="translate(250 1110) scale(1.3)">${ADAM({look:3,sad:0})}</g><g transform="translate(360 1110) scale(1.3)">${EVE({look:3})}</g><circle cx="420" cy="930" r="11" fill="#D84A3A" ${K} stroke-width="2"/>`;
+ LAB('GENESIS 3:6-7 · ESV','left:110px;top:196px');
+ const a=BODY('"The woman saw that the tree was good for food, <b>and that it was a delight to the eyes."</b>','left:110px;top:230px;width:500px;font-size:32px');
+ const b=BODY('She ate. And <b>"the eyes of both were opened."</b>','left:110px;top:380px;width:500px;font-size:32px');
+ const c=HEAD('The first thing they saw <span style="color:'+C.or+'">was their own shame.</span>','left:110px;top:470px;width:500px;font-size:36px');
+ return t=>{rise(a,t,0,.25);rise(b,t,T.ate-z-.2);rise(c,t,T.shame-z-.2)}}});
+/* 5 ra'ah + sense knowledge */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 950) scale(1.3)">${EYE}</g><g id="cd" opacity="0" transform="translate(360 300)"><rect x="-250" y="-70" width="500" height="140" rx="16" fill="${C.teal}" ${K}/><text x="-226" y="22" font-family="Fraunces" font-weight="800" font-size="17" fill="#FFF">RA'AH (rah-AH)</text><text x="-226" y="50" font-family="Fraunces" font-weight="700" font-size="16" fill="#E8F4F0">Hebrew: to see</text></g>`;
+ LAB('SAW (HEBREW)','left:110px;top:196px');
+ const hw=HEBW('רָאָה','left:134px;top:232px;width:460px;font-size:40px;color:#FFF;text-align:left');
+ const a=BODY('From that day on, people have trusted <b>their eyes over God\'s word.</b>','left:110px;top:400px;width:500px;font-size:32px');
+ const b=HEAD('E.W. Kenyon called this <span style="color:'+C.or+'">"sense knowledge."</span>','left:110px;top:545px;width:500px;font-size:38px');
+ const c=BODY('Your senses aren\'t the enemy. God made them. <b>They just aren\'t meant to have the last word.</b>','left:110px;top:670px;width:500px;font-size:30px');
+ return t=>{fade(q(s,'cd'),t,0,.4);fade(hw,t,0,.4);rise(a,t,T.day-z-.2);rise(b,t,T.ken-z-.2);rise(c,t,T.sens-z-.2)}}});
+/* 6 the cross */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/><g transform="translate(360 900)">${GLW('g6',.7)}</g>${HILL}<g transform="translate(360 1000)">${XCROSS}</g>${GROUND(1150,'#C8B080')}`;
+ LAB('1 PETER 2:24 · ESV','left:110px;top:196px');
+ const a=BODY('But the story doesn\'t end at that tree. Jesus <b>"bore our sins in his body on the tree."</b>','left:110px;top:230px;width:500px;font-size:32px');
+ const b=HEAD('The fall came through one tree. <span style="color:'+C.or+'">The cure came through another.</span>','left:110px;top:400px;width:500px;font-size:38px');
+ return t=>{rise(a,t,0,.25);rise(b,t,T.fall-z-.2)}}});
+/* 7 Revelation 22 */
+SC.push({build(){const z=this.start;clear('#F8EAC0');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F8EAC0"/>${GROUND(1110,'#A8B878')}<path d="M0 1080 Q360 1050 720 1084 V1110 H0Z" fill="#6AC0D8" ${K}/><g transform="translate(360 1080) scale(1.05)"><g transform="translate(0 -190)">${GLW('g7',.9)}</g>${LIFE}</g>`;
+ LAB('REVELATION 22:2 · ESV','left:110px;top:196px');
+ const a=BODY('The last chapter of the Bible <b>plants the tree of life again.</b>','left:110px;top:230px;width:500px;font-size:32px');
+ const b=HEAD('"The leaves of the tree were <span style="color:'+C.or+'">for the healing of the nations."</span>','left:110px;top:340px;width:500px;font-size:38px');
+ return t=>{rise(a,t,0,.2);rise(b,t,T.leaves-z-.2)}}});
+/* 8 put it together */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 990)">${GLW('g8',.6)}</g><g transform="translate(360 1110) scale(1.4)">${JESUS('j8')}</g>`;
+ LAB('PUT IT TOGETHER','left:110px;top:196px');
+ const a=HEAD('Eden taught us to trust our eyes. <span style="color:'+C.or+'">Faith teaches us to trust His word.</span>','left:110px;top:230px;width:500px;font-size:36px');
+ const l1=LAB('2 CORINTHIANS 5:7 · ESV','left:110px;top:410px');
+ const b=BODY('"we walk by faith, <b>not by sight."</b>','left:110px;top:440px;width:500px;font-size:34px');
+ const l2=LAB('JOHN 20:29 · ESV','left:110px;top:545px');
+ const c=BODY('Jesus told Thomas, <b>"Blessed are those who have not seen and yet have believed."</b>','left:110px;top:575px;width:500px;font-size:30px');
+ return t=>{rise(a,t,T.eden-z-.2);rise(l1,t,T.paul-z-.2);rise(b,t,T.paul-z);rise(l2,t,T.thom-z-.2);rise(c,t,T.thom-z)}}});
+/* 9 declaration */
+SC.push({build(){return DECL(this.start,['"As we look not to the things that are seen','but to the things that are unseen.','For the things that are seen are transient,','but the things that are unseen are eternal."'],[250,370,450,570],T.d,'2 CORINTHIANS 4:18 · ESV',680,T.dref,32)}});
+/* 10 share */
+SC.push({build(){const z=this.start;const u=SHARE(z,T.share,'Send this to someone who\'s only looking at <span style="color:'+C.or+'">what they can see.</span>',40);
+ const tz=LAB('TOMORROW · PART 2: THE ARMY YOU CAN\'T SEE','left:110px;width:500px;text-align:center;top:520px;letter-spacing:2px');
+ return t=>{u(t);rise(tz,t,T.tom-z-.2)}}});
