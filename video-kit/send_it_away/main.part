@@ -1,0 +1,136 @@
+/* ===== Send It Away (Matthew 18) ===== */
+const T={guess:2.24,title:4.08,pet:6.48,jes:13.60,some:18.48,story:21.52,ten:23.60,single:25.96,never:28.80,quote:33.20,pity:38.28,grk:40.04,moved:41.44,gut:44.36,forg:46.96,aph:48.00,away:49.12,send:51.56,but:55.12,hund:57.92,days:59.08,went:62.88,king:66.24,should:67.84,anger:72.32,jail:77.60,foot:80.00,only:83.44,locked:86.48,jesus:91.20,so:92.88,put:99.20,smedes:100.32,hold:108.48,maybe:111.76,will:117.84,when:119.60,inc:125.36,bring:127.12,phil:130.16,dec:135.36,every:139.44,grace:143.00,free:145.52,paul:150.68,tender:153.88,d:[157.36,159.04,160.28,161.52],dref:163.76,share:165.92};
+const B=[0,4.0,6.40,21.40,38.20,46.90,55.00,66.20,77.50,91.10,99.10,111.60,127.00,135.20,150.60,156.50,165.80,173.60];
+const CRN=`<path d="M-20 -176 L-20 -198 L-10 -188 L0 -202 L10 -188 L20 -198 L20 -176Z" fill="${C.gold}" ${K} stroke-width="2"/>`;
+const KING=(o)=>`<g>${FIG(Object.assign({robe:'#6A3A5A',hood:'#8A5A7A',band:C.gold,fb:'#3A2A20'},o||{}))}${CRN}</g>`;
+const SERV=(o)=>FIG(Object.assign({robe:'#9A8A74',hood:'#B8AA92',band:'#6A5A44',fb:'#6A4A2A'},o||{}));
+const SERV2=(o)=>FIG(Object.assign({robe:'#7A8A9A',hood:'#C8C8B8',band:'#4A5A6A',fb:'#3A2A20'},o||{}));
+const KNF=(robe,hood)=>`<g><path d="M-36 0 Q-38 -40 -20 -72 Q0 -80 20 -72 Q38 -40 36 0Z" fill="${robe}" ${K}/><path d="M-18 -64 Q-24 -40 -5 -44" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M-18 -64 Q-24 -40 -5 -44" fill="none" stroke="${robe}" stroke-width="7" stroke-linecap="round"/><path d="M18 -64 Q24 -40 5 -44" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M18 -64 Q24 -40 5 -44" fill="none" stroke="${robe}" stroke-width="7" stroke-linecap="round"/><ellipse cx="0" cy="-46" rx="7" ry="9" fill="${SKIN}" ${K} stroke-width="2"/><path d="M-21 -72 Q-25 -116 0 -118 Q25 -116 21 -72 Q11 -76 0 -76 Q-11 -76 -21 -72Z" fill="${hood}" ${K}/><circle cy="-95" r="14" fill="${SKIN}" ${K}/><path d="M-13 -96 Q-15 -80 0 -76 Q15 -80 13 -96 Q9 -88 0 -89 Q-9 -88 -13 -96Z" fill="#6A4A2A" ${K} stroke-width="2"/><circle cx="-5" cy="-98" r="2" fill="${INK}"/><circle cx="5" cy="-98" r="2" fill="${INK}"/></g>`;
+const KNS=()=>KNF('#9A8A74','#B8AA92');
+const THRONE=`<g><rect x="-60" y="-150" width="120" height="150" rx="10" fill="#8A5A30" ${K}/><rect x="-46" y="-136" width="92" height="70" rx="8" fill="#B8384A" ${K}/><rect x="-60" y="-70" width="120" height="16" fill="#A06A3A" ${K}/></g>`;
+const BARS=(op)=>`<g opacity="${op==null?1:op}"><rect x="-120" y="-300" width="240" height="300" fill="none" stroke="#4A4A55" stroke-width="10"/>${[-80,-40,0,40,80].map(x=>`<path d="M${x} -300 V0" stroke="#5A5A66" stroke-width="9"/>`).join('')}<path d="M-120 -150 H120" stroke="#5A5A66" stroke-width="9"/></g>`;
+const SCROLLD=`<g><rect x="-40" y="-26" width="80" height="52" rx="6" fill="#F4E8C8" ${K}/><path d="M-26 -10 h52 M-26 4 h52 M-26 16 h34" stroke="#8A6A44" stroke-width="3"/></g>`;
+const DARK='#2A2630';
+/* 0 hook */
+SC.push({build(){const z=this.start;clear(DARK);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${DARK}"/>${GROUND(1110,'#1E1A22')}<g transform="translate(360 1110) scale(1.3)">${SERV({sad:1,look:0})}</g><g transform="translate(360 1110) scale(1.25)">${BARS()}</g>`;
+ const h=HEAD('Unforgiveness <span style="color:#F6C860">builds a prison.</span>','left:110px;top:220px;width:500px;font-size:48px;color:'+C.cream);
+ const b=HEAD('Guess who ends up <span style="color:#F6C860">inside?</span>','left:110px;top:400px;width:500px;font-size:40px;color:'+C.cream);
+ return t=>{rise(h,t,0,.2);rise(b,t,T.guess-z-.2)}}});
+/* 1 title */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 990)">${GLW('g1',.6)}</g><g id="sc" transform="translate(360 900)">${SCROLLD}</g>`;
+ LAB('MATTHEW 18','left:0;width:720px;text-align:center;top:236px');
+ const h=HEAD('Send It Away','left:0;width:720px;text-align:center;top:280px;font-size:56px;white-space:nowrap');
+ const sc=q(s,'sc');
+ return t=>{pop(h,t,0,0,.3);const k=Math.max(0,t-.8);sc.setAttribute('transform',`translate(${360+k*60} ${900-k*90}) rotate(${k*20})`);sc.setAttribute('opacity',Math.max(0,1-k/2.2))}}});
+/* 2 Peter */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8B080')}<g transform="translate(250 1110) scale(1.4)">${FIG({robe:'#5A6A8A',hood:'#B8B098',band:'#3A4A6A',fb:'#7A7068',look:2})}</g><g transform="translate(470 1110) scale(1.45)">${JESUS('j2')}</g>`;
+ LAB('MATTHEW 18:21-22 · ESV','left:110px;top:196px');
+ const a=BODY('"Lord, how often will my brother sin against me, and I forgive him? <b>As many as seven times?"</b>','left:110px;top:230px;width:500px;font-size:32px');
+ const b=HEAD('"I do not say to you seven times, <span style="color:'+C.or+'">but seventy-seven times."</span>','left:110px;top:400px;width:500px;font-size:38px');
+ const c=BODY('Some translations: <b>"seventy times seven."</b>','left:110px;top:540px;width:500px;font-size:28px');
+ return t=>{rise(a,t,T.pet-z+1.2);rise(b,t,T.jes-z-.2);rise(c,t,T.some-z-.2)}}});
+/* 3 the debt */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8B080')}<g transform="translate(480 1110) scale(1.1)">${THRONE}</g><g transform="translate(480 1060) scale(1.25)">${KING({look:-2})}</g><g transform="translate(230 1110) scale(1.35)">${KNS()}</g>`;
+ LAB('THE PARABLE · MATTHEW 18:23-27','left:110px;top:196px');
+ const a=HEAD('A servant owed his king <span style="color:'+C.or+'">ten thousand talents.</span>','left:110px;top:230px;width:500px;font-size:40px');
+ const b=BODY('One talent = <b>about twenty years\' wages.</b>','left:110px;top:380px;width:500px;font-size:32px');
+ const c=BODY('A debt he could <b>never repay.</b>','left:110px;top:470px;width:500px;font-size:32px');
+ const l=LAB('MATTHEW 18:27 · ESV','left:110px;top:550px');
+ const d=BODY('"And out of pity for him, the master of that servant released him <b>and forgave him the debt."</b>','left:110px;top:580px;width:500px;font-size:30px');
+ return t=>{rise(a,t,T.ten-z-.6);rise(b,t,T.single-z-.2);rise(c,t,T.never-z-.2);rise(l,t,T.quote-z-.4);rise(d,t,T.quote-z-.2)}}});
+/* 4 pity */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(400 990)">${GLW('g4',.6)}</g><g transform="translate(400 1110) scale(1.4)">${KING({look:-2})}</g><g transform="translate(230 1110) scale(1.3)">${KNS()}</g>`;
+ LAB('PITY (GREEK)','left:110px;top:196px');
+ const g=GRK('σπλαγχνίζομαι','left:110px;top:226px;font-size:40px;color:'+C.teal);
+ const g2=BODY('<b>splanchnizomai</b> (splangk-NEE-zo-my)','left:110px;top:296px;width:500px;font-size:24px');
+ const a=BODY('To be moved <b>deep in your inward parts.</b>','left:110px;top:380px;width:500px;font-size:32px');
+ const b=HEAD('The king\'s mercy came <span style="color:'+C.or+'">from his gut.</span>','left:110px;top:480px;width:500px;font-size:40px');
+ return t=>{fade(g,t,T.grk-z,.4);rise(g2,t,T.grk-z+.2);rise(a,t,T.moved-z-.2);rise(b,t,T.gut-z-.2)}}});
+/* 5 forgave */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(300 1110) scale(1.35)">${KING({look:3})}</g><g id="sc" transform="translate(400 950)">${SCROLLD}</g>`;
+ LAB('FORGAVE (GREEK)','left:110px;top:196px');
+ const g=GRK('ἀφίημι','left:110px;top:226px;font-size:44px;color:'+C.teal);
+ const g2=BODY('<b>aphiemi</b> (ah-FEE-ay-mee): <b>away</b> + <b>send</b>','left:110px;top:296px;width:500px;font-size:25px');
+ const a=HEAD('To forgive is to <span style="color:'+C.or+'">send the debt away,</span> and let it go.','left:110px;top:390px;width:500px;font-size:40px');
+ const sc=q(s,'sc');
+ return t=>{fade(g,t,0,.4);rise(g2,t,T.away-z-.2);rise(a,t,T.send-z-.2);const k=Math.max(0,t-(T.send-z));sc.setAttribute('transform',`translate(${400+k*90} ${950-k*120}) rotate(${k*25})`);sc.setAttribute('opacity',Math.max(0,1-k/2.5))}}});
+/* 6 fellow servant */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8B080')}<g transform="translate(260 1110) scale(1.4)">${SERV({look:3})}</g><g transform="translate(440 1110) scale(1.3)">${SERV2({look:-2,sad:1})}</g>`;
+ LAB('MATTHEW 18:28-30 · ESV','left:110px;top:196px');
+ const a=HEAD('A fellow servant owed him <span style="color:'+C.or+'">a hundred denarii.</span>','left:110px;top:230px;width:500px;font-size:40px');
+ const b=BODY('About <b>a hundred days\' wages.</b> He wouldn\'t let it go.','left:110px;top:370px;width:500px;font-size:32px');
+ const c=BODY('He <b>"went and put him in prison until he should pay the debt."</b>','left:110px;top:470px;width:480px;font-size:30px');
+ return t=>{rise(a,t,0,.2);rise(b,t,T.days-z-.2);rise(c,t,T.went-z-.2)}}});
+/* 7 king calls back */
+SC.push({build(){const z=this.start;clear('#F4E2BE');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F4E2BE"/>${GROUND(1110,'#C8B080')}<g transform="translate(480 1110) scale(1.1)">${THRONE}</g><g transform="translate(480 1060) scale(1.25)">${KING({look:-2})}</g><g transform="translate(230 1110) scale(1.35)">${SERV({look:3,sad:1})}</g>`;
+ LAB('MATTHEW 18:33-34 · ESV','left:110px;top:196px');
+ const a=BODY('"And should not you have had mercy on your fellow servant, <b>as I had mercy on you?"</b>','left:110px;top:230px;width:500px;font-size:32px');
+ const b=BODY('"And in anger his master delivered him to the jailers, <b>until he should pay all his debt."</b>','left:110px;top:400px;width:500px;font-size:32px');
+ return t=>{rise(a,t,T.should-z-.2);rise(b,t,T.anger-z-.2)}}});
+/* 8 jailers */
+SC.push({build(){const z=this.start;clear(DARK);const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="${DARK}"/>${GROUND(1110,'#1E1A22')}<g transform="translate(360 1110) scale(1.3)">${SERV({sad:1,look:0})}</g><g transform="translate(360 1110) scale(1.25)">${BARS()}</g>`;
+ LAB('JAILERS (GREEK)','left:110px;top:196px;color:#F6C860');
+ const g=GRK('βασανιστής','left:110px;top:226px;font-size:44px;color:#7FD0C8');
+ const g2=BODY('<b style="color:#F6C860">basanistes</b> (bah-sah-nees-TACE)','left:110px;top:296px;width:500px;font-size:28px;color:'+C.cream);
+ const a=BODY('The ESV footnote: <b style="color:#F6C860">"torturers."</b> The only time it appears in the New Testament.','left:110px;top:370px;width:500px;font-size:30px;color:'+C.cream);
+ const b=HEAD('The man who locked up his brother <span style="color:#F6C860">ended up locked up himself.</span>','left:110px;top:500px;width:500px;font-size:36px;color:'+C.cream);
+ return t=>{fade(g,t,0,.4);rise(g2,t,.3);rise(a,t,T.foot-z-.2);rise(b,t,T.locked-z-.2)}}});
+/* 9 Jesus */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 1110) scale(1.45)">${JESUS('j9')}</g>`;
+ LAB('MATTHEW 18:35 · ESV','left:110px;top:196px');
+ const a=BODY('Jesus didn\'t soften it.','left:110px;top:230px;width:500px;font-size:32px');
+ const b=HEAD('"So also my heavenly Father will do to every one of you, <span style="color:'+C.or+'">if you do not forgive your brother from your heart."</span>','left:110px;top:290px;width:500px;font-size:36px');
+ return t=>{rise(a,t,0,.2);rise(b,t,T.so-z-.2)}}});
+/* 10 Smedes */
+SC.push({build(){const z=this.start;clear('#F8EAC0');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F8EAC0"/>${GROUND(1110,'#D8C090')}<g transform="translate(360 990)">${GLW('g10',.7)}</g><g transform="translate(440 1110) scale(1.25)">${BARS(.5)}</g><g transform="translate(250 1110) scale(1.35)">${SERV({look:2})}</g>`;
+ LAB('PUT IT TOGETHER · LEWIS SMEDES','left:110px;top:196px');
+ const a=HEAD('"To forgive is to set a prisoner free <span style="color:'+C.or+'">and discover that the prisoner was you."</span>','left:110px;top:230px;width:480px;font-size:35px');
+ const b=BODY('When you hold on to a debt, <b>it holds on to you.</b>','left:110px;top:440px;width:500px;font-size:32px');
+ return t=>{rise(a,t,T.smedes-z+.6);rise(b,t,T.hold-z-.2)}}});
+/* 11 willing */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(250 1110) scale(1.4)">${JESUS('j11')}</g><g transform="translate(410 1110) scale(1.2)">${FIG({robe:'#5A6A8A',hood:'#B8B098',band:'#3A4A6A',fb:'#7A7068',look:-2})}</g><g transform="translate(510 1110) scale(1.15)">${FIG({robe:'#8A6A44',hood:'#C8B898',band:'#5A4030',fb:'#3A2A20',look:-2})}</g>`;
+ const a=BODY('Maybe that feels impossible right now. <b>The hurt is real.</b>','left:110px;top:220px;width:500px;font-size:32px');
+ const b=HEAD('You don\'t have to feel forgiving to start. <span style="color:'+C.or+'">You just have to be willing.</span>','left:110px;top:320px;width:500px;font-size:36px');
+ const l=LAB('LUKE 17:4-5 · ESV','left:110px;top:500px');
+ const c=BODY('Forgive seven times in a day? The disciples said, <b>"Increase our faith!"</b>','left:110px;top:530px;width:500px;font-size:30px');
+ return t=>{rise(a,t,0,.2);rise(b,t,T.will-z-1.4);rise(l,t,T.when-z-.3);rise(c,t,T.when-z)}}});
+/* 12 Philippians */
+SC.push({build(){const z=this.start;clear('#F8EAC0');const s=full();
+ s.innerHTML=`<rect width="720" height="1280" fill="#F8EAC0"/>${GROUND(1110,'#D8C090')}<g transform="translate(360 960)">${GLW('g12',.8)}</g><g transform="translate(360 1110) scale(1.3)">${KNF('#7A8A9A','#C8C8B8')}</g>`;
+ const a=HEAD('Bring God your willingness, <span style="color:'+C.or+'">and He brings the power.</span>','left:110px;top:220px;width:500px;font-size:38px');
+ const l=LAB('PHILIPPIANS 2:13 · ESV','left:110px;top:380px');
+ const b=BODY('"For it is God who works in you, both to will and to work <b>for his good pleasure."</b>','left:110px;top:410px;width:500px;font-size:32px');
+ return t=>{rise(a,t,0,.2);rise(l,t,T.phil-z-.3);rise(b,t,T.phil-z)}}});
+/* 13 walk it out */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(200 1110) scale(1.25)">${BARS(.35)}</g><g id="walker1" transform="translate(300 1110) scale(1.35)">${SERV({look:3})}</g>`;
+ const a=BODY('Forgiveness can start as one decision <b>and take a while to walk out.</b>','left:110px;top:220px;width:500px;font-size:32px');
+ const b=HEAD('Every time the debt comes back to mind, <span style="color:'+C.or+'">send it away again.</span>','left:110px;top:345px;width:500px;font-size:38px');
+ const c=BODY('His grace is there <b>for every step.</b>','left:110px;top:500px;width:500px;font-size:28px');
+ const d=HEAD('Send it away, the way God sent yours away in Christ, <span style="color:'+C.or+'">and walk out free.</span>','left:110px;top:560px;width:500px;font-size:34px');
+ const wk=q(s,'walker1');
+ return t=>{rise(a,t,0,.2);rise(b,t,T.every-z-.2);rise(c,t,T.grace-z-.2);rise(d,t,T.free-z-.2);wk.setAttribute('transform',`translate(${300+Math.min(4,Math.max(0,t-(T.free-z)))*25} 1110) scale(1.35)`)}}});
+/* 14 tenderhearted */
+SC.push({build(){const z=this.start;clear(C.paper);const s=full();
+ s.innerHTML=`${GROUND(1110)}<g transform="translate(360 990)">${GLW('g14',.6)}</g><g transform="translate(290 1110) scale(1.3)">${SERV({look:3})}</g><g transform="translate(430 1110) scale(1.25)">${SERV2({look:-3})}</g>`;
+ LAB('TENDERHEARTED (GREEK)','left:110px;top:196px');
+ const a=BODY('Paul uses the same root word <b>as the king\'s pity.</b>','left:110px;top:230px;width:500px;font-size:32px');
+ const g=GRK('εὔσπλαγχνος','left:110px;top:320px;font-size:44px;color:'+C.teal);
+ const g2=BODY('<b>eusplanchnos</b> (YOO-splangk-nos)','left:110px;top:390px;width:500px;font-size:30px');
+ return t=>{rise(a,t,0,.2);fade(g,t,T.tender-z,.4);rise(g2,t,T.tender-z+1.2)}}});
+/* 15 declaration */
+SC.push({build(){return DECL(this.start,['"Be kind to one another,','tenderhearted,','forgiving one another,','as God in Christ forgave you."'],[250,320,390,460],T.d,'EPHESIANS 4:32 · ESV',560,T.dref,36)}});
+/* 16 share */
+SC.push({build(){const z=this.start;const u=SHARE(z,T.share,'If someone came to mind, send this to a friend who\'ll <span style="color:'+C.or+'">pray with you about letting it go.</span>',36);return t=>u(t)}});
