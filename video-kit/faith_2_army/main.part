@@ -5,7 +5,17 @@ const CRN=`<path d="M-20 -176 L-20 -198 L-10 -188 L0 -202 L10 -188 L20 -198 L20 
 const ELISHA=(o)=>FIG(Object.assign({robe:'#6A5A3A',hood:'#C8B898',band:'#4A3A2A',fb:'#E4E0D8'},o||{}));
 const SERVT=(o)=>FIG(Object.assign({robe:'#8A7A64',hood:'#D8C8A8',band:'#5A4A3A',fb:'#3A2A20'},o||{}));
 const SOLD=(x,s)=>`<g transform="translate(${x} 1040) scale(${s||.55})">${FIG({robe:'#4A2A2A',hood:'#6A6A70',band:'#2A1A1A',fb:'#2A1E16'})}<path d="M26 -190 V0" stroke="#5A4030" stroke-width="5"/><path d="M26 -200 l-6 14 h12Z" fill="#9A9AA0" ${K} stroke-width="2"/></g>`;
-const CHAR=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><path d="M-40 -10 Q-46 -50 -20 -70 Q-10 -96 6 -80 Q20 -104 30 -76 Q50 -66 44 -10Z" fill="#F6A030" ${K} stroke-width="2"/><path d="M-26 -14 Q-28 -40 -10 -54 Q0 -70 10 -56 Q24 -48 28 -14Z" fill="#FFE080"/><circle cx="-14" cy="-6" r="16" fill="none" stroke="${INK}" stroke-width="4"/><circle cx="-14" cy="-6" r="16" fill="none" stroke="#F6C860" stroke-width="2"/><path d="M-14 -22 V10 M-30 -6 H2" stroke="#F6C860" stroke-width="2"/></g>`;
+const FL=(x,y,h,w,c)=>`<path d="M${x-w} ${y} Q${x-w*1.4} ${y-h*.55} ${x} ${y-h} Q${x+w*1.5} ${y-h*.5} ${x+w} ${y}Z" fill="${c}"/>`;
+const CHAR=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s||1})">`+
+/* flames behind */FL(48,-40,70,16,'#F07A20')+FL(30,-38,52,12,'#F6A030')+FL(66,-36,56,12,'#F6A030')+FL(-70,-92,46,10,'#F07A20')+FL(-58,-80,40,9,'#F6A030')+FL(-44,-70,34,8,'#F6A030')+FL(10,-62,34,10,'#F07A20')+
+/* horse legs */`<path d="M-50 -50 L-66 -26 L-78 -18 M-40 -48 L-44 -22 L-40 -2 M-10 -50 L4 -28 L0 -4 M0 -52 L18 -34 L30 -30" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-50 -50 L-66 -26 L-78 -18 M-40 -48 L-44 -22 L-40 -2 M-10 -50 L4 -28 L0 -4 M0 -52 L18 -34 L30 -30" stroke="#F6A030" stroke-width="4" fill="none" stroke-linecap="round"/>`+
+/* horse body, neck, head */`<path d="M-58 -62 Q-60 -78 -48 -80 L-30 -78 Q0 -80 10 -66 Q14 -50 -2 -46 L-46 -44 Q-60 -48 -58 -62Z" fill="#F6A030" ${K}/><path d="M-52 -74 Q-60 -96 -72 -106 L-90 -96 Q-94 -90 -86 -88 L-74 -90 Q-66 -76 -56 -62Z" fill="#F6A030" ${K}/><circle cx="-76" cy="-99" r="2.2" fill="${INK}"/><path d="M-74 -104 L-70 -114 L-66 -104" fill="#F6A030" ${K}/>`+
+/* tail */FL(16,-62,22,6,'#FFE080')+`<path d="M10 -64 Q30 -70 34 -56" stroke="#F07A20" stroke-width="7" fill="none" stroke-linecap="round"/>`+
+/* mane */FL(-66,-96,20,5,'#FFE080')+FL(-58,-84,18,5,'#FFE080')+FL(-50,-74,16,5,'#FFE080')+
+/* pole and harness */`<path d="M6 -56 L34 -40" stroke="${INK}" stroke-width="4"/>`+
+/* chariot car */`<path d="M30 -24 L30 -54 Q34 -64 46 -60 L70 -46 L76 -24Z" fill="#E8B048" ${K}/><path d="M36 -30 L36 -50 M46 -30 L46 -54 M58 -28 L58 -50 M68 -28 L68 -44" stroke="#C07820" stroke-width="2.5"/>`+FL(46,-60,30,8,'#FFE080')+FL(60,-52,24,7,'#FFE080')+
+/* wheel */`<circle cx="52" cy="-20" r="20" fill="none" stroke="${INK}" stroke-width="7"/><circle cx="52" cy="-20" r="20" fill="none" stroke="#F6C860" stroke-width="3"/><path d="M52 -38 V-2 M34 -20 H70 M39 -33 L65 -7 M65 -33 L39 -7" stroke="#F6C860" stroke-width="2.5"/><circle cx="52" cy="-20" r="4" fill="#F6C860" ${K}/>`+
+`</g>`;
 const HILLN=`<path d="M0 1080 Q200 760 420 860 Q600 760 720 900 V1110 H0Z" fill="#3A3A55" ${K}/>`;
 const HILLD=`<path d="M0 1080 Q200 760 420 860 Q600 760 720 900 V1110 H0Z" fill="#C8B080" ${K}/>`;
 const CARD=(id,y,tr,gl)=>`<g id="${id}" opacity="0" transform="translate(360 ${y})"><rect x="-250" y="-70" width="500" height="140" rx="16" fill="${C.teal}" ${K}/><text x="-226" y="22" font-family="Fraunces" font-weight="800" font-size="17" fill="#FFF">${tr}</text><text x="-226" y="50" font-family="Fraunces" font-weight="700" font-size="16" fill="#E8F4F0">${gl}</text></g>`;
@@ -39,7 +49,7 @@ SC.push({build(){const z=this.start;clear('#F6E2C0');const s=full();
  return t=>{rise(a,t,T.alas-z-.2);rise(b,t,T.eli-z-.2)}}});
 /* 4 eyes opened */
 SC.push({build(){const z=this.start;clear('#F6E2C0');const s=full();
- const ch=[[90,870,.8],[200,800,.85],[320,850,.9],[470,830,.85],[600,870,.8],[150,960,.9],[560,960,.9],[380,930,.8]];
+ const ch=[[90,870,.8],[200,800,.85],[320,850,.9],[470,830,.85],[600,870,.8],[80,1010,.8],[650,1010,.8]];
  s.innerHTML=`<rect width="720" height="1280" fill="#F6E2C0"/>${HILLD}<g id="ar" opacity="0">${ch.map(c=>CHAR(...c)).join('')}</g>${GROUND(1110,'#C8B080')}<g transform="translate(290 1110) scale(1.35)">${ELISHA({look:2})}</g><g transform="translate(420 1110) scale(1.25)">${SERVT({look:-2})}</g>`;
  LAB('2 KINGS 6:17 · ESV','left:110px;top:196px');
  const a=BODY('"O LORD, please open his eyes <b>that he may see."</b>','left:110px;top:230px;width:500px;font-size:34px');

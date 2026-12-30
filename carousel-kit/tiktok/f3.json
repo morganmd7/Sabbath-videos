@@ -1,0 +1,86 @@
+{
+"name": "title_deed_c",
+"slides": [
+{
+"label": "Faith \u00b7 Part 3",
+"head": "Hebrews 11:1 is the Bible's *definition of faith.*",
+"body": "One word in it shows up in ancient property records. Swipe.",
+"art": {
+"src": "/tmp/f3s/v_00.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"label": "Hebrews 11:1 \u00b7 ESV",
+"head": "\"Now faith is the assurance of things hoped for, *the conviction of things not seen.\"*",
+"body": "The King James says \"substance.\"",
+"art": {
+"src": "/tmp/f3s/v_02.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"label": "Assurance (Greek)",
+"head": "Hypostasis: *what stands underneath.*",
+"body": "A foundation. In the papyri it shows up in property records, the documents that proved what someone owned.",
+"art": {
+"src": "/tmp/f3s/v_03.png",
+"y0": 1150,
+"y1": 1720
+}
+},
+{
+"label": "Moulton & Milligan",
+"head": "\"Faith is the title-deed *of things hoped for.\"*",
+"body": "You may not be standing on the land yet. But the deed in your hand says it's yours.",
+"art": {
+"src": "/tmp/f3s/v_04.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"label": "Conviction (Greek)",
+"head": "Elenchos: *the evidence that settles the case.*",
+"body": "Faith is the evidence of things not seen.",
+"art": {
+"src": "/tmp/f3s/v_05.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"label": "Hebrews 11",
+"head": "By faith Abel offered. By faith Noah built. *By faith Abraham went out.*",
+"body": "Every time, faith did something.",
+"art": {
+"src": "/tmp/f3s/v_06.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"label": "Put it together",
+"head": "Faith isn't wishing.",
+"body": "It's holding the deed before you see the property, and then walking onto the land.",
+"art": {
+"src": "/tmp/f3s/v_07.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"footer": true,
+"label": "Hebrews 11:1 \u00b7 ESV",
+"head": "\"Now faith is the assurance of things hoped for, *the conviction of things not seen.\"*",
+"body": "Send this to someone who's still waiting on a promise. Tomorrow, Part 4: How God Made the World.",
+"art": {
+"src": "/tmp/f3s/v_04.png",
+"y0": 1250,
+"y1": 1720
+}
+}
+]
+}

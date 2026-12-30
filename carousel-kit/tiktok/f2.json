@@ -1,0 +1,88 @@
+{
+"name": "army_c",
+"slides": [
+{
+"label": "Faith \u00b7 Part 2",
+"head": "Elisha's servant woke up *surrounded by an enemy army.*",
+"body": "Elisha prayed one sentence, and the servant saw a second army. Swipe.",
+"art": {
+"src": "/tmp/sb2/v_00.png",
+"y0": 1250,
+"y1": 1720
+},
+"dark": true
+},
+{
+"label": "2 Kings 6:8-14",
+"head": "The king of Syria *kept losing battles.*",
+"body": "Elisha kept telling Israel's king his plans, even \"the words that you speak in your bedroom.\" So the king sent horses, chariots and a great army by night.",
+"art": {
+"src": "/tmp/sb2/v_02.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"label": "2 Kings 6:15-16 \u00b7 ESV",
+"head": "\"Alas, my master! *What shall we do?\"*",
+"body": "Elisha: \"Do not be afraid, for those who are with us are more than those who are with them.\"",
+"art": {
+"src": "/tmp/sb2/v_03.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"label": "2 Kings 6:17 \u00b7 ESV",
+"head": "\"He saw, and behold, the mountain was full *of horses and chariots of fire.\"*",
+"body": "\"O LORD, please open his eyes that he may see.\"",
+"art": {
+"src": "/tmp/sb2/v_04.png",
+"y0": 1000,
+"y1": 1720
+}
+},
+{
+"label": "Open (Hebrew)",
+"head": "Paqach: *to open the eyes.*",
+"body": "God didn't send an army that morning. It was already there. He opened the servant's eyes.",
+"art": {
+"src": "/tmp/sb2/v_05.png",
+"y0": 1250,
+"y1": 1720
+}
+},
+{
+"label": "A different kingdom",
+"head": "What you see is *proskairos: for a season.*",
+"body": "\"The things that are unseen are eternal\" (2 Cor 4:18). Moses \"endured as seeing him who is invisible\" (Heb 11:27). Jesus: \"My kingdom is not of this world\" (John 18:36).",
+"art": {
+"src": "/tmp/sb2/v_06.png",
+"y0": 1250,
+"y1": 1720
+},
+"dark": true
+},
+{
+"label": "Put it together",
+"head": "What you see *isn't everything that's there.*",
+"body": "Faith lives from the kingdom you can't see yet.",
+"art": {
+"src": "/tmp/sb2/v_07.png",
+"y0": 1000,
+"y1": 1720
+}
+},
+{
+"footer": true,
+"label": "2 Kings 6:16 \u00b7 ESV",
+"head": "\"Those who are with us *are more than those who are with them.\"*",
+"body": "Send this to someone who feels surrounded. Tomorrow, Part 3: Faith Is a Title Deed.",
+"art": {
+"src": "/tmp/sb2/v_04.png",
+"y0": 1000,
+"y1": 1720
+}
+}
+]
+}
