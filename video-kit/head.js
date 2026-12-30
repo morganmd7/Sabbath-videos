@@ -12,6 +12,7 @@ const S=`stroke="${C.ink}" stroke-width="7" stroke-linejoin="round" stroke-linec
 const content=document.getElementById('content');
 let nodes;
 function el(tag,css,parent,html){const e=document.createElement(tag);e.style.cssText='position:absolute;'+css;if(html!==undefined)e.innerHTML=html;(parent||content).appendChild(e);return e}
+window.addEventListener('load',()=>{const a=document.getElementById('grain'),b=document.getElementById('grain2b');if(b)b.getContext('2d').drawImage(a,0,0)});
 // felt texture: fine fibers, mottling, and a soft tabletop light
 (function(){const c=document.getElementById('grain'),x=c.getContext('2d');x.lineCap='round';
  for(let i=0;i<900;i++){const r=40+rnd(i+.11)*140;const g=x.createRadialGradient(0,0,0,0,0,r);const dark=rnd(i+.3)>.5;g.addColorStop(0,dark?'rgba(70,45,25,.06)':'rgba(255,248,232,.07)');g.addColorStop(1,'rgba(0,0,0,0)');x.save();x.translate(rnd(i+.7)*780,rnd(i+.9)*1340);x.fillStyle=g;x.fillRect(-r,-r,2*r,2*r);x.restore()}
